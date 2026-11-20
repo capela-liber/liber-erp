@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A nota de serviço na fatura: os verbos no cabeçalho e uma aba com o
+         que a prefeitura respondeu. Fatura só de serviço não oferece NF-e. -->
+    <record id="view_move_form_nfse" model="ir.ui.view">
+        <field name="name">account.move.form.nfse.focus</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="liber_nfe_focus.view_move_form_focus"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_focus_emitir']" position="attributes">
+                <attribute name="invisible" add="nfse_eh_servico" separator=" or "/>
+            </xpath>
+            <xpath expr="//page[@name='focus_nfe']" position="attributes">
+                <attribute name="invisible" add="nfse_eh_servico" separator=" or "/>
+            </xpath>
+            <header position="inside">
+                <field name="nfse_eh_servico" invisible="1"/>
+                <field name="nfse_status" invisible="1"/>
+                <field name="nfse_ref" invisible="1"/>
+                <button name="action_nfse_emitir" type="object"
+                        string="Emitir NFS-e" class="btn-primary"
+                        invisible="state != 'posted' or move_type != 'out_invoice' or not nfse_eh_servico or nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                <button name="action_nfse_consultar" type="object"
+                        string="Consultar prefeitura"
+                        invisible="not nfse_ref or nfse_status == 'cancelado'"/>
+                <button name="action_nfse_cancelar" type="object"
+                        string="Cancelar NFS-e"
+                        invisible="nfse_status != 'autorizado'"/>
+            </header>
+            <div name="button_box" position="before">
+                <widget name="web_ribbon" title="NFS-e autorizada"
+                        bg_color="text-bg-success"
+                        invisible="nfse_status != 'autorizado'"/>
+                <widget name="web_ribbon" title="NFS-e rejeitada"
+                        bg_color="text-bg-danger"
+                        invisible="nfse_status != 'erro_autorizacao'"/>
+            </div>
+            <notebook position="inside">
+                <page string="NFS-e" name="nfse_focus"
+                      invisible="move_type != 'out_invoice' or not nfse_eh_servico">
+                    <group>
+                        <group string="Prefeitura">
+                            <field name="nfse_status" readonly="1"/>
+                            <field name="nfse_ambiente" readonly="1"/>
+                            <field name="nfse_numero" readonly="1"/>
+                            <field name="nfse_codigo_verificacao" readonly="1"/>
+                            <field name="nfse_data_emissao" readonly="1"/>
+                            <field name="nfse_url" widget="url" readonly="1"/>
+                            <field name="nfse_ref" readonly="1"/>
+                        </group>
+                        <group string="Retenções na fonte">
+                            <field name="nfse_iss_retido"
+                                   readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                            <field name="nfse_valor_ir"
+                                   readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                            <field name="nfse_valor_csll"
+                                   readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                            <field name="nfse_valor_pis"
+                                   readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                            <field name="nfse_valor_cofins"
+                                   readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                            <field name="nfse_valor_inss"
+                                   readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                            <field name="nfse_valor_liquido"/>
+                        </group>
+                    </group>
+                    <group string="Discriminação do serviço">
+                        <field name="nfse_discriminacao" nolabel="1" colspan="2"
+                               placeholder="Vazio: sai montada das linhas da fatura."
+                               readonly="nfse_status in ('processando_autorizacao', 'autorizado', 'cancelado')"/>
+                    </group>
+                    <group string="Mensagem da prefeitura" invisible="not nfse_mensagem">
+                        <field name="nfse_mensagem" nolabel="1" colspan="2"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="view_move_list_nfse" model="ir.ui.view">
+        <field name="name">account.move.list.nfse.focus</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <field name="status_in_payment" position="after">
+                <field name="nfse_status" optional="hide" string="NFS-e"
+                       decoration-success="nfse_status == 'autorizado'"
+                       decoration-danger="nfse_status == 'erro_autorizacao'"
+                       widget="badge"/>
+                <field name="nfse_numero" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -20,3 +20,6 @@ access_fair_cashier_line,event.fair.line read for the cashier,liber_fairs.model_
 access_fair_cashier_picking,stock.picking for the cashier receiving alone,stock.model_stock_picking,group_fair_cashier,1,1,0,0
 access_fair_cashier_move,stock.move for the cashier receiving alone,stock.model_stock_move,group_fair_cashier,1,1,0,0
 access_fair_cashier_move_line,stock.move.line for the cashier receiving alone,stock.model_stock_move_line,group_fair_cashier,1,1,1,0
+access_fair_cashier_lot_read,stock.lot read for the cashier opening the arrival,stock.model_stock_lot,group_fair_cashier,1,0,0,0
+access_fair_cashier_receipt_check,event.fair.receipt.check for the team on site,liber_fairs.model_event_fair_receipt_check,group_fair_cashier,1,1,1,1
+access_fair_cashier_receipt_check_line,event.fair.receipt.check.line for the team on site,liber_fairs.model_event_fair_receipt_check_line,group_fair_cashier,1,1,1,1

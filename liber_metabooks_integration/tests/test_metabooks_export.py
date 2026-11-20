@@ -1598,3 +1598,52 @@ class TestAcabamentoNaPlanilha(TestMetabooksExport):
         self.assertTrue(vals['metabooks_has_foil_cover'])
         self.assertTrue(vals['metabooks_has_flaps'])
         self.assertFalse(vals['metabooks_has_emboss'])
+
+
+class TestEnvioSemSerAdministrador(TestMetabooksExport):
+    """Quem envia é o grupo de envio, não o administrador.
+
+    No Odoo 19 o `mail.tracking.value` só abre para `base.group_system`. O
+    lote lia o histórico do chatter como o próprio usuário, e a Gerente de
+    Marketing -- que tem o grupo de envio pelo liber_roles -- tomava Erro de
+    acesso no Buscar alterações (19/11/2026). Os testes acima rodam como
+    admin, e por isso não viam.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.operadora = cls.env['res.users'].create({
+            'name': 'Operadora Metabooks',
+            'login': 'operadora_metabooks',
+            'group_ids': [(6, 0, [
+                cls.env.ref('base.group_user').id,
+                cls.env.ref('liber_metabooks_integration.metabooks_manager_group').id,
+            ])],
+        })
+
+    def test_operadora_nao_e_administradora(self):
+        self.assertFalse(self.operadora.has_group('base.group_system'))
+
+    def test_buscar_gerar_e_marcar_como_enviada(self):
+        self._edit(metabooks_page_count=320)
+        batch = self._batch().with_user(self.operadora)
+        batch.action_prepare()
+        self.assertEqual(batch.line_ids.product_id, self.book)
+        self.assertTrue(batch.line_ids.change_ids,
+                        'o de/para vem do chatter, lido sem ser admin')
+        batch.action_generate()
+        batch.action_mark_sent()
+        self.assertEqual(batch.state, 'sent')
+        self.assertFalse(self.book.metabooks_export_pending)
+        self.assertTrue(self.book.metabooks_export_last_track)
+
+    def test_sem_o_grupo_de_envio_continua_barrado(self):
+        """O sudo é só do histórico: quem não tem o grupo não monta lote."""
+        from odoo.exceptions import AccessError
+        comum = self.env['res.users'].create({
+            'name': 'Usuária comum', 'login': 'usuaria_comum_mb',
+            'group_ids': [(6, 0, [self.env.ref('base.group_user').id])],
+        })
+        with self.assertRaises(AccessError):
+            self.env['metabooks.export.batch'].with_user(comum).create({})

@@ -303,3 +303,24 @@ botão não é orçado.
 **A lição que se repete.** Corrigi o orçamento em três crons em 19/08 e deixei o quarto —
 justamente o único armado no prod. Quando a causa é de desenho, ela vale para todos os
 irmãos, não só para aquele em que ela apareceu.
+
+## 22. A N1-Site recebia as sobras: o push servia uma conta só (2026-11-18)
+
+O dono perguntou se havia problema no estoque da n-1 junto ao Olist. O prod, sem
+erro nenhum no cron, dizia: **14 de 220** livros da N1-Site enviados em 48 h, contra
+364 de 581 da EdLab Press, e o `nextcall` do push parado em 18/11 02:00 às 18h.
+
+A causa é da §21, que resolveu o tempo de UMA conta e esqueceu que o cron serve as
+duas na mesma rodada. A EdLab Press vem primeiro (ordem por nome) e gastava o ciclo
+inteiro; a N1-Site só enviava no resto da passada em que a EdLab terminava. E ao
+terminar a EdLab zerava o cursor — na passada seguinte do MESMO job ela recomeçava
+do início e tomava o ciclo outra vez. Cada conta também declarava só a própria
+fila, então o "quanto falta" do job era de quem falou por último.
+
+**Correção.** A conta que termina guarda a rodada (`stock_push_rodada` = `nextcall`
+do cron) e, enquanto ela for a mesma, cede o tempo às outras. O cron declara por
+último a **soma** do que falta, fora só-leitura e conta que falhou (que prenderiam
+o job para sempre). Não pelo `lastcall`: o executor o grava com o relógio do
+INÍCIO da última execução, e a conta que terminasse nela seria dada como varrida na
+noite seguinte. Seis testes em `TestPushDuasContas`; com o modelo antigo, a
+primeira conta sobe cada livro duas vezes e eles falham.

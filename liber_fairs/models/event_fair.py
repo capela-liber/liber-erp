@@ -449,6 +449,39 @@ class EventFair(models.Model):
     # ------------------------------------------------------------------
     # transições
     # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
+    # a porteira da praça
+    # ------------------------------------------------------------------
+    PAPEIS_DA_PRACA = ('liber_fairs.group_fair_user',
+                       'liber_fairs_pos.group_fair_field')
+
+    @api.model
+    def _porteira_da_praca(self, registros):
+        """Quem pode apertar os botões que mexem no estoque da feira.
+
+        Fechar o dia, mandar reposição, explicar perda e mandar a mercadoria
+        de volta GRAVAM ESTOQUE: criam e validam transferência. O supervisor
+        da feira não tem (nem deve ter) o papel de Inventário, e até
+        14/11/2026 fechar o dia como ele morria de AccessError no meio do
+        movimento. É o mesmo desenho do Confirmar o que chegou: a porteira é
+        a permissão DE FEIRA, e o estoque se grava em sudo.
+
+        A porteira tem duas trancas: o papel (de Feiras da casa, ou de
+        supervisor escalado) e o direito de GRAVAR estes registros pelas
+        regras de cada um, que é o que prende o supervisor ao evento dele.
+        O `sudo()` mantém o usuário: o histórico continua assinado por quem
+        apertou.
+        """
+        if self.env.su:
+            return
+        usuario = self.env.user
+        if not any(self.env.ref(p, raise_if_not_found=False)
+                   and usuario.has_group(p) for p in self.PAPEIS_DA_PRACA):
+            raise UserError(_(
+                "This belongs to whoever works the fairs at the house, or "
+                "to the supervisor scheduled on the event."))
+        registros.check_access('write')
+
     def action_plan(self):
         for fair in self:
             # O analítico nasce junto com o plano do evento: a partir daqui
@@ -518,11 +551,32 @@ class EventFair(models.Model):
         classificar avaria título a título -- registra-se o que faltou, e a
         explicação vem depois em Perdas.
         """
+        # Porteira da praça: confere e segue em sudo, SEM chamar de novo -- a
+        # sobrescrita do liber_fairs_pos (que fecha os caixas) rodaria duas
+        # vezes.
+        self.env['event.fair']._porteira_da_praca(self)
+        self = self.sudo()  # noqa: PLW0642
         pickings = self.env['stock.picking']
         for fair in self:
             if fair.state != 'shipped':
                 raise UserError(_(
                     "Fair %s is not out to be returned.", fair.display_name))
+            # CARGA NA ESTRADA NÃO VOLTA PELO RETORNO (14/11/2026). No dev o
+            # gerente de teste apertou Retorno com a chegada ainda por
+            # conferir: a mesa estava vazia, a feira virou "retornada" e os
+            # trinta exemplares ficaram presos no trânsito de uma feira que
+            # a praça já não alcança. Primeiro se confere o que chegou.
+            na_estrada = fair.picking_ids.filtered(
+                lambda p: p.fair_operation == 'receipt'
+                and p.fair_on_the_road
+                and p.state not in ('done', 'cancel'))
+            if na_estrada:
+                raise UserError(_(
+                    "%(feira)s still has a load on the road: check "
+                    "%(chegada)s first, in Receipts. Returning now would "
+                    "leave those copies stuck in transit.",
+                    feira=fair.display_name,
+                    chegada=', '.join(na_estrada.mapped('name'))))
             pendente = fair._pendencia_de_retorno()
             if pendente:
                 raise UserError(_(
@@ -742,7 +796,7 @@ class EventFair(models.Model):
     # ------------------------------------------------------------------
     def action_view_pickings(self):
         self.ensure_one()
-        return {
+        acao = {
             'type': 'ir.actions.act_window',
             'name': _('Fair Transfers'),
             'res_model': 'stock.picking',
@@ -750,6 +804,13 @@ class EventFair(models.Model):
             'domain': [('fair_id', '=', self.id)],
             'context': {'default_fair_id': self.id},
         }
+        # Quem não é do depósito lê a transferência, não a edita: a mesma
+        # ficha só de leitura dos Recebimentos (ver fair_receipt_views.xml).
+        if not self.env.user.has_group('stock.group_stock_user'):
+            acao['views'] = [
+                (False, 'list'),
+                (self.env.ref('liber_fairs.view_fair_receipt_form').id, 'form')]
+        return acao
 
     def action_view_losses(self):
         self.ensure_one()

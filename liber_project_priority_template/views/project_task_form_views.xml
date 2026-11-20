@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      Tarefa-mãe legível dentro do card.
+
+      No kanban, a subtarefa fora do board da mãe mostra o nome dela sob o
+      título (é o livro: "Planejamento de marketing" / "Entre espelhos"). Ao
+      abrir o card, o nome sumia: o form só tinha o botão "Tarefa-mãe", sem
+      nome, e o campo parent_id no modo desenvolvedor. Pedido em 19/11/2026:
+      o campo já existe, precisa estar legível. Linha sob o título, só leitura
+      (trocar a mãe continua onde já era), link que abre o card-mãe. Sem
+      rótulo (19/11: "já dá pra saber que é isso").
+    -->
+    <record id="view_task_form_mother_task_line" model="ir.ui.view">
+        <field name="name">project.task.form — tarefa-mãe sob o título</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name'][hasclass('o_task_name')]/../.." position="after">
+                <div class="o_task_mother_line d-flex align-items-baseline mb-2" invisible="not parent_id">
+                    <field name="parent_id" readonly="1" class="fs-5"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

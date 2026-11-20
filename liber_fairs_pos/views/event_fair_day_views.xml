@@ -8,13 +8,63 @@
             <!-- Ao lado do Vendido, que é subtração, o número que o BALCÃO
                  registrou. A diferença entre os dois é venda que não passou
                  pelo caixa, ou exemplar que sumiu da mesa. -->
+            <!-- "Fora do caixa" no alto e na coluna (14/11/2026): com caixa,
+                 o Vendido da contagem é o que sumiu da mesa SEM passar por
+                 ele, e o nome Vendido fazia parecer que a venda do caixa não
+                 tinha sido contada. O número do balcão vem antes. -->
+            <xpath expr="//sheet/group/group/field[@name='qty_sold']"
+                   position="before">
+                <field name="pos_qty_day"/>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='qty_sold']"
+                   position="attributes">
+                <attribute name="string">Off the register</attribute>
+            </xpath>
             <xpath expr="//field[@name='line_ids']/list/field[@name='qty_sold']"
-                   position="after">
+                   position="attributes">
+                <attribute name="string">Off the register</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='qty_sold']"
+                   position="before">
                 <field name="qty_pos" readonly="1" optional="show"/>
                 <!-- O dia fica à mão de quem quiser, escondido por padrão:
                      a pergunta do fechamento é sobre a MESA, e a mesa é o
                      acumulado. -->
                 <field name="qty_pos_day" readonly="1" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- NA LISTA DE FECHAMENTOS e na aba da feira, o número do BALCÃO ao lado
+         do da contagem (14/11/2026). Com caixa, o "Vendido" da contagem é o
+         que sumiu da mesa SEM passar por ele, e por isso muda de nome aqui;
+         feira sem caixa continua chamando de Vendido. -->
+    <record id="view_event_fair_day_list_pos" model="ir.ui.view">
+        <field name="name">event.fair.day.list.pos</field>
+        <field name="model">event.fair.day</field>
+        <field name="inherit_id" ref="liber_fairs.view_event_fair_day_list"/>
+        <field name="arch" type="xml">
+            <field name="qty_sold" position="before">
+                <field name="pos_qty_day"/>
+            </field>
+            <field name="qty_sold" position="attributes">
+                <attribute name="string">Off the register</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_event_fair_form_days_pos" model="ir.ui.view">
+        <field name="name">event.fair.form.days.pos</field>
+        <field name="model">event.fair</field>
+        <field name="inherit_id" ref="liber_fairs.view_event_fair_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='day_ids']/list/field[@name='qty_sold']"
+                   position="before">
+                <field name="pos_qty_day"/>
+            </xpath>
+            <xpath expr="//field[@name='day_ids']/list/field[@name='qty_sold']"
+                   position="attributes">
+                <attribute name="string">Off the register</attribute>
             </xpath>
         </field>
     </record>

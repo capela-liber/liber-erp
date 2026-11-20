@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Liber Project Stage Jobs',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.2',
     'summary': 'Entering a column schedules the jobs of that column as activities, dated from the deadline',
     'description': """
 Jobs por coluna — um módulo para a **produção editorial**.

@@ -1,0 +1,31 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_copyright_contracts_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_copyright_contracts_pos
+#: model:ir.model.fields,field_description:liber_copyright_contracts_pos.field_account_analytic_line__edlab_source_pos_line_id
+msgid "Source PoS Line"
+msgstr "Linha do PDV de origem"
+
+#. module: liber_copyright_contracts_pos
+#: model:ir.model.fields,help:liber_copyright_contracts_pos.field_account_analytic_line__edlab_source_pos_line_id
+msgid ""
+"Point of Sale line (counter sale without invoice) this royalty accrued from."
+msgstr ""
+"Linha do PDV (venda de balcão sem fatura) que gerou este direito autoral."
+
+#. module: liber_copyright_contracts_pos
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_pos.view_royalty_debt_search_pos
+msgid "Accrued at the PoS"
+msgstr "Gerado no PDV"

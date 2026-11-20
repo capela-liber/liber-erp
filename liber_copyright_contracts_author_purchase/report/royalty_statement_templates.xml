@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Book purchases paid with royalties: below "Payable" in the summary
+         (they come off the net, after the IRRF), and listed one by one
+         before the advances. -->
+    <template id="report_royalty_statement_author_purchase"
+              inherit_id="liber_copyright_contracts_reports.report_royalty_statement_document">
+
+        <xpath expr="//span[@t-esc=&quot;st['net']&quot;]/ancestor::tr[1]" position="after">
+            <t t-if="st.get('book_purchases_offset')">
+                <tr>
+                    <td><strong>Books bought (paid with royalties)</strong></td>
+                    <td class="text-end"><span t-esc="-st['book_purchases_offset']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                </tr>
+                <tr style="border-top: 2px solid #000;">
+                    <td><strong>Net to receive</strong></td>
+                    <td class="text-end"><strong><span t-esc="st['net_after_purchases']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></strong></td>
+                </tr>
+            </t>
+            <t t-if="st.get('book_purchases_carried')">
+                <tr>
+                    <td><em>Book purchases still to offset (next statements)</em></td>
+                    <td class="text-end"><em><span t-esc="st['book_purchases_carried']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></em></td>
+                </tr>
+            </t>
+        </xpath>
+
+        <xpath expr="//t[@t-if=&quot;st['advances']&quot;]" position="before">
+            <t t-if="st.get('book_purchases')">
+                <div style="margin-top: 24px;">
+                    <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">book purchases</div>
+                    <table class="table table-sm o_main_table royalty-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Invoice</th>
+                                <th>Order</th>
+                                <th class="text-end">Amount</th>
+                                <th class="text-end">To offset</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="st['book_purchases']" t-as="bp">
+                                <td><span t-esc="bp['date_label']"/></td>
+                                <td><span t-esc="bp['invoice']"/></td>
+                                <td><span t-esc="bp['origin']"/></td>
+                                <td class="text-end"><span t-esc="bp['amount']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                                <td class="text-end"><span t-esc="bp['pending']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="font-weight: bold; border-top: 2px solid #000;">
+                                <td colspan="4" class="text-end">Total</td>
+                                <td class="text-end"><span t-esc="st['book_purchases_pending']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <p style="color: #555; font-size: 0.9em;"><em>Books bought at the author price and paid with royalties. They are deducted from the net, after the IRRF; what the net does not cover is carried to the next statement.</em></p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

@@ -124,6 +124,27 @@ class TestPriorityTemplate(TransactionCase):
         # e as netas não disparam nada por conta própria
         self.assertFalse(grandchildren.child_ids)
 
+    def test_subtasks_get_the_cards_deadline(self):
+        """O Prazo final do card vai para as subtarefas da estrela, netas incluídas."""
+        self._template('Com filhas', '3', self.backlog, self.writer, inside=['Filha A'])
+        deadline = '2026-12-10 18:00:00'
+        task = self._new_task(priority='3', date_deadline=deadline)
+        block = task.child_ids | task.child_ids.child_ids
+        self.assertEqual(len(block), 2)
+        self.assertEqual(set(block.mapped('date_deadline')), {task.date_deadline})
+        # copiar o prazo não é mexer: o bloco continua intocado
+        self.assertTrue(all(block.mapped('priority_template_pristine')))
+
+    def test_deadline_set_before_the_star_is_copied(self):
+        task = self._new_task(date_deadline='2026-12-10 18:00:00')
+        task.priority = '2'
+        self.assertEqual(set(task.child_ids.mapped('date_deadline')), {task.date_deadline})
+
+    def test_card_without_deadline_gives_subtasks_without_one(self):
+        task = self._new_task(priority='2')
+        self.assertEqual(len(task.child_ids), 2)
+        self.assertFalse(any(task.child_ids.mapped('date_deadline')))
+
     def test_template_of_another_project_is_ignored(self):
         self._template('Modelo do Design', '2', None, self.designer, project=self.design)
         task = self._new_task(priority='2')

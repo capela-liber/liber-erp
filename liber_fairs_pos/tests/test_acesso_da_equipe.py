@@ -260,6 +260,28 @@ class TestAcessoDaEquipe(TransactionCase):
         self.assertIn(self.pdv, usuario.all_group_ids,
                       "Ele ainda trabalha a outra feira")
 
+    def test_moving_to_the_next_fair_does_not_leave_the_key_behind(self):
+        """Escalado na próxima feira antes de a primeira acabar: no fim de
+        tudo, a pessoa não pode ficar com papel nenhum (14/11/2026, no dev:
+        a segunda feira não registrava como dela o papel que a primeira deu,
+        e ninguém o tirava)."""
+        contato, usuario = self._pessoa('Troca de Feira')
+        primeira = self._feira('Primeira feira')
+        segunda = self._feira('Segunda feira')
+        primeira.action_plan()
+        segunda.action_plan()
+        linha = self._escalar(primeira, contato, 'manager')
+        self._escalar(segunda, contato, 'manager')
+        # Sai da primeira (como na troca do dev), e a segunda segue.
+        linha.unlink()
+        usuario.invalidate_recordset()
+        self.assertIn(self.campo, usuario.all_group_ids,
+                      "A segunda feira ainda precisa dele")
+        segunda.state = 'returned'
+        usuario.invalidate_recordset()
+        self.assertNotIn(self.campo, usuario.all_group_ids)
+        self.assertNotIn(self.pdv, usuario.all_group_ids)
+
     def test_taking_somebody_off_the_team_takes_the_access(self):
         contato, usuario = self._pessoa('Saiu da Escala')
         fair = self._feira('Feira da escala')

@@ -25,4 +25,31 @@
         </field>
     </record>
 
+    <!-- The "Locate" list: invoices that belong to no contract, with the
+         header button that links the selected ones to the contract the list
+         was opened from. Its own view, so the button never shows on the
+         ordinary invoice list. -->
+    <record id="view_move_list_license_locate" model="ir.ui.view">
+        <field name="name">account.move.list.license.locate</field>
+        <field name="model">account.move</field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" default_order="invoice_date desc">
+                <header>
+                    <button name="action_edlab_open_license_link" type="object"
+                            string="Link to this contract" class="btn-primary"/>
+                </header>
+                <field name="name"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="invoice_date"/>
+                <field name="ref" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_untaxed_signed" string="Untaxed" sum="Total"/>
+                <field name="state" widget="badge"/>
+                <field name="payment_state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
 </odoo>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-08 11:49+0000\n"
-"PO-Revision-Date: 2026-09-08 11:49+0000\n"
+"POT-Creation-Date: 2026-11-15 14:36+0000\n"
+"PO-Revision-Date: 2026-11-15 14:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -22,7 +22,7 @@ msgid ""
 "%(feira)s has not shipped yet: there is nothing to declare.\n"
 "\n"
 "Validate %(mov)s first — the note travels with the load, and a note declaring books that did not leave does not match the van."
-msgstr ""
+msgstr "%(feira)s ainda não foi despachada: não há nada a declarar.\n\nValide %(mov)s primeiro — a nota viaja com a carga, e uma nota que declara livros que não saíram não bate com a van."
 
 #. module: liber_fairs_nfe
 #. odoo-python
@@ -69,14 +69,18 @@ msgid "Display Name"
 msgstr "Nome exibido"
 
 #. module: liber_fairs_nfe
+#: model:ir.model.fields,field_description:liber_fairs_nfe.field_account_bank_statement_line__fair_id
+#: model:ir.model.fields,field_description:liber_fairs_nfe.field_account_move__fair_id
+msgid "Event"
+msgstr "Feira"
+
+#. module: liber_fairs_nfe
 #. odoo-python
 #: code:addons/liber_fairs_nfe/models/event_fair.py:0
 msgid "Every shipment of %s already has its note."
 msgstr "Toda remessa de %s já tem a sua nota."
 
 #. module: liber_fairs_nfe
-#: model:ir.model.fields,field_description:liber_fairs_nfe.field_account_bank_statement_line__fair_id
-#: model:ir.model.fields,field_description:liber_fairs_nfe.field_account_move__fair_id
 #: model:ir.model.fields.selection,name:liber_fairs_nfe.selection__account_journal__remessa_kind__event
 #: model:ir.model.fields.selection,name:liber_fairs_nfe.selection__account_move__remessa_origin__event
 msgid "Fair"
@@ -143,14 +147,14 @@ msgstr "Nota fiscal"
 #: model:ir.model.fields,field_description:liber_fairs_nfe.field_res_config_settings__id
 #: model:ir.model.fields,field_description:liber_fairs_nfe.field_stock_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: liber_fairs_nfe
 #: model_terms:ir.ui.view,arch_db:liber_fairs_nfe.view_event_fair_form_nfe
 msgid ""
 "Issues one simples remessa note per shipment already out, to ourselves, "
 "under the fair fiscal position."
-msgstr ""
+msgstr "Emite uma nota de simples remessa por despacho já saído, para nós mesmos, com a posição fiscal de feira."
 
 #. module: liber_fairs_nfe
 #: model:ir.model,name:liber_fairs_nfe.model_account_journal
@@ -165,7 +169,7 @@ msgstr "Lançamento de diário"
 #. module: liber_fairs_nfe
 #: model:ir.model.fields,field_description:liber_fairs_nfe.field_event_fair__note_count
 msgid "Note Count"
-msgstr ""
+msgstr "Notas"
 
 #. module: liber_fairs_nfe
 #: model_terms:ir.ui.view,arch_db:liber_fairs_nfe.view_event_fair_form_nfe
@@ -175,7 +179,7 @@ msgstr "Notas"
 #. module: liber_fairs_nfe
 #: model:ir.model.fields,field_description:liber_fairs_nfe.field_event_fair__pickings_without_note
 msgid "Pickings Without Note"
-msgstr ""
+msgstr "Transferências sem nota"
 
 #. module: liber_fairs_nfe
 #: model:ir.model.fields,field_description:liber_fairs_nfe.field_event_fair__note_move_ids
@@ -199,7 +203,7 @@ msgid ""
 "Remessa para exposição ou feira (5.914 / 6.914). The note is issued to "
 "ourselves and must never bill anyone: it needs Auto Invoice Paid with its "
 "account, and one account mapping starting on a revenue account."
-msgstr ""
+msgstr "Remessa para exposição ou feira (5.914 / 6.914). A nota é emitida para nós mesmos e nunca pode cobrar ninguém: precisa de Fatura paga automaticamente com a sua conta, e de um mapeamento de conta que parta de uma conta de receita."
 
 #. module: liber_fairs_nfe
 #: model:ir.model.fields,help:liber_fairs_nfe.field_res_company__fair_shipment_fiscal_position_id
@@ -209,20 +213,20 @@ msgid ""
 "Paid with its account, and exactly one account mapping starting on a revenue"
 " account: a remessa is not revenue, and the map is what moves it out of "
 "revenue."
-msgstr ""
+msgstr "Remessa para exposição ou feira (CFOP 5.914 / 6.914). Precisa de Fatura paga automaticamente com a sua conta, e de exatamente um mapeamento de conta que parta de uma conta de receita: remessa não é receita, e o mapeamento é o que a tira da receita."
 
 #. module: liber_fairs_nfe
 #. odoo-python
 #: code:addons/liber_fairs_nfe/models/event_fair.py:0
 msgid "Remessas de Feira"
-msgstr ""
+msgstr "Remessas de Feira"
 
 #. module: liber_fairs_nfe
 #: model_terms:ir.ui.view,arch_db:liber_fairs_nfe.res_config_settings_view_form_fairs
 msgid ""
 "Retorno de mercadoria remetida para exposição ou feira (1.914 / 2.914). Not "
 "used yet: the return note comes with the return count."
-msgstr ""
+msgstr "Retorno de mercadoria remetida para exposição ou feira (1.914 / 2.914). Ainda não usado: a nota de retorno vem com a contagem do retorno."
 
 #. module: liber_fairs_nfe
 #: model:ir.model.fields,help:liber_fairs_nfe.field_res_company__fair_return_fiscal_position_id
@@ -230,12 +234,20 @@ msgstr ""
 msgid ""
 "Retorno de mercadoria remetida para exposição ou feira (CFOP 1.914 / 2.914)."
 " Not used yet: the return note comes with the return count."
-msgstr ""
+msgstr "Retorno de mercadoria remetida para exposição ou feira (CFOP 1.914 / 2.914). Ainda não usado: a nota de retorno vem com a contagem do retorno."
 
 #. module: liber_fairs_nfe
 #: model:ir.model.fields,help:liber_fairs_nfe.field_event_fair__pickings_without_note
 msgid "Shipments already out with no fiscal note covering them."
 msgstr "Remessas já despachadas sem nota fiscal que as cubra."
+
+#. module: liber_fairs_nfe
+#: model:ir.model.fields,help:liber_fairs_nfe.field_account_bank_statement_line__fair_id
+#: model:ir.model.fields,help:liber_fairs_nfe.field_account_move__fair_id
+msgid ""
+"The event this cost belongs to. It puts the document in the event's Costs "
+"tab and carries the event's analytic account."
+msgstr "O evento a que este custo pertence. Põe o documento na aba Custos do evento e leva a conta analítica do evento."
 
 #. module: liber_fairs_nfe
 #. odoo-python
@@ -253,7 +265,7 @@ msgid ""
 "The fair shipment fiscal position of %(empresa)s is not ready: it needs Auto Invoice Paid and its account. Set it in Settings > Fairs.\n"
 "\n"
 "A remessa para feira must never bill anyone: the books are going to our own table, and the company cannot owe money to itself."
-msgstr ""
+msgstr "A posição fiscal de remessa para feira de %(empresa)s não está pronta: precisa de Fatura paga automaticamente e da sua conta. Configure em Definições > Feiras.\n\nA remessa para feira nunca pode cobrar ninguém: os livros vão para a nossa própria mesa, e a empresa não pode dever dinheiro a si mesma."
 
 #. module: liber_fairs_nfe
 #: model:ir.model,name:liber_fairs_nfe.model_stock_picking
@@ -271,7 +283,7 @@ msgstr "Qual operação este diário de remessa atende. Cada tipo lança na sua 
 #. odoo-python
 #: code:addons/liber_fairs_nfe/models/event_fair.py:0
 msgid "fair_id"
-msgstr ""
+msgstr "fair_id"
 
 #. module: liber_fairs_nfe
 #. odoo-python

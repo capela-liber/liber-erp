@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- A rede da feira cai. O cupom que não saiu volta a ser tentado sozinho,
+         com a mesma referência: se a Focus chegou a autorizar, é aquele que
+         volta, e não um segundo. -->
+    <record id="cron_nfce_reenviar" model="ir.cron">
+        <field name="name">NFC-e: reenviar as que falharam</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_nfce_reenviar()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

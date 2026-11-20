@@ -70,3 +70,58 @@ registry.category("web_tour.tours").add("copyright_licensing_tour", {
         },
     ],
 });
+
+/**
+ * "Localizar", como GERENTE com Faturamento: do contrato, a lista das
+ * faturas soltas; marcar a avulsa, "Vincular a este contrato", e na janela
+ * a obra já vem (contrato de uma obra só). Prova o botão na caixa, a lista
+ * própria com o botão no cabeçalho e o assistente abrindo com o direito do
+ * perfil.
+ */
+registry.category("web_tour.tours").add("copyright_license_locate_tour", {
+    steps: () => [
+        {
+            trigger: ".o-form-buttonbox .o_button_more",
+            content: "Unfold the rest of the button box",
+            run: "click",
+        },
+        {
+            trigger: "button[name='action_view_license_invoices']",
+            content: "Open the contract's licensing list",
+            run: "click",
+        },
+        {
+            trigger: ".o_control_panel .o_cp_action_menus button:has(.fa-cog)",
+            content: "Open the list's cog menu",
+            run: "click",
+        },
+        {
+            trigger: ".o-dropdown--menu .dropdown-item:contains('Locate licences made outside the module')",
+            content: "Locate licences made outside the module",
+            run: "click",
+        },
+        {
+            trigger: ".o_list_view .o_data_row:contains('Editora Didática') .o_list_record_selector input",
+            content: "Pick the loose invoice",
+            run: "click",
+        },
+        {
+            trigger: ".o_list_view button[name='action_edlab_open_license_link']",
+            content: "Link it to this contract",
+            run: "click",
+        },
+        {
+            trigger: ".modal .o_field_widget[name='line_ids'] .o_data_row td[name='work_id']:contains('Cante lá')",
+            content: "The work comes filled (single-work contract)",
+        },
+        {
+            trigger: ".modal button[name='action_link']",
+            content: "Link",
+            run: "click",
+        },
+        {
+            trigger: ".o_notification:contains('linked')",
+            content: "Linked",
+        },
+    ],
+});

@@ -12,6 +12,8 @@ frentes de pagamento, e uma fila só é uma fila que não anda.
 """
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import formatLang
+from markupsafe import Markup
 
 
 class EventFair(models.Model):
@@ -103,6 +105,19 @@ class EventFair(models.Model):
         string='Cost of books sold', currency_field='company_currency_id',
         compute='_compute_resultado',
         help="What the copies sold at the register cost the house.")
+    # A EQUIPE NO SALDO DESDE O PRIMEIRO DIA (15/11/2026). A comissão só
+    # aparecia depois do Retorno, quando a conta nascia -- e não nascia se
+    # faltasse configuração. O dono abriu o Saldo de uma feira retornada e
+    # perguntou "aqui deveria aparecer a comissão". Agora a linha vem da
+    # escala; existindo a conta, vale a conta (o financeiro pode tê-la
+    # ajustado). As contas da equipe saem de "Despesas" para não contar duas
+    # vezes.
+    team_cost_total = fields.Monetary(
+        string='Team (commission and dailies)',
+        currency_field='company_currency_id', compute='_compute_resultado',
+        help="What the house pays the event team: commission and dailies, "
+             "less their share of the losses. Counted from the team list "
+             "while the fair is on; once the team bills exist, their amount.")
     result_total = fields.Monetary(
         string='Result', currency_field='company_currency_id',
         compute='_compute_resultado',
@@ -111,18 +126,26 @@ class EventFair(models.Model):
              "the fair make money?")
 
     @api.depends('bill_ids.amount_total', 'bill_ids.state',
-                 'pos_amount_total', 'pos_config_ids')
+                 'pos_amount_total', 'pos_config_ids',
+                 'cashier_ids.net_amount', 'cashier_ids.bill_id.amount_total',
+                 'cashier_ids.bill_id.state')
     def _compute_resultado(self):
         for fair in self:
-            contas = fair.bill_ids.filtered(
+            da_equipe = fair.cashier_ids.bill_id.filtered(
                 lambda c: c.state != 'cancel')
+            contas = fair.bill_ids.filtered(
+                lambda c: c.state != 'cancel') - da_equipe
             # Nota de crédito de fornecedor devolve dinheiro: entra com sinal.
             fair.cost_total = sum(
                 c.amount_total * (-1 if c.move_type == 'in_refund' else 1)
                 for c in contas)
+            fair.team_cost_total = sum(
+                operador.bill_id.amount_total
+                if operador.bill_id in da_equipe else operador.net_amount
+                for operador in fair.cashier_ids)
             fair.cogs_total = fair._custo_do_que_vendeu()
             fair.result_total = (fair.pos_amount_total - fair.cogs_total
-                                 - fair.cost_total)
+                                 - fair.team_cost_total - fair.cost_total)
 
     def _custo_do_que_vendeu(self):
         """O custo dos exemplares que passaram pelo caixa.
@@ -140,17 +163,63 @@ class EventFair(models.Model):
             [('order_id.config_id', 'in', configs.ids),
              ('order_id.state', '!=', 'cancel')],
             ['product_id'], ['qty:sum'])
-        return sum(produto.standard_price * qtd for produto, qtd in agrupado)
+        # O custo é POR EMPRESA no 19: o da empresa da feira, e não o da
+        # empresa ativa de quem abre a tela (15/11/2026).
+        return sum(produto.with_company(self.company_id).standard_price * qtd
+                   for produto, qtd in agrupado)
 
-    def action_view_bills(self):
-        """A lista das contas do evento, pelo botão do alto."""
+    def action_view_balance(self):
+        """A conta do saldo inteira, numa janela: o que vendeu, o que custou."""
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
+            'name': _('Balance of %s', self.display_name),
+            'res_model': 'event.fair',
+            'res_id': self.id,
+            'view_mode': 'form',
+            'views': [(self.env.ref(
+                'liber_fairs_pos.view_event_fair_balance_form').id, 'form')],
+            'target': 'new',
+        }
+
+    def action_view_bills(self):
+        """A lista das despesas do evento, aberta pela janela do Saldo.
+
+        O botão mostra o SALDO, e quem clica num número quer ver de onde ele
+        sai. Sem despesa lançada a lista vinha vazia e muda ("cliquei e não
+        aparece nada", 15/11/2026). A tela vazia agora mostra a conta.
+        """
+        self.ensure_one()
+        def dinheiro(valor):
+            return formatLang(self.env, valor,
+                              currency_obj=self.company_currency_id)
+        ajuda = Markup(
+            '<p class="o_view_nocontent_smiling_face">%s</p><p>%s</p><p>%s</p>'
+        ) % (
+            _("No expenses recorded for this event yet"),
+            _("Balance: sold at the register %(vendido)s, minus the cost of "
+              "the books sold %(livros)s, minus the team %(equipe)s, minus "
+              "the expenses %(despesas)s, equals %(saldo)s.",
+              vendido=dinheiro(self.pos_amount_total),
+              livros=dinheiro(self.cogs_total),
+              equipe=dinheiro(self.team_cost_total),
+              despesas=dinheiro(self.cost_total),
+              saldo=dinheiro(self.result_total)),
+            _("To record an expense of the event (freight, stand, travel), "
+              "click New: the bill comes already linked to it."),
+        )
+        return {
+            'type': 'ir.actions.act_window',
             'name': _('Costs of %s', self.display_name),
+            'help': ajuda,
             'res_model': 'account.move',
             'view_mode': 'list,form',
-            'domain': [('fair_id', '=', self.id)],
+            # SÓ O QUE FORMA A LINHA "DESPESAS" DO SALDO (15/11/2026). Pela feira
+            # apenas, vinham a nota fiscal de retorno (remessa, não despesa) e
+            # as contas da equipe, que no Saldo têm linha própria.
+            'domain': [('fair_id', '=', self.id),
+                       ('move_type', 'in', ('in_invoice', 'in_refund')),
+                       ('id', 'not in', self.cashier_ids.bill_id.ids)],
             'context': {
                 'default_move_type': 'in_invoice',
                 'default_fair_id': self.id,
@@ -207,6 +276,11 @@ class EventFair(models.Model):
                 "after the return is checked, and paying before that is "
                 "paying over a number that will still change.",
                 self.display_name))
+        if self._retorno_pendente_no_deposito():
+            raise UserError(_(
+                "The warehouse has not checked what came back from %s yet. "
+                "Copies can still go missing on the way, and the team bills "
+                "wait for that count.", self.display_name))
         produto = self.company_id.fair_service_product_id
         if not produto:
             raise UserError(_(
@@ -225,19 +299,12 @@ class EventFair(models.Model):
                 'fair_id': self.id,
                 'partner_id': operador.partner_id.id,
                 'invoice_date': fields.Date.context_today(self),
-                'ref': _('%(feira)s — %(pessoa)s', feira=self.display_name,
+                'ref': _('Team settlement — %(feira)s — %(pessoa)s',
+                         feira=self.display_name,
                          pessoa=operador.partner_id.name),
                 'company_id': self.company_id.id,
-                'invoice_line_ids': [(0, 0, {
-                    'product_id': produto.id,
-                    'name': _(
-                        "%(feira)s: %(dias)s day(s) and commission, less the "
-                        "share of what the event lost",
-                        feira=self.display_name, dias=operador.days),
-                    'quantity': 1,
-                    'price_unit': operador.net_amount,
-                    'analytic_distribution': {str(analitico.id): 100},
-                })],
+                'invoice_line_ids': operador._linhas_da_conta(
+                    produto, analitico),
             })
             operador.sudo().bill_id = conta.id
             contas |= conta
@@ -256,6 +323,20 @@ class EventFair(models.Model):
                         self.cashier_ids.mapped('bill_id').ids)],
         }
 
+    def _retorno_pendente_no_deposito(self):
+        """As chegadas de volta que o depósito ainda não conferiu."""
+        self.ensure_one()
+        return self.picking_ids.filtered(
+            lambda p: p.fair_operation == 'return'
+            and p.state not in ('done', 'cancel'))
+
+    def _retorno_conferido_no_deposito(self):
+        """O depósito conferiu a última volta: agora a equipe tem conta."""
+        prontas = self.filtered(
+            lambda f: f.state == 'returned'
+            and not f._retorno_pendente_no_deposito())
+        prontas._contas_da_equipe_no_fechamento()
+
     def _contas_da_equipe_no_fechamento(self):
         """Encerrar o evento já deixa as contas da equipe prontas.
 
@@ -269,9 +350,16 @@ class EventFair(models.Model):
         números forem preenchidos.
         """
         for fair in self:
-            if not fair.company_id.fair_service_product_id:
-                continue
             if not fair.cashier_ids.filtered(lambda c: c.net_amount > 0):
+                continue
+            if not fair.company_id.fair_service_product_id:
+                # Antes pulava CALADO (15/11/2026): o evento voltava, a
+                # comissão ficava sem conta e ninguém era avisado.
+                fair.message_post(body=_(
+                    "The team bills were not created: %(empresa)s has no "
+                    "service that pays the event team. Set it in Settings > "
+                    "Fairs, then use the button in the Commissions tab.",
+                    empresa=fair.company_id.name))
                 continue
             try:
                 with self.env.cr.savepoint():
@@ -285,11 +373,35 @@ class EventFair(models.Model):
                     "sorted.", erro=str(erro)[:200]))
         return True
 
-    def action_view_bills(self):
+    # NOME PRÓPRIO (15/11/2026). Chamava-se `action_view_bills`, como o
+    # botão do Saldo lá em cima, e o Python fica com a ÚLTIMA definição: o
+    # Saldo abria as contas da equipe, vazias até o Retorno, e o dono
+    # clicava e "não aparecia nada".
+    def action_view_team_settlement(self):
+        """O acerto de cada pessoa, durante a feira e depois dela."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Team settlement of %s', self.display_name),
+            'res_model': 'event.fair.cashier',
+            'view_mode': 'list',
+            'views': [(self.env.ref(
+                'liber_fairs_pos.view_event_fair_cashier_settlement_list').id,
+                'list')],
+            'domain': [('fair_id', '=', self.id)],
+        }
+
+    def action_view_team_bills(self):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
             'name': _('Team bills'),
+            'help': Markup(
+                '<p class="o_view_nocontent_smiling_face">%s</p><p>%s</p>') % (
+                _("The team bills are created when the event comes home"),
+                _("Until then, the amount in the balance comes from the "
+                  "Commissions tab: commission on each register, dailies, "
+                  "less the share of the losses.")),
             'res_model': 'account.move',
             'view_mode': 'list,form',
             'domain': [('id', 'in',
@@ -349,6 +461,9 @@ class EventFair(models.Model):
                         'is_cash_count')):
                 caixa.sudo().payment_method_ids = [Command.link(
                     self.company_id._fair_free_drawer().id)]
+            # E as outras formas de hoje: o PIX que a empresa passou a
+            # aceitar depois que esta feira voltou também vale para ela.
+            self.company_id._fair_sync_payment_methods()
         for operador in todos.cashier_ids.filtered(
                 lambda c: not c.pos_config_id):
             caixa = self._criar_caixa(operador)
@@ -604,6 +719,13 @@ class EventFair(models.Model):
         """
         self.ensure_one()
         company = self.company_id
+        # A CONTA DA EMPRESA COBRE (14/11/2026). Desde 03/11 a "conta de
+        # receita das vendas" dos caixas de feira é a conta padrão do diário
+        # de cada caixa, e é ela que o fechamento usa para título sem conta
+        # própria. Com ela configurada -- e sem ela nenhum caixa nasce --, o
+        # aviso era alarme falso: dizia que o caixa não fecharia, e fechava.
+        if company.fair_income_account_id:
+            return produtos.browse()
         sem_conta = produtos.with_company(company).filtered(
             lambda p: not p.property_account_income_id
             and not p.categ_id.property_account_income_categ_id)
@@ -642,7 +764,38 @@ class EventFair(models.Model):
         escondido no meio do movimento de estoque.
         """
         self._fechar_caixas()
-        return super().action_return()
+        res = super().action_return()
+        return self._saida_limpa_da_praca(res)
+
+    def _saida_limpa_da_praca(self, res):
+        """Quem retornou e perdeu o acesso ali mesmo não fica numa tela morta.
+
+        O Retorno é do supervisor (decisão do dono em 14/11/2026: ele está na
+        praça quando a feira acaba). Só que o mesmo clique tira o acesso
+        dele, e a tela tentava recarregar a feira e dava "sem permissão" em
+        sequência. Agora ele recebe o aviso e vai para Mensagens, que é o que
+        sobra para ele. Quem ainda trabalha outra feira aberta segue onde
+        está.
+        """
+        usuario = self.env.user
+        if self.env.is_superuser() \
+                or usuario.has_group('liber_fairs.group_fair_user') \
+                or usuario.has_group('liber_fairs_pos.group_fair_cashier'):
+            return res
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'type': 'info',
+                'sticky': True,
+                'title': _("Fair closed"),
+                'message': _(
+                    "The goods are on their way back to the warehouse, and "
+                    "your access to this event has ended."),
+                'next': self.env['ir.actions.actions']._for_xml_id(
+                    'mail.action_discuss'),
+            },
+        }
 
     def _fechar_caixas(self):
         """Fecha as sessões abertas dos caixas desta feira.
@@ -724,7 +877,9 @@ class EventFair(models.Model):
         evento fecha de verdade.
         """
         res = super()._ao_retornar()
-        self._contas_da_equipe_no_fechamento()
+        # As contas da equipe NÃO nascem mais aqui (15/11/2026, regra do
+        # dono): "só depois do fechamento do retorno ao depósito, porque
+        # livros podem sumir". Ver `_retorno_conferido_no_deposito`.
         # O caixa da feira que acabou SAI DA LISTA de quem opera PDV todo
         # dia: ele é arquivado, não apagado -- a venda que passou por ele
         # continua existindo, e é ela que diz quanto a feira rendeu.

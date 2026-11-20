@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão. A rota /liber/docs/ serve o mesmo arquivo sem
+   cache; quem chegar pelo caminho antigo vai para lá. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupom fiscal no balcão (NFC-e) — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Fiscal<span class="sep">›</span>Cupom fiscal no balcão (NFC-e)</div>
+      <h1>Cupom fiscal no balcão (NFC-e)</h1>
+      <p class="lead">A venda paga no Ponto de Venda sai com NFC-e na hora, e o recibo que o cliente leva já é o cupom fiscal: chave de acesso, QR Code da <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr> e protocolo. Este manual diz como ligar, como cancelar e, principalmente, o que acontece quando falta internet.</p>
+
+      <h2 id="visao-geral">Visão geral</h2>
+      <p>A NFC-e é o cupom fiscal eletrônico do varejo (modelo 65). Ela sai pela mesma Focus <abbr class="sigla" title="Nota Fiscal eletrônica: o documento fiscal da venda ou da remessa, autorizado pela SEFAZ.">NFe</abbr> da <a href="liber_nfe_focus.html">emissão de NF-e</a>, com o mesmo token, mas tem um jeito próprio: é <b>síncrona</b>. A <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr> responde na mesma hora, e o recibo só é impresso depois da resposta.</p>
+      <ul>
+        <li><b>A venda nunca se perde por causa da nota.</b> Se o cupom não sair, a venda fica gravada, o pedido fica marcado e um agendamento tenta de novo sozinho.</li>
+        <li><b>Não sai cupom em dobro.</b> Cada pedido tem uma referência própria, e reenviar a mesma referência devolve o cupom que já existe.</li>
+        <li><b>Pedido marcado para fatura não leva cupom</b>: a nota dele é a <abbr class="sigla" title="Nota Fiscal eletrônica: o documento fiscal da venda ou da remessa, autorizado pela SEFAZ.">NF-e</abbr> da fatura.</li>
+      </ul>
+
+      <h2 id="configuracao">Configuração</h2>
+      <p>Antes do primeiro cupom, uma vez por empresa, no painel da Focus:</p>
+      <ol class="steps">
+        <li>O <b>CSC</b> (Código de Segurança do Contribuinte) da empresa, que o contador gera na <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr>. É <b>por <abbr class="sigla" title="Cadastro Nacional da Pessoa Jurídica: o número que identifica a empresa.">CNPJ</abbr></b>: o CSC de uma empresa do grupo não serve para outra, e a SEFAZ recusa com a rejeição 464 ("Código de Hash no QR-Code difere do calculado").</li>
+        <li>A <b>NFC-e ligada</b> no cadastro da empresa na Focus, com série, próximo número, ID Token e CSC de produção. Sem isso a Focus responde "Empresa ainda não habilitada para emissão de NFCe".</li>
+      </ol>
+      <p>No Liber, por caixa: <span class="menupath">Ponto de Venda<i>‣</i>Configuração<i>‣</i>Definições</span>, escolha o caixa no topo e, no bloco <b>Cupom fiscal</b>, ligue <span class="field">Emite NFC-e</span> e escolha a <span class="field">Operação</span>: <b>102</b> na loja (<abbr class="sigla" title="Código Fiscal de Operações e Prestações: diz a natureza fiscal de cada item da nota.">CFOP</abbr> 5102) e <b>104</b> fora do estabelecimento, como numa feira (CFOP 5104). Em cada forma de pagamento, a <span class="field">Forma na NFC-e</span> diz à <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr> o que ela é: dinheiro, crédito, débito ou PIX.</p>
+      <div class="callout warn"><span class="title">Atenção</span>
+        <p>A NFC-e em feira vale <b>dentro do estado</b>. Fora de São Paulo a regra é do estado da feira, e há estados (Santa Catarina, por exemplo) em que o documento da venda fora do estabelecimento é a <abbr class="sigla" title="Nota Fiscal eletrônica: o documento fiscal da venda ou da remessa, autorizado pela SEFAZ.">NF-e</abbr> 55, não o cupom. Nesses eventos, deixe <span class="field">Emite NFC-e</span> desligado.</p>
+      </div>
+
+      <h2 id="sem-internet">Sem internet</h2>
+      <p>O que acontece depende de <b>onde</b> a internet falta:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Onde falta</th><th>O que o cliente leva</th><th>Quando o cupom sai</th><th>Vale fiscalmente?</th></tr></thead>
+        <tbody>
+          <tr><td><b>No aparelho do caixa</b>: o celular ou tablet está sem rede (o caso típico da feira)</td><td>Recibo com <b>Cupom fiscal (NFC-e) pendente</b>, sem valor fiscal</td><td>Quando a conexão volta e o PDV sincroniza, sozinho</td><td><b>Não na hora.</b> O cupom tem de ser emitido na entrega, e o cliente já foi embora</td></tr>
+          <tr><td><b>Na <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr></b>: o caixa tem rede, mas a SEFAZ está fora ou lenta</td><td>O cupom, com <b>EMITIDA EM CONTINGÊNCIA</b></td><td>Na hora, em contingência; a Focus transmite quando a <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr> voltar</td><td><b>Sim.</b> É o caminho previsto pela <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr></td></tr>
+          <tr><td><b>Entre o Liber e a Focus</b>: o servidor perdeu a rede, ou a Focus caiu</td><td>Recibo com <b>Cupom fiscal (NFC-e) pendente</b></td><td>No reenvio automático, a cada 10 minutos</td><td><b>Não na hora</b>, como no primeiro caso</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nos casos pendentes, o pedido fica marcado em <span class="menupath">Ponto de Venda<i>‣</i>Pedidos</span> com <b>Falha no envio</b> ou sem cupom, e o filtro <b>NFC-e com problema</b> os reúne. Quando o cupom sair, a via fiscal se reimprime pelo pedido (botão <b>DANFC-e</b>) ou pela lista de pedidos do próprio PDV.</p>
+      <div class="callout tip"><span class="title">Dica</span>
+        <p>Para feira, leve <b>internet própria</b>: um roteador 4G ou um celular compartilhando a rede. Com ela, o caixa só cai no caso da <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr>, que é o único em que o cupom sai na hora e vale.</p>
+      </div>
+
+      <h2 id="cancelar">Cancelar um cupom</h2>
+      <p>No pedido, o botão <b>Cancelar NFC-e</b> aparece por <b>30 minutos depois da emissão</b>, que é o prazo da <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr>. A justificativa vai para ela como está escrita, com 15 a 255 caracteres. Passado o prazo, o desfazimento é por nota de entrada, com o contador.</p>
+      <ul>
+        <li><b>O cupom cancelado não devolve o livro nem estorna a venda.</b> Para isso, faça a <b>devolução</b> no próprio PDV; ela não emite cupom.</li>
+        <li><b>O prazo conta da emissão, não da venda.</b> Num cupom que saiu depois de uma reconexão, os 30 minutos começam quando ele saiu.</li>
+        <li><b>Um cupom em contingência só se cancela depois que a <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr> o registrar.</b> Se o cancelamento falhar logo depois da emissão, tente de novo em instantes.</li>
+      </ul>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="liber_nfe_focus.html">Emissão de NF-e</a>: o token da Focus, o ambiente e o prefixo da referência, que a NFC-e compartilha.</li>
+          <li><a href="liber_fairs_pos.html">O caixa do PDV na feira</a>: o caixa que vende o estoque da mesa.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

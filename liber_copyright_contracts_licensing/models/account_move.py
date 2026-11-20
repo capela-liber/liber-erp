@@ -74,3 +74,13 @@ class AccountMove(models.Model):
         royalties = licences.edlab_license_contract_id.royalty_line_ids.sudo()
         royalties._edlab_sync_license_accruals(
             licences.sudo().invoice_line_ids)
+
+    def action_edlab_open_license_link(self):
+        """List header button of the "Locate" list: the selected invoices go
+        to the wizard that asks which work each line licensed."""
+        contract = self.env["edlab.contract"].browse(
+            self.env.context.get("edlab_license_link_contract_id")).exists()
+        if not contract:
+            raise ValidationError(_("Open this list from the contract's Locate button."))
+        contract._edlab_check_can_link_licences()
+        return self.env["edlab.license.link.wizard"]._edlab_open(contract, self)

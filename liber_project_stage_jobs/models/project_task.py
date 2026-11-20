@@ -54,7 +54,11 @@ class ProjectTask(models.Model):
         column keeps the activities, which are work in progress.
         """
         for task in self:
-            if task.parent_id or task.is_template or task.has_template_ancestor or task.has_project_template:
+            if task.is_template or task.has_template_ancestor or task.has_project_template:
+                continue
+            # A sub-task kept inside its parent's card is not a card of the board. One living
+            # in another board (the marketing boards fed by the priority star) is.
+            if task.parent_id and task.parent_id.project_id == task.project_id:
                 continue
             jobs = task.stage_id.job_ids
             if not jobs:
@@ -87,5 +91,20 @@ class ProjectTask(models.Model):
         if not self.date_deadline:
             lines.append(_('The task has no deadline, so the jobs count from today. '
                            'Set the deadline and the untouched activities move to their dates.'))
+        else:
+            # A data é contada do prazo para trás, de propósito (decisão do dono,
+            # 11/11/2026): o card que entra com folga menor que o período da coluna
+            # recebe jobs já vencidos, e o atraso é o aviso. Esta linha diz por quê,
+            # para ninguém ler a data no passado como defeito.
+            today = fields.Date.context_today(self)
+            late = created.filtered(lambda a: a.date_deadline < today)
+            if late:
+                deadline = fields.Datetime.context_timestamp(self, self.date_deadline).date()
+                lines.append(_(
+                    'The deadline is %(left)s days away, but column %(column)s plans '
+                    '%(period)s days of production: %(count)s of these jobs were due '
+                    'before the task entered the column and start late.',
+                    left=(deadline - today).days, column=self.stage_id.display_name,
+                    period=self.stage_id.production_days, count=len(late)))
         self.with_context(**{SYNC_CTX: True}).message_post(
             body=Markup('<br/>').join(lines), subtype_xmlid='mail.mt_note')

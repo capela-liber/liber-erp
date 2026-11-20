@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
 
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
@@ -117,6 +117,26 @@ class TestStageJobs(TransactionCase):
         self.assertEqual(revisao.date_deadline, date(2027, 1, 1))
         self.assertFalse(revisao.stage_job_pristine)
 
+    def test_entering_late_keeps_the_dates_and_says_why_they_are_late(self):
+        # O card 2060 do staging (11/11/2026): prazo a 19 dias, coluna de 60. A
+        # data segue contada do prazo (o atraso é o aviso); a nota explica.
+        today = date.today()
+        deadline = datetime.combine(today + timedelta(days=19), time(12, 0))
+        task = self._new_task(date_deadline=deadline, stage_id=self.producao.id)
+        capa, revisao, checagem = self._acts(task)
+        # início = prazo − 60 = 41 dias atrás; capa (20) e revisão (35) vencidas
+        self.assertEqual(capa.date_deadline, today - timedelta(days=21))
+        self.assertEqual(revisao.date_deadline, today - timedelta(days=6))
+        self.assertEqual(checagem.date_deadline, today + timedelta(days=14))
+        note = self._notes(task)[0]
+        self.assertIn('19 days away', note)
+        self.assertIn('60 days of production', note)
+        self.assertIn('2 of these jobs', note)
+
+    def test_entering_with_enough_time_adds_no_late_warning(self):
+        task = self._new_task(stage_id=self.producao.id)  # prazo em 2027
+        self.assertNotIn('start late', self._notes(task)[0])
+
     def test_moving_the_deadline_moves_the_untouched_activities(self):
         task = self._new_task(stage_id=self.producao.id)
         capa, revisao, _checagem = self._acts(task)
@@ -158,6 +178,32 @@ class TestStageJobs(TransactionCase):
         sub = self.env['project.task'].create({'name': 'Orelha', 'parent_id': task.id,
                                                'project_id': self.editoria.id, 'stage_id': self.producao.id})
         self.assertFalse(sub.activity_ids)
+
+    def test_subtask_living_in_another_board_is_a_card_there_and_gets_the_jobs(self):
+        """O card do board de marketing nasce filho do livro (pela estrela) e é card de lá."""
+        eventos = self.env['project.project'].create({'name': 'COM: Eventos'})
+        todo = self.env['project.task.type'].create({'name': 'ToDo', 'sequence': 1, 'project_ids': [eventos.id]})
+        fazendo = self.env['project.task.type'].create({
+            'name': 'Fazendo', 'sequence': 2, 'project_ids': [eventos.id], 'production_days': 30,
+            'job_ids': [(0, 0, {'name': 'Ligar para a livraria', 'days': 10}),
+                        (0, 0, {'name': 'Ver estoque', 'days': 5, 'user_id': self.designer.id})]})
+        livro = self._new_task()
+        card = self.env['project.task'].with_user(self.editor).create({
+            'name': 'Lançamento em livraria', 'parent_id': livro.id, 'project_id': eventos.id,
+            'stage_id': todo.id, 'date_deadline': datetime(2027, 3, 31, 12, 0)})
+        neta = self.env['project.task'].create({
+            'name': 'Marcar lançamento', 'parent_id': card.id, 'project_id': eventos.id, 'stage_id': todo.id})
+
+        card.with_user(self.editor).stage_id = fazendo
+        neta.stage_id = fazendo
+
+        estoque, ligar = self._acts(card)
+        self.assertEqual((estoque.summary, estoque.date_deadline, estoque.user_id),
+                         ('Ver estoque', date(2027, 3, 6), self.designer))
+        self.assertEqual((ligar.summary, ligar.date_deadline, ligar.user_id),
+                         ('Ligar para a livraria', date(2027, 3, 11), self.editor))
+        self.assertFalse(neta.activity_ids)
+        self.assertFalse(livro.activity_ids)
 
     def test_negative_days_are_refused(self):
         with self.assertRaises(ValidationError):

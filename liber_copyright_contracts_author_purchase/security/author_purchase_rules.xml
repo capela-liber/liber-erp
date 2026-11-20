@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The payments module fences contract users (no Invoicing) to the moves
+         born from a contract. The contract's "Author purchases" button lists
+         invoices the commercial team made, and would open empty for the legal
+         department that follows the contract. Rules of a group add up by OR:
+         this widens the fence by the author purchases only. Read only. -->
+    <record id="rule_account_move_author_purchase_contract_user" model="ir.rule">
+        <field name="name">Author purchases: contract users read them</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="groups" eval="[(4, ref('liber_copyright_contracts.group_contract_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('edlab_author_purchase', '=', True)]</field>
+    </record>
+
+    <record id="rule_account_move_line_author_purchase_contract_user" model="ir.rule">
+        <field name="name">Author purchases: contract users read their lines</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="groups" eval="[(4, ref('liber_copyright_contracts.group_contract_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('move_id.edlab_author_purchase', '=', True)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- O rodapé ganha o total do recorte (livros · pedidos · clientes), na
+         célula que fica sob o nome do grupo. Ver vendas_list.js. -->
+    <t t-name="liber_olist.VendasListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="primary">
+        <xpath expr="//tfoot//button[hasclass('o_list_group_add')]" position="before">
+            <span t-if="contagemDoRodape" class="o_olist_contagem fw-bold" t-esc="contagemDoRodape"/>
+        </xpath>
+    </t>
+
+    <!-- O "(N)" do grupo conta LINHAS; aqui ele vira pedidos e clientes.
+         O bloco do nome é trocado inteiro porque o " (" e o ")" do núcleo
+         são texto solto em volta do contador, e não saem com ele. Fica o
+         que esta lista usa — seta, nome, paginador do grupo; os botões de
+         grupo do núcleo (groupByButtons) não existem aqui. -->
+    <t t-name="liber_olist.VendasListRenderer.GroupRow" t-inherit="web.ListRenderer.GroupRow" t-inherit-mode="primary">
+        <xpath expr="//th[@t-att-colspan='getGroupNameCellColSpan(group)']/div" position="replace">
+            <div class="d-flex align-items-center">
+                <span t-attf-class="o_group_caret fa fa-fw {{group.isFolded ? 'fa-caret-right' : 'fa-caret-down' }} me-1"
+                    t-attf-style="--o-list-group-level: {{getGroupLevel(group)}}"/>
+                <t t-set="olistContagem" t-value="contagemDoGrupo(group)"/>
+                <t t-esc="group.displayName"/>
+                <span t-if="olistContagem" class="o_olist_contagem_grupo fw-normal ms-1">(<t t-esc="olistContagem"/>)</span>
+                <span t-else="" class="ms-1">(<t t-esc="group.count"/>)</span>
+                <div t-if="showGroupPager(group)" t-on-click.stop="" class="ms-auto">
+                    <Pager t-props="getGroupPagerProps(group)"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

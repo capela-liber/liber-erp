@@ -43,8 +43,9 @@ As duas últimas também são campos do núcleo, pelo mesmo motivo de sobra e
 falta. A receita é campo nosso, porque o núcleo não tem um: ela se escreve no
 diário de vendas dos caixas de feira quando ele está vazio.
 """
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools.translate import code_translations
 
 
 class ResCompany(models.Model):
@@ -78,6 +79,47 @@ class ResCompany(models.Model):
                     "Cash is not chosen here: each fair register gets a cash "
                     "drawer of its own. Pick only card, PIX and the like."))
 
+    def write(self, vals):
+        res = super().write(vals)
+        if 'fair_payment_method_ids' in vals:
+            self._fair_sync_payment_methods()
+        return res
+
+    def _fair_sync_payment_methods(self):
+        """Leva as "outras formas" da empresa aos caixas de feira ATIVOS.
+
+        O caixa copia as formas no dia em que nasce: sem isto, o PIX
+        escolhido hoje só chegaria ao caixa da próxima feira, e o evento
+        que está na praça (17/11/2026, Feira do ABC) ficaria sem ele.
+
+        Só ACRESCENTA. Tirar uma forma de um caixa com sessão aberta
+        apagaria do PDV o meio em que já entrou dinheiro; quem quiser tirar
+        tira no caixa, depois de fechar a sessão. A trava do núcleo (forma
+        de pagamento não muda com sessão aberta) é levantada de propósito:
+        acrescentar não mexe no que a sessão já registrou, e quem está no
+        balcão só precisa recarregar a tela do PDV.
+
+        Nem DUPLICA: caixa que já tem um "Cartão" de outro diário não ganha
+        um segundo "Cartão" -- o operador não teria como saber qual apertar.
+        Trocar um pelo outro é decisão de quem cuida do caixa.
+        """
+        Config = self.env['pos.config'].sudo().with_context(
+            bypass_payment_method_ids_forbidden_change=True)
+        for company in self:
+            formas = company.fair_payment_method_ids
+            if not formas:
+                continue
+            caixas = Config.search([
+                ('company_id', '=', company.id), ('fair_id', '!=', False)])
+            for caixa in caixas:
+                nomes = {(m.name or '').strip().lower()
+                         for m in caixa.payment_method_ids}
+                faltam = (formas - caixa.payment_method_ids).filtered(
+                    lambda f: (f.name or '').strip().lower() not in nomes)
+                if faltam:
+                    caixa.payment_method_ids = [
+                        Command.link(f.id) for f in faltam]
+
     def _fair_register_missing(self):
         """O que falta para esta empresa criar um caixa de feira."""
         self.ensure_one()
@@ -108,8 +150,9 @@ class ResCompany(models.Model):
         livres = gavetas.filtered('active') - ocupadas
         if livres:
             return livres[0]
+        numero = '%02d' % (len(gavetas) + 1)
         diario = self.env['account.journal'].sudo().create({
-            'name': _('Fair cash %s', '%02d' % (len(gavetas) + 1)),
+            'name': _('Fair cash %s', numero),
             'type': 'cash',
             'company_id': self.id,
             'default_account_id': self.fair_cash_account_id.id,
@@ -121,12 +164,25 @@ class ResCompany(models.Model):
                 self.account_journal_suspense_account_id.id,
             'show_on_dashboard': False,
         })
-        return Metodo.create({
+        metodo = Metodo.create({
             'name': _('Cash'),
             'journal_id': diario.id,
             'company_id': self.id,
             'fair_drawer': True,
         })
+        # O NOME EM TODOS OS IDIOMAS (15/11/2026). Criado num idioma só, o
+        # nome fica só nele: a gaveta nascida por script ou tarefa agendada
+        # (sem idioma, logo inglês) aparecia "Cash" na tela em português.
+        # A tradução é lida DIRETO do .po do módulo: o `env._` adivinha o
+        # módulo pela pilha de chamadas e, chamado de um script ou de outra
+        # rota, devolvia o inglês (16/11/2026, as gavetas 07 e 08 do dev).
+        for idioma, _nome in self.env['res.lang'].get_installed():
+            termos = code_translations.get_python_translations(
+                'liber_fairs_pos', idioma)
+            diario.with_context(lang=idioma).name = termos.get(
+                'Fair cash %s', 'Fair cash %s') % numero
+            metodo.with_context(lang=idioma).name = termos.get('Cash', 'Cash')
+        return metodo
 
     def _fair_drawers(self):
         return self.env['pos.payment.method'].sudo().search([

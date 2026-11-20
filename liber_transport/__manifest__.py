@@ -54,7 +54,7 @@ bancada.
 """,
     'author': 'EdLab Press',
     'category': 'Inventory',
-    'version': '19.0.2.4.0',
+    'version': '19.0.2.4.1',
     'license': 'AGPL-3',
     'depends': ['stock_delivery', 'sale_stock'],
     'data': [

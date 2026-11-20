@@ -375,7 +375,10 @@
         <field name="name">olist.order.line.graph</field>
         <field name="model">olist.order.line</field>
         <field name="arch" type="xml">
-            <graph string="Vendas do Olist" type="bar" stacked="1" sample="1">
+            <!-- js_class: o clique na barra abre a lista COM gráfico e pivô no
+                 seletor de visões (ver static/src/js/relatorio_graph.js). -->
+            <graph string="Vendas do Olist" type="bar" stacked="1" sample="1"
+                   js_class="olist_relatorio_graph">
                 <field name="order_data" interval="day"/>
                 <field name="canal"/>
                 <field name="valor_liquido" type="measure"/>
@@ -398,6 +401,39 @@
         </field>
     </record>
 
+    <!-- A lista que o clique na BARRA do gráfico abre (dono, 11/11/2026):
+         os livros daquele dia e canal, o mais vendido primeiro; cada livro
+         abre nos pedidos (tickets) que o levaram, com o cliente de cada um.
+         O cabeçalho do livro diz quantos pedidos e quantos clientes; o
+         rodapé, o total do recorte (o js_class: lista do Odoo não conta
+         valores distintos). Primeiro pedido foi por cliente; o dono virou
+         para livro › tickets no mesmo dia.
+
+         O agrupamento mora AQUI, em default_group_by, e não no contexto da
+         ação: o gráfico apaga `group_by` e todo `search_default_` do
+         contexto antes de abrir a lista. É a única lista do modelo, então é
+         ela que o clique encontra. -->
+    <record id="view_olist_order_line_list" model="ir.ui.view">
+        <field name="name">olist.order.line.list</field>
+        <field name="model">olist.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Livros vendidos" js_class="olist_vendas_list"
+                  default_group_by="livro" default_order="quantidade desc"
+                  create="0" edit="0" delete="0">
+                <field name="order_data" string="Data"/>
+                <field name="order_id" string="Pedido"/>
+                <field name="cliente"/>
+                <field name="canal" optional="show"/>
+                <field name="categoria_id" optional="hide"/>
+                <field name="livro" optional="hide"/>
+                <field name="quantidade" sum="Exemplares"/>
+                <field name="valor_total" sum="Bruto" optional="hide"/>
+                <field name="valor_desconto" sum="Desconto" optional="hide"/>
+                <field name="valor_liquido" sum="Líquido"/>
+            </list>
+        </field>
+    </record>
+
     <record id="view_olist_order_line_search" model="ir.ui.view">
         <field name="name">olist.order.line.search</field>
         <field name="model">olist.order.line</field>
@@ -406,6 +442,8 @@
                 <field name="descricao"/>
                 <field name="codigo"/>
                 <field name="canal"/>
+                <field name="cliente"/>
+                <field name="categoria_id"/>
                 <filter name="f_30_dias" string="Últimos 30 dias"
                         domain="[('order_data', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
                 <group>
@@ -414,8 +452,12 @@
                          e atravessa a tela do pivô. -->
                     <filter name="g_produto" string="Livro"
                             context="{'group_by': 'livro'}"/>
+                    <filter name="g_categoria" string="Categoria do produto"
+                            context="{'group_by': 'categoria_id'}"/>
                     <filter name="g_descricao" string="Descrição no Olist"
                             context="{'group_by': 'descricao'}"/>
+                    <filter name="g_cliente" string="Cliente"
+                            context="{'group_by': 'cliente'}"/>
                     <filter name="g_canal" string="Canal no Olist"
                             context="{'group_by': 'canal'}"/>
                     <filter name="g_data" string="Data do pedido"
@@ -436,7 +478,8 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Ainda sem vendas para mostrar</p>
             <p>O Relatório soma as linhas dos pedidos do Olist por data, canal
-               e livro: quantidade, valor bruto, desconto e valor líquido. Ele
+               e livro: quantidade, valor bruto, desconto e valor líquido.
+               Clique numa barra para ver os livros daquele dia, por cliente. Ele
                enche conforme as leituras trazem o detalhe dos pedidos;
                cancelados ficam de fora.</p>
         </field>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na feira: a atendente — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Eventos<span class="sep">›</span>Na feira: a atendente</div>
+      <h1>Na feira: a atendente</h1>
+      <p class="lead">O que precisa saber quem vende no balcão: o seu caixa, do começo ao fim do dia.</p>
+
+      <p>Você é <strong>Atendente da feira</strong> de um evento só. O acesso nasce quando a casa
+      escala você na equipe daquele evento e acaba sozinho quando a mercadoria volta. Na tela
+      inicial aparece o balcão: <strong>Ponto de Venda</strong>, e ao lado só o
+      <strong>Manual</strong>, o <strong>Treinamento</strong> e as <strong>Mensagens</strong>.</p>
+
+      <h2 id="caixa">O seu caixa</h2>
+      <ul>
+        <li>Em <strong>Ponto de Venda</strong> aparece um caixa só: o seu, com o nome da feira e o
+        seu nome. Abra a sessão com a contagem do troco na gaveta.</li>
+        <li>O caixa vende o que está <strong>na mesa da feira</strong>, não o estoque da editora.
+        A quantidade que você vê é a que tem ali.</li>
+        <li>O preço já sai com o desconto da feira. Você não digita desconto a mais. Se o cliente
+        pedir, chame o supervisor.</li>
+        <li>Devolução no balcão devolve o livro para a mesa.</li>
+        <li>Sem internet, o caixa continua vendendo no navegador e sincroniza quando a conexão
+        volta. Não feche a aba nesse meio-tempo.</li>
+        <li>Problema no caixa (travou, troco errado, venda pela metade): o supervisor entra no seu
+        caixa e resolve.</li>
+        <li>No fim do dia, feche a sessão contando a gaveta.</li>
+      </ul>
+
+      <h2 id="nao-e-com-voce">O que não é com você</h2>
+      <ul>
+        <li>Conferir a carga que chega: é do supervisor. Se a caixa chegar e ele não estiver,
+        guarde-a fechada e avise.</li>
+        <li>Fechar o dia, contar a mesa, pedir reposição e registrar perdas: é do supervisor.</li>
+        <li>Mandar a mercadoria de volta no fim da feira: também é do supervisor.</li>
+        <li>Outros eventos e outros caixas: você só vê os seus.</li>
+      </ul>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="feira_supervisor.html">Na feira: o supervisor</a> — o que fica com quem toca o evento.</li>
+          <li><a href="liber_fairs_pos.html">O caixa do PDV na feira</a> — como o caixa vende o que está na mesa.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

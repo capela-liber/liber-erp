@@ -74,6 +74,12 @@ class EventFairDay(models.Model):
     # pedido de reposição -- o dia fecha às onze da noite e a reposição do dia
     # seguinte às vezes se decide depois. Depois que a mercadoria volta não há
     # praça para onde mandar, e deixar o botão ali só produz erro.
+    # O ÚLTIMO DIA NÃO PEDE REPOSIÇÃO (15/11/2026, regra do dono): o livro
+    # chegaria depois de a feira acabar, e só daria volta na estrada.
+    is_last_day = fields.Boolean(
+        string='Last day', compute='_compute_is_last_day',
+        help="The last day of the fair: there is no next day to sell a "
+             "replenishment.")
     is_sealed = fields.Boolean(
         string='Sealed', compute='_compute_is_sealed',
         help="The fair has come back: this day is history now.")
@@ -112,6 +118,12 @@ class EventFairDay(models.Model):
             day.is_sealed = day.fair_id.state in (
                 'returned', 'settled', 'closed')
 
+    @api.depends('date', 'fair_id.date_end')
+    def _compute_is_last_day(self):
+        for day in self:
+            day.is_last_day = bool(day.fair_id.date_end and day.date
+                                   and day.date >= day.fair_id.date_end)
+
     @api.depends('line_ids.qty_replenish', 'replenish_picking_ids')
     def _compute_replenish(self):
         for day in self:
@@ -130,7 +142,13 @@ class EventFairDay(models.Model):
         Já vem com a contagem IGUAL ao esperado: quem conta corrige para baixo
         o que vendeu. É menos digitação num balcão de feira, com o celular na
         mão, do que digitar título a título o que saiu.
+
+        Trazer de novo APAGA a contagem anterior, e o supervisor não apaga
+        linha de contagem (14/11/2026: "não estou conseguindo trazer pra
+        mesa", no segundo clique). Mesma porteira do fechamento.
         """
+        self.env['event.fair']._porteira_da_praca(self)
+        self = self.sudo()  # noqa: PLW0642
         for day in self:
             if day.state == 'closed':
                 raise UserError(_("Day %s is already closed.", day.date))
@@ -160,6 +178,10 @@ class EventFairDay(models.Model):
         return True
 
     def action_close(self):
+        # Grava estoque (a venda do dia e a reposição): ver a porteira em
+        # event.fair._porteira_da_praca.
+        self.env['event.fair']._porteira_da_praca(self)
+        self = self.sudo()  # noqa: PLW0642
         for day in self:
             if day.state == 'closed':
                 raise UserError(_("Day %s is already closed.", day.date))
@@ -192,7 +214,11 @@ class EventFairDay(models.Model):
             # A reposição sai ANTES de fechar, e não depois: fechar o dia
             # passa a querer dizer fechado mesmo, sem meia porta aberta.
             # Quem conta a mesa preenche a coluna e fecha uma vez só.
-            if any(l.qty_replenish > 0 for l in day.line_ids):
+            if day.is_last_day:
+                # Mesmo com número digitado na coluna: no último dia não sai
+                # reposição nenhuma.
+                day.line_ids.write({'qty_replenish': 0.0})
+            elif any(l.qty_replenish > 0 for l in day.line_ids):
                 day.action_replenish()
             day.state = 'closed'
         return True
@@ -211,12 +237,20 @@ class EventFairDay(models.Model):
         remendo. A coluna zera depois de despachar: ela é o pedido de agora,
         não um histórico (o histórico são as transferências).
         """
+        self.env['event.fair']._porteira_da_praca(self)
+        self = self.sudo()  # noqa: PLW0642
         pickings = self.env['stock.picking']
         for day in self:
             if day.is_sealed:
                 raise UserError(_(
                     "Fair %s has already come back: there is no table left "
                     "to send books to.", day.fair_id.display_name))
+            if day.is_last_day:
+                raise UserError(_(
+                    "%s is the last day of the fair: a replenishment would "
+                    "arrive after it ends. If the fair really needs more books "
+                    "now, raise the grid on the fair and dispatch from there.",
+                    day.date))
             if day.state == 'closed':
                 # Dia fechado é dia fechado. Precisando de mais livro depois
                 # disso, o pedido é da FEIRA (sobe a grade e despacha), e não
@@ -334,6 +368,18 @@ class EventFairDay(models.Model):
         self.fair_id.message_post(body=Markup(corpo))
         return True
 
+    def action_view_replenishments(self):
+        """O que o fechamento pediu (15/11/2026): o dono fechou o dia e não
+        viu se a reposição tinha saído. Ela só aparecia no histórico."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Replenishments'),
+            'res_model': 'stock.picking',
+            'view_mode': 'list,form',
+            'domain': [('id', 'in', self.replenish_picking_ids.ids)],
+        }
+
     def action_view_in_transit(self):
         self.ensure_one()
         return {
@@ -392,9 +438,13 @@ class EventFairDayLine(models.Model):
              "is already on the way; type over it whenever the fair says "
              "otherwise.")
 
-    @api.depends('qty_min', 'qty_counted', 'qty_in_transit')
+    @api.depends('qty_min', 'qty_counted', 'qty_in_transit',
+                 'day_id.is_last_day')
     def _compute_qty_replenish(self):
         for line in self:
+            if line.day_id.is_last_day:
+                line.qty_replenish = 0.0
+                continue
             line.qty_replenish = max(
                 0.0, line.qty_min - line.qty_counted - line.qty_in_transit)
 

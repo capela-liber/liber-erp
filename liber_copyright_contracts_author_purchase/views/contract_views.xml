@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_edlab_contract_form_author_purchase" model="ir.ui.view">
+        <field name="name">edlab.contract.form.author.purchase</field>
+        <field name="model">edlab.contract</field>
+        <field name="inherit_id" ref="liber_copyright_contracts.view_edlab_contract_form"/>
+        <field name="arch" type="xml">
+            <!-- Consult only (18/11/2026): the purchases are born on the
+                 commercial team's invoices, not here. Hidden at zero. -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_author_purchases" type="object"
+                        class="oe_stat_button" icon="fa-shopping-cart"
+                        groups="liber_copyright_contracts.group_contract_user"
+                        invisible="edlab_purchase_count == 0">
+                    <field name="edlab_purchase_count" widget="statinfo"
+                           string="Author Purchases"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão -- e o índice monta a lista a partir dele. A
+   rota /liber/docs/ serve o mesmo arquivo sem cache e com ?v=<mtime> nos
+   assets. Quem chegar pelo caminho antigo vai para lá antes de a página
+   montar qualquer coisa. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra de livros pelo autor — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Direitos autorais<span class="sep">›</span>Compra de livros pelo autor</div>
+      <h1>Compra de livros pelo autor</h1>
+      <p class="lead">O autor compra os livros da casa com desconto de autor e paga com o direito autoral que tem a receber — um encontro de contas na fatura dele, sem dinheiro passando de mão.</p>
+
+      <h2 id="visao-geral">Visão geral</h2>
+      <p>Não é bonificação: é uma venda normal, com pedido, entrega e nota fiscal. O que muda é o preço — a lista de preço <strong>Autores</strong> — e o pagamento — o diário <strong>Pago com direito autoral</strong>, descontado depois na <a href="liber_copyright_contracts_payments.html">fatura do autor</a>.</p>
+      <ul>
+        <li><strong>Obras do próprio autor a 50%</strong>, o resto do catálogo a 30% (valores editáveis na lista).</li>
+        <li>Só quem é favorecido de um <strong>contrato vigente</strong> paga com direito autoral. O herdeiro que assumiu a linha do contrato compra como o autor.</li>
+        <li>O <abbr class="sigla" title="Imposto de Renda Retido na Fonte: a parte do imposto que a editora retém e recolhe pelo autor.">IRRF</abbr> incide sobre o direito <strong>bruto</strong>; os livros saem do líquido.</li>
+      </ul>
+
+      <h2 id="configuracao">Configuração</h2>
+      <p>Vem pronto. Em <span class="menupath">Configurações<i>‣</i>Direitos Autorais</span>, seção <strong>Compras do autor</strong>, cada empresa já tem:</p>
+      <ol class="steps">
+        <li><span class="field">Lista de preço dos autores</span> — a lista <strong>Autores</strong>, com a regra <span class="field">Só as obras do próprio comprador</span> (50%) e a regra do catálogo (30%). Edite em <span class="menupath">Vendas<i>‣</i>Produtos<i>‣</i>Listas de preço</span>.</li>
+        <li><span class="field">Pago com direito autoral</span> — o diário e a <span class="field">Conta de compensação</span>. Se a empresa não tinha plano de contas na instalação, use <strong>Criar diário e conta</strong>.</li>
+      </ol>
+
+      <h2 id="vender">Vender ao autor</h2>
+      <ol class="steps">
+        <li>No contrato, botão <strong>Compras do autor</strong>: lista os pedidos dos favorecidos. O <strong>Novo</strong> já traz o autor e a lista <strong>Autores</strong>.</li>
+        <li>Ou faça um pedido de venda qualquer para o autor com a lista <strong>Autores</strong> — ela pode ficar atribuída no próprio contato.</li>
+        <li>Confirme, entregue e fature como de costume.</li>
+      </ol>
+      <div class="callout note"><span class="title">Nota</span>
+        <p>Como toda lista de preço, ela é aplicada quando a linha é preenchida: <strong>escolha o cliente antes</strong> de lançar os livros, ou use <strong>Atualizar preços</strong> depois de trocar o cliente.</p>
+      </div>
+
+      <h2 id="pagar">Pagar com direito autoral</h2>
+      <p>Na fatura, <strong>Registrar pagamento</strong> com o diário <strong>Pago com direito autoral</strong>. A fatura fica paga e o valor espera na conta de compensação até a fatura do autor.</p>
+      <div class="callout warn"><span class="title">Atenção</span>
+        <p>O diário recusa quem não é favorecido de um contrato vigente na empresa — contrato vencido, cancelado, ou cliente sem contrato. Esses pagam pelo banco, como qualquer cliente.</p>
+      </div>
+
+      <h2 id="fatura-do-autor">Na fatura do autor</h2>
+      <p><strong>Gerar Faturas de Royalties</strong> monta: os royalties brutos; o <strong>IRRF sobre o bruto</strong>; e a linha negativa <strong>Livros comprados</strong>, até o líquido. A fatura nunca fica negativa — o que sobra espera a próxima, também de outro contrato do mesmo autor: a dívida é do autor, não do contrato. Lançar a fatura concilia a conta de compensação.</p>
+
+      <h2 id="prestacao">Na prestação de contas</h2>
+      <p>Seção <strong>compras de livros</strong> — data, fatura, pedido, valor e o que falta compensar — e, no resumo, <em>Livros comprados</em> e <em>Líquido a receber</em>.</p>
+
+      <h2 id="faq">Perguntas frequentes</h2>
+      <p><strong>O autor comprou mais do que tem a receber. Pode?</strong> Pode: a fatura do autor desconta até o líquido e o resto fica para as próximas.</p>
+      <p><strong>E no caixa da feira?</strong> Por enquanto, o autor paga o preço da feira, como qualquer cliente.</p>
+
+      <div class="seealso">
+        <span class="title">Veja também</span>
+        <ul>
+          <li><a href="liber_copyright_contracts_payments.html">Pagamento de royalties</a> — a fatura que faz o encontro de contas.</li>
+          <li><a href="liber_copyright_contracts_taxes.html">IRRF sobre direitos</a> — por que o imposto vem antes dos livros.</li>
+          <li><a href="liber_copyright_contracts_reports.html">Prestação de contas</a> — onde as compras ficam declaradas.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

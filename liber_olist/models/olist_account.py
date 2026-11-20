@@ -89,6 +89,21 @@ class OlistAccount(models.Model):
              "acabou e a próxima rodada continua daqui, em vez de recomeçar "
              "do zero e nunca chegar ao fim. Zero = próxima rodada começa do "
              "início do catálogo.")
+    stock_push_done = fields.Datetime(
+        "Varredura completa em", readonly=True, copy=False,
+        help="Quando o cron terminou de subir o catálogo inteiro desta conta. "
+             "Existe porque o cron serve várias contas na mesma rodada: sem "
+             "esta marca, a conta que terminava voltava ao começo na passada "
+             "seguinte e tomava todo o tempo das outras (a N1-Site, em "
+             "11/2026, recebia 14 livros em 48 h enquanto a EdLab Press "
+             "subia sem parar).")
+    stock_push_rodada = fields.Datetime(
+        "Rodada já varrida", readonly=True, copy=False,
+        help="O horário agendado (nextcall) da rodada do cron em que esta "
+             "conta terminou a varredura. Enquanto for igual ao nextcall do "
+             "cron, a conta está quite com a rodada e cede o tempo às outras. "
+             "Uma execução manual adiantada conta para a rodada agendada "
+             "seguinte.")
     last_catalogue_pull = fields.Datetime("Catálogo lido em", readonly=True,
                                           copy=False)
     last_stock_pull = fields.Datetime("Saldos lidos em", readonly=True,
@@ -585,12 +600,62 @@ class OlistAccount(models.Model):
         """Nightly: push on-hand to Olist for every account. active=False by
         default (see data/olist_cron.xml) - a stock write path is armed by hand,
         never on install."""
-        for account in self.search([]):
+        accounts = self.search([])
+        falharam = self.browse()
+        for account in accounts:
             try:
                 account._push_all_stock(interactive=False)
             except Exception as exc:  # one account must not stop the others
+                falharam |= account
                 _logger.exception("Olist stock push failed for %s: %s",
                                   account.name, exc)
+        # O que falta é a SOMA das contas, dito por último. Cada conta declara
+        # só a própria fila durante a varredura; a palavra final era de quem
+        # rodou por último, e uma conta que terminava dizia "remaining 0" pela
+        # rodada inteira. Só-leitura e conta que falhou não entram: nenhuma das
+        # duas vai subir nada nesta rodada, e contá-las deixaria o job
+        # re-executando para sempre (o erro fica no log, a cada noite).
+        pendente = sum(a._stock_push_pendente()
+                       for a in accounts - falharam if not a.read_only)
+        self._grava_ja(0, restantes=pendente)
+
+    def _stock_push_products(self):
+        """Os livros que esta conta sobe: os que existem no Olist, aqui."""
+        self.ensure_one()
+        return self.env['product.template']._in_olist_company(
+            self.company_id).search(
+            [('olist_produto_id', '!=', False),
+             ('company_id', 'in', [False, self.company_id.id])], order='id')
+
+    def _varreu_nesta_rodada(self):
+        """A conta já subiu o catálogo inteiro na rodada do cron em curso?
+
+        A rodada se reconhece pelo `nextcall` do cron: ele só anda quando o job
+        termina de vez, e fica parado por mais que o job se re-execute — era o
+        que se via no prod, 18/11 02:00 ainda pendente às 18h. Quem terminou
+        guarda esse valor; igual ao de agora, está quite com a rodada.
+
+        Não pelo `lastcall`, que parece servir e não serve: o executor o grava
+        com o relógio da transação do cron, que é o INÍCIO da última execução.
+        A conta que terminasse nessa execução ficaria com a marca depois dele,
+        e na noite seguinte seria dada como já varrida.
+
+        Fora de um cron (sem `cron_id` no contexto) nada está varrido.
+        """
+        self.ensure_one()
+        cron_id = self.env.context.get('cron_id')
+        if not cron_id or not self.stock_push_rodada:
+            return False
+        nextcall = self.env['ir.cron'].sudo().browse(cron_id).nextcall
+        return self.stock_push_rodada == nextcall
+
+    def _stock_push_pendente(self):
+        """Quantos livros ainda faltam subir nesta rodada."""
+        self.ensure_one()
+        if self._varreu_nesta_rodada():
+            return 0
+        return len(self._stock_push_products().filtered(
+            lambda p: p.id > self.stock_push_cursor))
 
     # ------------------------------------------------------------------
     # Espelho do catálogo (leitura) - o que alimenta a tela de comparação
@@ -1174,7 +1239,6 @@ class OlistAccount(models.Model):
         """
         self.ensure_one()
         self._check_writable()
-        Template = self.env['product.template']
         CUSTO = 6
         # Num cron isto devolve os segundos que ainda cabem no ciclo; no botão
         # da tela, infinito. A diferença não é de estilo: a varredura inteira
@@ -1185,12 +1249,18 @@ class OlistAccount(models.Model):
         # out", falhas=3, e na terceira o executor passa a pular o cron).
         restante = float('inf') if interactive else self._grava_ja()
         orcado = restante != float('inf')
-        dominio = [('olist_produto_id', '!=', False),
-                   ('company_id', 'in', [False, self.company_id.id])]
+        if orcado and self._varreu_nesta_rodada():
+            # Já subiu tudo nesta rodada: o tempo é das outras contas. Antes
+            # desta guarda o cursor zerado mandava a conta recomeçar do início
+            # na passada seguinte, e como a EdLab Press vem primeiro ela
+            # tomava o ciclo inteiro — a N1-Site recebia só as sobras (14
+            # livros em 48 h, 18/11/2026). Sai sem declarar nada: a fila de
+            # quem ainda tem o que subir é que conta.
+            return {'ok': 0, 'errors': 0, 'parou': False, 'pulou': True}
+        products = self._stock_push_products()
         if orcado:
-            dominio.append(('id', '>', self.stock_push_cursor))
-        products = Template._in_olist_company(self.company_id).search(
-            dominio, order='id')
+            cursor = self.stock_push_cursor
+            products = products.filtered(lambda p: p.id > cursor)
         if orcado:
             # O tamanho da fila, dito ANTES de qualquer envio — inclusive numa
             # passada que não envia nada. O executor dá ciclos de DEZ segundos
@@ -1225,8 +1295,14 @@ class OlistAccount(models.Model):
                 restante = self._grava_ja(
                     1, restantes=len(products) - feitos - 1)
         if orcado and not parou:
-            # Catálogo varrido inteiro: a próxima noite recomeça do começo.
+            # Catálogo varrido inteiro: a próxima NOITE recomeça do começo —
+            # não a próxima passada desta mesma rodada (`_varreu_nesta_rodada`).
             self.stock_push_cursor = 0
+            self.stock_push_done = fields.Datetime.now()
+            cron_id = self.env.context.get('cron_id')
+            if cron_id:
+                self.stock_push_rodada = self.env['ir.cron'].sudo().browse(
+                    cron_id).nextcall
 
         # DIRETO, e não pelo `_carimba_relogio`: esta rotina é DONA da linha
         # -- ela reescreve o `stock_push_cursor` a cada livro e ainda o zera

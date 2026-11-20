@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="liber_copyright_contracts_licensing.LocateLicencesCogMenu">
+        <DropdownItem onSelected.bind="locate">
+            <i class="fa fa-fw fa-crosshairs me-1" aria-hidden="true"/>Locate licences made outside the module
+        </DropdownItem>
+    </t>
+</templates>

@@ -381,6 +381,8 @@ class TestFairStock(TransactionCase):
         self.env['stock.quant']._update_available_quantity(
             outro, self.stock_location, 100)
         fair = self._fair(qty=10)
+        # Três dias: o segundo não pode ser o último, que não pede reposição.
+        fair.date_end = fair.date_start + timedelta(days=2)
         self.env['event.fair.line'].create({
             'fair_id': fair.id, 'product_id': outro.id, 'qty_planned': 4})
         fair.action_plan()
@@ -446,6 +448,46 @@ class TestFairStock(TransactionCase):
         self.assertEqual(
             sum(dia.replenish_picking_ids.move_ids.mapped('product_uom_qty')),
             5)
+
+    def test_the_closed_day_shows_what_it_asked_for(self):
+        """Fechou o dia e "não vi se a reposição foi solicitada" (15/11/2026)."""
+        fair = self._fair(qty=10)
+        fair.line_ids.qty_min = 8
+        fair.action_plan()
+        self._entregar(fair)
+        dia = fair.day_ids[0]
+        dia.action_fill()
+        self.assertEqual(dia.replenish_count, 0, "Sem pedido, sem botão")
+        dia.line_ids.qty_counted = 3
+        dia.action_close()
+        self.assertEqual(dia.replenish_count, 1)
+        acao = dia.action_view_replenishments()
+        self.assertEqual(acao['res_model'], 'stock.picking')
+        self.assertEqual(self.env['stock.picking'].search(acao['domain']),
+                         dia.replenish_picking_ids)
+
+    def test_the_last_day_asks_for_no_replenishment(self):
+        """O dono: "no último dia não é pra ter mais reposição"."""
+        fair = self._fair(qty=10)          # dois dias: o segundo é o último
+        fair.line_ids.qty_min = 8
+        fair.action_plan()
+        self._entregar(fair)
+        primeiro, ultimo = fair.day_ids.sorted('date')
+        self.assertFalse(primeiro.is_last_day)
+        self.assertTrue(ultimo.is_last_day)
+        primeiro.action_fill()
+        primeiro.action_close()
+        ultimo.action_fill()
+        ultimo.line_ids.qty_counted = 2
+        self.assertEqual(ultimo.line_ids.qty_replenish, 0,
+                         "No último dia a sugestão é zero")
+        ultimo.line_ids.qty_replenish = 5      # alguém digitou mesmo assim
+        with self.assertRaises(UserError):
+            ultimo.action_replenish()
+        ultimo.action_close()
+        self.assertFalse(ultimo.replenish_picking_ids,
+                         "Fechar o último dia não manda reposição")
+        self.assertEqual(ultimo.state, 'closed')
 
     def test_the_suggestion_can_be_typed_over(self):
         """Sugerido, não imposto: quem está na praça sabe do amanhã."""
@@ -662,6 +704,30 @@ class TestFairStock(TransactionCase):
             ('fair_id', '=', fair.id)])
         self.assertEqual(achadas, reposicao,
                          "O filtro da logística tem de achar só a reposição")
+
+
+    def test_the_arrival_says_it_is_a_replenishment(self):
+        """O supervisor abre a chegada: "como ele vai saber que é reposição?"."""
+        fair = self._fair(qty=10)
+        fair.line_ids.qty_min = 9
+        fair.action_plan()
+        self._validate(fair.action_ship())
+        primeira_chegada = fair.picking_ids.filtered('fair_is_arrival')
+        self.assertFalse(primeira_chegada.fair_replenish_day_id,
+                         "A primeira carga não é reposição")
+        self._receber(fair)
+        dia = fair.day_ids[0]
+        dia.action_fill()
+        dia.line_ids.qty_counted = 2
+        dia.action_close()
+        saida = dia.replenish_picking_ids
+        self._validate(saida)
+        chegada = fair.picking_ids.filtered(
+            lambda p: p.fair_is_arrival and p.state not in ('done', 'cancel'))
+        self.assertEqual(len(chegada), 1)
+        self.assertEqual(chegada.fair_replenish_day_id, dia)
+        self.assertFalse(chegada.is_fair_replenishment,
+                         "A fila da logística continua só com a saída")
 
     def test_the_closing_list_opens_on_the_fairs_that_are_out(self):
         """Esta lista junta os dias de TODAS as feiras: sem recorte é um monte.
@@ -893,8 +959,10 @@ class TestReposicaoEmDobro(TransactionCase):
     def _feira_de_dois_dias(self):
         hoje = date.today()
         fair = self.env['event.fair'].create({
+            # Três dias desde 15/11/2026: o último dia não pede reposição, e
+            # estes testes pedem reposição no segundo.
             'name': 'Feira de dois dias', 'date_start': hoje,
-            'date_end': hoje + timedelta(days=1),
+            'date_end': hoje + timedelta(days=2),
             'company_id': self.company.id,
             'line_ids': [(0, 0, {
                 'product_id': self.livro.id, 'qty_planned': 10,

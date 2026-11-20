@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Liber Project Priority Templates',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.1',
     'summary': 'Starring a task creates its sub-tasks from a template, one per priority level',
     'description': """
 Pauta pela estrela — um módulo para as operações de **marketing**.
@@ -38,6 +38,8 @@ Regras
   nova dentro dela. Vale para o bloco inteiro: neta mexida segura a filha.
 * Subtarefa feita à mão nunca sai, e não impede a estrela de gerar as do
   modelo. Modelo que já tem a sua subtarefa lá não é copiado de novo.
+* A subtarefa nasce com o **Prazo final** do card (e as netas também). Card
+  sem prazo dá subtarefas sem prazo.
 * Só a tarefa de primeiro nível dispara; os próprios modelos nunca.
 * Projeto com a opção desligada não dispara nem comenta.
 * Cada troca deixa uma nota no chatter: o que entrou, o que saiu, o que ficou
@@ -50,6 +52,9 @@ A busca das tarefas, em todo board, ganha **Tarefa-mãe**: digitar o nome do
 card traz as subtarefas dele, e **Agrupar por → Tarefa-mãe** separa uma
 coluna por card. É o que acha, no board do Design, a arte que veio de um
 lançamento da Editoria.
+
+Dentro do card, o nome da Tarefa-mãe aparece sob o título, como link para o
+card-mãe (o livro de onde a subtarefa veio).
 """,
     'author': 'EdLab Press',
     'category': 'Services/Project',
@@ -58,6 +63,7 @@ lançamento da Editoria.
         'views/task_template_views.xml',
         'views/project_project_views.xml',
         'views/project_task_search_views.xml',
+        'views/project_task_form_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

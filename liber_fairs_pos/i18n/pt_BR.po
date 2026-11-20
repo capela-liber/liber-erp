@@ -6,14 +6,42 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-09 14:59+0000\n"
-"PO-Revision-Date: 2026-09-09 14:59+0000\n"
+"POT-Creation-Date: 2026-11-15 17:18+0000\n"
+"PO-Revision-Date: 2026-11-15 17:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid " and %s more"
+msgstr " e mais %s"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"%(caixa)s is selling right now: the new discount only reaches it after the "
+"register closes."
+msgstr "%(caixa)s está vendendo agora: o desconto novo só chega a ele depois que o caixa fechar."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"%(empresa)s is not set up for fair registers yet. Fill in %(campos)s under "
+"Inventory > Configuration > Settings > Fair registers."
+msgstr "%(empresa)s ainda não está configurada para caixas de feira. Preencha %(campos)s em Inventário > Configuração > Definições > Caixas de feira."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "%(feira)s (-%(pc)s%%)"
+msgstr "%(feira)s (-%(pc)s%%)"
 
 #. module: liber_fairs_pos
 #. odoo-python
@@ -26,276 +54,23 @@ msgstr "%(feira)s — caixa %(caixa)s aberto. Ele vende a mesa, não o armazém.
 #. module: liber_fairs_pos
 #. odoo-python
 #: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"%(feira)s — heads up: %(quantos)s titles have no income account (neither on "
+"the product nor on its category): %(nomes)s. The register sells them, but it"
+" will refuse to CLOSE at the end of the fair until an account is set."
+msgstr "%(feira)s — atenção: %(quantos)s títulos não têm conta de receita (nem no produto, nem na categoria): %(nomes)s. O caixa vende, mas vai se recusar a FECHAR no fim da feira até a conta ser configurada."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
 msgid "%(feira)s — register %(caixa)s closed with the return."
 msgstr "%(feira)s — caixa %(caixa)s fechado com o retorno."
 
 #. module: liber_fairs_pos
 #. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid ""
-"%s has no bank or cash journal: the register cannot take money in a company "
-"that has no place to put it."
-msgstr "%s não tem diário de banco nem de caixa: o caixa não pode receber dinheiro numa empresa que não tem onde guardá-lo."
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid ""
-"%s has no warehouse, and the register needs one to hang the operation on."
-msgstr "%s não tem armazém, e o caixa precisa de um para pendurar a operação."
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid "%s says it has no cash register. Raise the number of registers first."
-msgstr "%s diz não ter caixa nenhum. Aumente o número de caixas primeiro."
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_config_id
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Cash register"
-msgstr "Caixa"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_count
-msgid "Cash registers"
-msgstr "Caixas"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__company_currency_id
-msgid "Currency"
-msgstr "Moeda"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__display_name
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__display_name
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking__display_name
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__display_name
-msgid "Display Name"
-msgstr "Nome exibido"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__fair_id
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__fair_id
-msgid "Fair"
-msgstr "Feira"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid "Fair %s"
-msgstr "Feira %s"
-
-#. module: liber_fairs_pos
-#: model:ir.model,name:liber_fairs_pos.model_event_fair
-msgid "Fair / Event"
-msgstr "Feira / Evento"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid "Fair register %s"
-msgstr "Caixa da feira %s"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__pos_count
-msgid ""
-"How many Point of Sale registers this fair needs. One queue is a queue that "
-"does not move; a big fair has two or three."
-msgstr "Quantos caixas de Ponto de Venda esta feira precisa. Uma fila só é uma fila que não anda; feira grande tem dois ou três."
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__id
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__id
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking__id
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__id
-msgid "ID"
-msgstr ""
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid ""
-"Opens this fair's Point of Sale registers. They sell the copies on the "
-"table, not the warehouse stock."
-msgstr "Abre os caixas do Ponto de Venda desta feira. Eles vendem os exemplares que estão na mesa, não o estoque do armazém."
-
-#. module: liber_fairs_pos
-#: model:ir.model,name:liber_fairs_pos.model_stock_picking_type
-msgid "Picking Type"
-msgstr "Tipo de separação"
-
-#. module: liber_fairs_pos
-#: model:ir.model,name:liber_fairs_pos.model_pos_config
-msgid "Point of Sale Configuration"
-msgstr "Configuração do ponto de venda"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_picking_type_id
-msgid "Register operation"
-msgstr "Operação do caixa"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_picking_type_ids
-msgid "Register operations"
-msgstr "Operações dos caixas"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_order_count
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Register sales"
-msgstr "Vendas no caixa"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid "Register — %s"
-msgstr "Caixa — %s"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_config_ids
-msgid "Registers"
-msgstr "Caixas"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_open_count
-msgid "Registers open"
-msgstr "Caixas abertos"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,help:liber_fairs_pos.field_stock_picking_type__fair_id
-msgid ""
-"Set on the operation type the fair's cash register uses. Any transfer of "
-"this type belongs to that fair."
-msgstr "Marcado no tipo de operação que o caixa da feira usa. Toda transferência desse tipo pertence àquela feira."
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_amount_total
-msgid "Sold at the register"
-msgstr "Vendido no caixa"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,help:liber_fairs_pos.field_pos_config__fair_id
-msgid ""
-"The fair this register belongs to. It sells from that fair's table, not from"
-" the warehouse."
-msgstr "A feira a que este caixa pertence. Ele vende a mesa daquela feira, não o armazém."
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid ""
-"The register %(caixa)s of %(feira)s still has an unpaid order. Finish or "
-"cancel it in the Point of Sale, then ask for the return."
-msgstr "O caixa %(caixa)s de %(feira)s ainda tem um pedido sem pagamento. Termine ou cancele no Ponto de Venda, e então peça o retorno."
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid ""
-"The register opens for a fair that is planned or already on the road. %s is "
-"not."
-msgstr "O caixa abre para feira planejada ou já na estrada. %s não é nenhuma das duas."
-
-#. module: liber_fairs_pos
-#: model:ir.model,name:liber_fairs_pos.model_stock_picking
-msgid "Transfer"
-msgstr "Transferir"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid "config_id"
-msgstr ""
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid "fair_id"
-msgstr ""
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__partner_id
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__fair_cashier_id
-msgid "Operator"
-msgstr "Operador"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__cashier_ids
-msgid "Operators"
-msgstr "Operadores"
-
-#. module: liber_fairs_pos
-#: model:ir.model,name:liber_fairs_pos.model_event_fair_cashier
-msgid "Fair Cash Register Operator"
-msgstr "Operador de caixa da feira"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
-msgid ""
-"Say who works the counter first: add at least one operator in the Registers "
-"tab of %s. A register with nobody on it is a machine, not a cash register."
-msgstr "Diga primeiro quem fica no balcão: some pelo menos um operador na aba Caixas de %s. Caixa sem gente é máquina, não caixa."
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid ""
-"One register per operator. The register is named after\n                        "
-"the fair and the person, and it sells what is on the\n                        "
-"table."
-msgstr "Um caixa por operador. O caixa se chama pelo nome da feira e da pessoa, e vende o que está na mesa."
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__pos_config_id
-msgid "Register"
-msgstr "Caixa"
-
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__role
-msgid "Profile"
-msgstr "Perfil"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__manager
-msgid "Manager"
-msgstr "Gerente"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__access_state
-msgid "Access"
-msgstr "Acesso"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__access_state__no_account
-msgid "No account"
-msgstr "Sem conta"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__access_state__granted
-msgid "Has access"
-msgstr "Com acesso"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__access_state__ended
-msgid "Access ended"
-msgstr "Acesso encerrado"
-
-#. module: liber_fairs_pos
-#: model:res.groups,name:liber_fairs_pos.group_fair_field
-msgid "Event staff"
-msgstr "Equipe do evento"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day_line__qty_pos
-msgid "At the register"
-msgstr "No caixa"
+#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
+msgid "%(pessoa)s no longer has access to the events: %(feira)s came home."
+msgstr "%(pessoa)s não tem mais acesso aos eventos: %(feira)s voltou."
 
 #. module: liber_fairs_pos
 #. odoo-python
@@ -307,176 +82,78 @@ msgstr "%(pessoa)s passou a ter acesso a %(feira)s como %(papel)s. O acesso term
 
 #. module: liber_fairs_pos
 #. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
-msgid "%(pessoa)s no longer has access to the events: %(feira)s came home."
-msgstr "%(pessoa)s não tem mais acesso aos eventos: %(feira)s voltou."
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"%(quantos)s bill(s) created for the team of %(feira)s, totalling %(total)s."
+msgstr "%(quantos)s conta(s) criada(s) para a equipe de %(feira)s, somando %(total)s."
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__discount_pc
-msgid "Fair discount (%)"
-msgstr "Desconto da feira (%)"
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"%s has no warehouse, and the register needs one to hang the operation on."
+msgstr "%s não tem armazém, e o caixa precisa de um para pendurar a operação."
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__commission_pc
-msgid "Commission (%)"
-msgstr "Comissão (%)"
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"%s has not come home yet. The loss share is only known after the return is "
+"checked, and paying before that is paying over a number that will still "
+"change."
+msgstr "%s ainda não voltou. A parte das perdas só se sabe depois que o retorno é conferido, e pagar antes disso é pagar sobre um número que ainda vai mudar."
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__daily_rate
-msgid "Daily rate"
-msgstr "Diária"
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "(=) Balance"
+msgstr "(=) Saldo"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__days
-msgid "Days"
-msgstr "Dias"
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "(−) Cost of books sold"
+msgstr "(−) Custo dos livros vendidos"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__pos_amount
-msgid "Sold"
-msgstr "Vendido"
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "(−) Expenses"
+msgstr "(−) Despesas"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__commission_amount
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__commission_total
-msgid "Commission"
-msgstr "Comissão"
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "(−) Team (commission and dailies)"
+msgstr "(−) Equipe (comissões e diárias)"
 
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__daily_amount
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__daily_total
-msgid "Dailies"
-msgstr "Diárias"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__loss_share
-msgid "Loss share"
-msgstr "Rateio da perda"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__net_amount
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__payout_total
-msgid "To pay"
-msgstr "A pagar"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__uncovered_loss
-msgid "Still owed"
-msgstr "Ainda devido"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__loss_total
-msgid "Losses at cost"
-msgstr "Perdas a custo"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__bill_id
-msgid "Bill"
-msgstr "Conta a pagar"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Commissions"
-msgstr "Comissões"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Create the bills"
-msgstr "Gerar as contas a pagar"
-
-#. module: liber_fairs_pos
-#: model:res.groups,name:liber_fairs_pos.group_fair_cashier
-msgid "Event cashier"
-msgstr "Balcão do evento"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_template__fair_qty
-msgid "On the table"
-msgstr "Na mesa"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__team_loss_total
-msgid "Split with the team"
-msgstr "Rateado com a equipe"
 #. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
 msgid ""
-"Plan the event to agree on commissions: the days each\n"
-"                        person works and the analytic account that carries\n"
-"                        the cost are born there."
-msgstr ""
-"Planeje o evento para combinar as comissões: os dias de cada um e o "
-"analítico que carrega o custo nascem ali."
+"A payable already pointed at this event: special freight, stand fee, the "
+"van, lodging."
+msgstr "Uma conta a pagar já apontada para este evento: frete especial, taxa do estande, a van, a hospedagem."
 
 #. module: liber_fairs_pos
-#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
-msgid ""
-"Plan %(feira)s first: commission and daily rate are agreed on a planned "
-"event, which is the one that already has its days and its analytic account."
-msgstr ""
-"Planeje a %(feira)s primeiro: comissão e diária se combinam num evento "
-"planejado, que é o que já tem os dias e o analítico dele."
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__access_state
+msgid "Access"
+msgstr "Acesso"
 
 #. module: liber_fairs_pos
-#: model:res.groups,name:liber_fairs_pos.group_fair_field
-msgid "Event manager on site"
-msgstr "Gerente de campo do evento"
+#: model:ir.model,name:liber_fairs_pos.model_res_groups
+msgid "Access Groups"
+msgstr "Grupos de acesso"
 
 #. module: liber_fairs_pos
-#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
-msgid ""
-"Commission and daily rate are agreed by whoever plans the event. Talk to the "
-"person who put the team together."
-msgstr ""
-"Comissão e diária se combinam com quem planeja o evento. Fale com quem montou "
-"a equipe."
+#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__access_state__ended
+msgid "Access ended"
+msgstr "Acesso encerrado"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__operator
-msgid "Counter operator"
-msgstr "Operador de caixa"
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__access_granted
+msgid "Access given"
+msgstr "Acesso dado"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__manager
-#: model:res.groups,name:liber_fairs_pos.group_fair_field
-msgid "Fair manager (on site)"
-msgstr "Gerente da feira (na praça)"
-
-#. module: liber_fairs_pos
-#: model:res.groups,name:liber_fairs_pos.group_fair_cashier
-msgid "Fair counter operator"
-msgstr "Operador de caixa da feira"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__operator
-#: model:res.groups,name:liber_fairs_pos.group_fair_cashier
-msgid "Attendant"
-msgstr "Atendente"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__manager
-msgid "Supervisor"
-msgstr "Supervisor"
-
-#. module: liber_fairs_pos
-#: model:res.groups,name:liber_fairs_pos.group_fair_cashier
-msgid "Fair attendant"
-msgstr "Atendente da feira"
-
-#. module: liber_fairs_pos
-#: model:res.groups,name:liber_fairs_pos.group_fair_field
-msgid "Fair supervisor"
-msgstr "Supervisor da feira"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day_line__qty_pos_day
-msgid "Sold today"
-msgstr "Vendido no dia"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Costs"
-msgstr "Custos"
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__user_id
+msgid "Account"
+msgstr "Login"
 
 #. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
@@ -484,67 +161,45 @@ msgid "Add a cost"
 msgstr "Somar um custo"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__cost_total
-msgid "Cost"
-msgstr "Custou"
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day__pos_qty_day
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day_line__qty_pos
+msgid "At the register"
+msgstr "Vendido no caixa"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__cogs_total
-msgid "Cost of books sold"
-msgstr "Custo dos livros vendidos"
+#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__operator
+msgid "Attendant"
+msgstr "Atendente"
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__result_total
-msgid "Result"
-msgstr "Sobrou"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_account_move__fair_id
-msgid "Event"
-msgstr "Evento"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid ""
-"The team's bills are born here when the event comes\n"
-"                        home — one per person, in draft, because creating a\n"
-"                        payable is not paying it. Everything else the event\n"
-"                        spends goes in by hand, and carries the event's\n"
-"                        analytic account with it.\n"
-"                        The result takes what the register sold, subtracts\n"
-"                        what those books cost the house, and subtracts these\n"
-"                        costs. It is the difference between \"the fair paid\n"
-"                        for itself\" and \"the fair made money\"."
-msgstr ""
-"As contas da equipe nascem aqui quando o evento volta — uma por pessoa, em "
-"rascunho, porque criar conta a pagar não é pagar. Todo o resto que o evento "
-"gasta se lança à mão, e leva o analítico do evento junto. O resultado pega o "
-"que o caixa vendeu, desconta o que aqueles livros custaram à casa e desconta "
-"estes custos. É a diferença entre \"a feira se pagou\" e \"a feira deu lucro\"."
-
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Create the missing bills"
-msgstr "Gerar as contas que faltam"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__bills_pending
-msgid "Bills missing"
-msgstr "Contas a gerar"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
-msgid "Somebody had their numbers filled in after the event closed. This creates only the bills that are missing."
-msgstr "Alguém teve os números preenchidos depois de o evento fechar. Isto cria só as contas que faltam."
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Balance of %s"
+msgstr "Saldo de %s"
 
 #. module: liber_fairs_pos
 #. odoo-python
 #: code:addons/liber_fairs_pos/models/event_fair.py:0
 msgid ""
-"%(empresa)s is not set up for fair registers yet. Fill in %(campos)s under "
-"Inventory > Configuration > Settings > Fair registers."
-msgstr "%(empresa)s ainda não está configurada para caixas de feira. Preencha %(campos)s em Inventário > Configuração > Definições > Caixas de feira."
+"Balance: sold at the register %(vendido)s, minus the cost of the books sold "
+"%(livros)s, minus the team %(equipe)s, minus the expenses %(despesas)s, "
+"equals %(saldo)s."
+msgstr "Saldo: vendido no caixa %(vendido)s, menos o custo dos livros vendidos %(livros)s, menos a equipe %(equipe)s, menos as despesas %(despesas)s, dá %(saldo)s."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__bill_id
+msgid "Bill"
+msgstr "Conta a pagar"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__bill_count
+msgid "Bill Count"
+msgstr "Contas"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__bills_pending
+msgid "Bills missing"
+msgstr "Contas a gerar"
 
 #. module: liber_fairs_pos
 #: model:ir.model.fields,help:liber_fairs_pos.field_res_company__fair_payment_method_ids
@@ -555,7 +210,7 @@ msgstr "Maquininha, PIX: o que todo caixa de feira recebe além do dinheiro."
 
 #. module: liber_fairs_pos
 #. odoo-python
-#: code:addons/liber_fairs_pos/models/event_fair.py:0
+#: code:addons/liber_fairs_pos/models/res_company.py:0
 msgid "Cash"
 msgstr "Dinheiro"
 
@@ -577,12 +232,39 @@ msgid "Cash account"
 msgstr "Conta do dinheiro"
 
 #. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_pos_payment_method__fair_drawer
+msgid ""
+"Cash drawer lent to one fair register at a time. It comes back when the fair"
+" returns, and the next register takes it."
+msgstr "Gaveta de dinheiro emprestada a um caixa de feira por vez. Volta quando a feira retorna, e o próximo caixa a pega."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
+msgid "Cash drawers"
+msgstr "Gavetas de dinheiro"
+
+#. module: liber_fairs_pos
 #. odoo-python
 #: code:addons/liber_fairs_pos/models/res_company.py:0
 msgid ""
 "Cash is not chosen here: each fair register gets a cash drawer of its own. "
 "Pick only card, PIX and the like."
 msgstr "Dinheiro não se escolhe aqui: cada caixa de feira ganha a sua gaveta. Escolha só cartão, PIX e afins."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_config_id
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Cash register"
+msgstr "Caixa"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_count
+msgid "Cash registers"
+msgstr "Caixas"
 
 #. module: liber_fairs_pos
 #. odoo-python
@@ -602,6 +284,313 @@ msgid "Cash surplus and shortage"
 msgstr "Sobra e falta de caixa"
 
 #. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "Close"
+msgstr "Fechar"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_day.py:0
+msgid ""
+"Close the register first: %(caixas)s is still open. A sale made after the "
+"count would be left out of it."
+msgstr "Feche o caixa primeiro: %(caixas)s ainda está aberto. Uma venda feita depois da contagem ficaria fora dela."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
+msgid "Closing the register"
+msgstr "Fechamento do caixa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__commission_total
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__commission_amount
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_cashier_settlement_list
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Commission"
+msgstr "Comissão"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__commission_pc
+msgid "Commission (%)"
+msgstr "Comissão (%)"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
+msgid ""
+"Commission and daily rate are agreed by whoever plans the event. Talk to the"
+" person who put the team together."
+msgstr "Comissão e diária se combinam com quem planeja o evento. Fale com quem montou a equipe."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid ""
+"Commission is a percentage on what each person sold at\n"
+"                        their own register. What vanished UNDER THEIR WATCH,\n"
+"                        at cost, is split equally between them: the table is\n"
+"                        everybody's, and nobody knows whose copy went missing.\n"
+"                        What never arrived — the copy that left the warehouse\n"
+"                        and did not reach the table — is not theirs and is not\n"
+"                        split.\n"
+"                        A bill is never negative — what the commission and the\n"
+"                        dailies do not cover is written down, not charged."
+msgstr "A comissão é um percentual sobre o que cada pessoa vendeu no próprio caixa. O que sumiu SOB A GUARDA deles, a preço de custo, é rateado igualmente entre todos: a mesa é de todos, e ninguém sabe de quem era o exemplar que sumiu. O que nunca chegou — o exemplar que saiu do armazém e não chegou à mesa — não é deles e não entra no rateio. Uma conta nunca fica negativa — o que a comissão e as diárias não cobrem fica anotado, não cobrado."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
+msgid "Commission: %(pc)s%% on %(vendido)s sold at the register — %(feira)s"
+msgstr "Comissão: %(pc)s%% sobre %(vendido)s vendidos no caixa — %(feira)s"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__commission_line_ids
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Commissions"
+msgstr "Comissões"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configurações"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_product_product__fair_qty
+#: model:ir.model.fields,help:liber_fairs_pos.field_product_template__fair_qty
+msgid ""
+"Copies of this title on the table of the fair whose register is open. Zero "
+"everywhere else."
+msgstr "Exemplares deste título na mesa da feira cujo caixa está aberto. Zero em qualquer outro lugar."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_day_line__qty_pos
+msgid ""
+"Copies of this title the fair's registers have sold SO FAR, from the start "
+"of the event through this day. It is the number that pairs with Expected, "
+"which also nets out every sale. The difference against your count is what "
+"nobody sees any other way."
+msgstr "Exemplares deste título que os caixas da feira venderam ATÉ AGORA, do início do evento até este dia. É o número que faz par com o Esperado, que também desconta cada venda. A diferença para a sua contagem é o que ninguém vê de outro jeito."
+
+#. module: liber_fairs_pos
+#. odoo-javascript
+#: code:addons/liber_fairs_pos/static/src/xml/product_card.xml:0
+msgid "Copies on the table"
+msgstr "Exemplares na mesa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_day__pos_qty_day
+msgid "Copies the fair's registers sold on this day."
+msgstr "Exemplares que os caixas da feira venderam neste dia."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__cost_total
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Cost"
+msgstr "Custou"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Cost of %s"
+msgstr "Despesa de %s"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__cogs_total
+msgid "Cost of books sold"
+msgstr "Custo dos livros vendidos"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__bill_ids
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Costs"
+msgstr "Custos"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Costs of %s"
+msgstr "Despesas de %s"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Create the missing bills"
+msgstr "Gerar as contas que faltam"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__company_currency_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__currency_id
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__daily_total
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__daily_amount
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_cashier_settlement_list
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Dailies"
+msgstr "Diárias"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
+msgid ""
+"Dailies: %(dias)s day(s) at %(diaria)s, from %(inicio)s to %(fim)s — "
+"%(feira)s"
+msgstr "Diárias: %(dias)s dia(s) a %(diaria)s, de %(inicio)s a %(fim)s — %(feira)s"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__daily_rate
+msgid "Daily rate"
+msgstr "Diária"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__days
+msgid "Days"
+msgstr "Dias"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_config_settings__fair_pos_receivable_account_id
+msgid "Default PoS Receivable Account"
+msgstr "Conta a receber padrão do PDV"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_account_move__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day_line__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_payment_method__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_session__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_pricelist__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_template__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_report_point_of_sale_report_saledetails__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_company__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_groups__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_account_bank_statement_line__fair_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_account_move__fair_id
+msgid "Event"
+msgstr "Evento"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__cost_total
+msgid ""
+"Everything the event is paying for: the team's bills and every other cost "
+"booked on it."
+msgstr "Tudo o que o evento está pagando: as contas da equipe e qualquer outro custo lançado nele."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__fair_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__fair_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_pricelist__fair_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__fair_id
+msgid "Fair"
+msgstr "Feira"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Fair %s"
+msgstr "Feira %s"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_event_fair
+msgid "Fair / Event"
+msgstr "Feira / Evento"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_event_fair_cashier
+msgid "Fair Cash Register Operator"
+msgstr "Operador de caixa da feira"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_event_fair_day
+msgid "Fair Daily Closing"
+msgstr "Fechamento diário da feira"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_event_fair_day_line
+msgid "Fair Daily Count Line"
+msgstr "Linha da contagem diária"
+
+#. module: liber_fairs_pos
+#: model:res.groups,name:liber_fairs_pos.group_fair_cashier
+msgid "Fair attendant"
+msgstr "Atendente da feira"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/res_company.py:0
+msgid "Fair cash %s"
+msgstr "Dinheiro de feira %s"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_payment_method__fair_drawer
+msgid "Fair cash drawer"
+msgstr "Gaveta de feira"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/res_config_settings.py:0
+msgid "Fair cash drawers"
+msgstr "Gavetas de dinheiro das feiras"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Fair closed"
+msgstr "Feira encerrada"
+
+#. module: liber_fairs_pos
+#: model:res.groups,name:liber_fairs_pos.group_fair_crew
+msgid "Fair crew"
+msgstr "Equipe de feira"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__discount_pc
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__fair_discount_pc
+msgid "Fair discount (%)"
+msgstr "Desconto da feira (%)"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__is_fair_register
+msgid "Fair register"
+msgstr "Caixa de feira"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Fair register %s"
+msgstr "Caixa da feira %s"
+
+#. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
 msgid "Fair registers"
 msgstr "Caixas de feira"
@@ -619,9 +608,376 @@ msgid "Fair registers other payment methods"
 msgstr "Outras formas de pagamento dos caixas de feira"
 
 #. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_company__fair_income_account_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_config_settings__fair_income_account_id
+msgid "Fair registers sales account"
+msgstr "Conta de receita dos caixas de feira"
+
+#. module: liber_fairs_pos
+#: model:res.groups,name:liber_fairs_pos.group_fair_field
+msgid "Fair supervisor"
+msgstr "Supervisor da feira"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_pos_config_kanban_fair
+msgid "Feira"
+msgstr "Feira"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__granted_group_ids
+msgid "Groups given"
+msgstr "Grupos dados"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__access_state__granted
+msgid "Has access"
+msgstr "Com acesso"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__days
+msgid ""
+"How many days this person worked. Starts as the length of the event and is "
+"corrected here when somebody works fewer days."
+msgstr "Quantos dias esta pessoa trabalhou. Começa com a duração do evento e se corrige aqui quando alguém trabalha menos dias."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_account_move__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day_line__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_payment_method__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_session__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_pricelist__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_template__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_report_point_of_sale_report_saledetails__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_company__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_groups__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking__id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_stock_picking_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_account_move
+msgid "Journal Entry"
+msgstr "Lançamento de diário"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_config_settings__fair_transit_account_id
+msgid "Journal Suspense Account"
+msgstr "Conta transitória do diário"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__loss_share
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_cashier_settlement_list
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Loss share"
+msgstr "Rateio da perda"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__loss_total
+msgid "Losses at cost"
+msgstr "Perdas a custo"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
+msgid ""
+"Losses: share of 1 in %(pessoas)s people in the losses under the team's "
+"watch (%(qtd)s copies, %(valor)s at cost) — %(feira)s"
+msgstr "Perdas: parte de 1 em %(pessoas)s pessoas nas perdas sob a guarda da equipe (%(qtd)s exemplares, %(valor)s a custo) — %(feira)s"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menu"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__name
+msgid "Name"
+msgstr "Operador"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__access_state__no_account
+msgid "No account"
+msgstr "Sem conta"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "No expenses recorded for this event yet"
+msgstr "Ainda não há despesas lançadas neste evento"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_day_form_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_day_list_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_days_pos
+msgid "Off the register"
+msgstr "Fora do caixa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_product__fair_qty
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_product_template__fair_qty
+msgid "On the table"
+msgstr "Na mesa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__pos_count
+msgid "One register per operator."
+msgstr "Quantos caixas de Ponto de Venda esta feira precisa. Uma fila só é uma fila que não anda; feira grande tem dois ou três."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid ""
+"One register per operator. Access is given while the\n"
+"                        event is on the road and taken back when the goods\n"
+"                        come home; each person sees only the events they work\n"
+"                        on. Somebody without an account works the counter but\n"
+"                        does not open the system."
+msgstr "Um caixa por atendente. O acesso é dado enquanto o evento está na estrada e retirado quando a mercadoria volta; cada pessoa vê só os eventos em que trabalha. Quem não tem conta trabalha no balcão, mas não entra no sistema."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_day_line__qty_pos_day
+msgid ""
+"Only what was sold on this day, for whoever wants to know how Saturday went."
+msgstr "Só o que foi vendido neste dia, para quem quer saber como foi o sábado."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid ""
+"Opens one Point of Sale register per operator. They sell the copies on the "
+"table, not the warehouse stock."
+msgstr "Abre um caixa de Ponto de Venda por atendente. Eles vendem os exemplares da mesa, não o estoque do armazém."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_stock_picking_type__is_fair_register
+msgid ""
+"Operation type of a fair's cash register. It never shows in the Inventory "
+"Overview: the warehouse does not work it."
+msgstr "Tipo de operação do caixa de uma feira. Nunca aparece na Visão geral do Inventário: o armazém não trabalha com ele."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__partner_id
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_config__fair_cashier_id
+msgid "Operator"
+msgstr "Operador"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__cashier_ids
+msgid "Operators"
+msgstr "Operadores"
+
+#. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
 msgid "Other payment methods"
 msgstr "Outras formas de pagamento"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__bills_pending
+msgid ""
+"People with something to receive and no bill yet. It is what makes the "
+"catch-up button appear."
+msgstr "Pessoas com algo a receber e ainda sem conta. É o que faz aparecer o botão de completar."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__commission_pc
+msgid "Percentage on what THIS person sold at their own register."
+msgstr "Percentual sobre o que ESTA pessoa vendeu no próprio caixa."
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Tipo de separação"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_cashier.py:0
+msgid ""
+"Plan %(feira)s first: commission and daily rate are agreed on a planned "
+"event, which is the one that already has its days and its analytic account."
+msgstr "Planeje a %(feira)s primeiro: comissão e diária se combinam num evento planejado, que é o que já tem os dias e o analítico dele."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid ""
+"Plan the event to agree on commissions: the days each\n"
+"                        person works and the analytic account that carries\n"
+"                        the cost are born there."
+msgstr "Planeje o evento para combinar as comissões: os dias de cada um e o analítico que carrega o custo nascem ali."
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuração do ponto de venda"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_report_point_of_sale_report_saledetails
+msgid "Point of Sale Details"
+msgstr "Detalhes do ponto de venda"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "Métodos de pagamento do ponto de venda"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sessão do ponto de venda"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_product_pricelist
+msgid "Pricelist"
+msgstr "Lista de preço"
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_product_template
+msgid "Product"
+msgstr "Produto"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__role
+msgid "Profile"
+msgstr "Perfil"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
+msgid "Receivable"
+msgstr "A receber"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__pos_config_id
+msgid "Register"
+msgstr "Caixa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_picking_type_id
+msgid "Register operation"
+msgstr "Operação do caixa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_picking_type_ids
+msgid "Register operations"
+msgstr "Operações dos caixas"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/res_company.py:0
+msgid "Register receivable account"
+msgstr "Conta a receber do PDV"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_order_count
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Register sales"
+msgstr "Vendas no caixa"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair_day.py:0
+msgid "Register still open"
+msgstr "Caixa ainda aberto"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Register — %s"
+msgstr "Caixa — %s"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_config_ids
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Registers"
+msgstr "Caixas"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_open_count
+msgid "Registers open"
+msgstr "Caixas abertos"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__result_total
+msgid "Result"
+msgstr "Saldo"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_res_company__fair_income_account_id
+#: model:ir.model.fields,help:liber_fairs_pos.field_res_config_settings__fair_income_account_id
+msgid ""
+"Revenue of a counter sale whose product and category have no revenue "
+"account. It goes on the registers' sales journal, which the point of sale "
+"creates without one."
+msgstr "Receita da venda de balcão cujo produto e categoria não têm conta de receita. Ela vai no diário de vendas dos caixas, que o PDV cria sem conta."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
+msgid "Sales"
+msgstr "Vendas"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/res_company.py:0
+msgid "Sales account"
+msgstr "Conta de receita das vendas"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"Say who works the counter first: add at least one operator in the Registers "
+"tab of %s. A register with nobody on it is a machine, not a cash register."
+msgstr "Diga primeiro quem fica no balcão: some pelo menos um operador na aba Caixas de %s. Caixa sem gente é máquina, não caixa."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "See the expenses"
+msgstr "Ver as despesas"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "See the sales"
+msgstr "Ver as vendas"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_balance_form
+msgid "See the team settlement"
+msgstr "Ver o acerto da equipe"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_stock_picking_type__fair_id
+msgid ""
+"Set on the operation type the fair's cash register uses. Any transfer of "
+"this type belongs to that fair."
+msgstr "Marcado no tipo de operação que o caixa da feira usa. Toda transferência desse tipo pertence àquela feira."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"Set the service that pays the event team in Settings: the bill needs a line,"
+" and inventing one here would put the cost in the wrong account."
+msgstr "Defina nas Definições o serviço que paga a equipe do evento: a conta precisa de uma linha, e inventar uma aqui poria o custo na conta errada."
 
 #. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
@@ -629,9 +985,303 @@ msgid "Shortage"
 msgstr "Falta"
 
 #. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__pos_amount
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_cashier_settlement_list
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Sold"
+msgstr "Vendido"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__pos_amount_total
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day__pos_qty
+msgid "Sold at the register"
+msgstr "Vendido no caixa"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__result_total
+msgid ""
+"Sold at the register, minus what those books cost, minus the event's own "
+"costs. It answers the question the owner asks: did the fair make money?"
+msgstr "O vendido no caixa, menos o que esses livros custaram, menos as despesas do próprio evento. Responde à pergunta do dono: a feira deu dinheiro?"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_day_line__qty_pos_day
+msgid "Sold today"
+msgstr "Vendido no dia"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid ""
+"Somebody had their numbers filled in after the event closed. This creates "
+"only the bills that are missing."
+msgstr "Alguém teve os números preenchidos depois de o evento fechar. Isto cria só as contas que faltam."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__team_loss_total
+msgid "Split with the team"
+msgstr "Rateado com a equipe"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__uncovered_loss
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_cashier_settlement_list
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "Still owed"
+msgstr "Ainda devido"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields.selection,name:liber_fairs_pos.selection__event_fair_cashier__role__manager
+msgid "Supervisor"
+msgstr "Supervisor"
+
+#. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
 msgid "Surplus"
 msgstr "Sobra"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__team_cost_total
+msgid "Team (commission and dailies)"
+msgstr "Equipe (comissões e diárias)"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Team bills"
+msgstr "Contas da equipe"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Team settlement of %s"
+msgstr "Acerto da equipe de %s"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "Team settlement — %(feira)s — %(pessoa)s"
+msgstr "Acerto da equipe — %(feira)s — %(pessoa)s"
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__role
+msgid ""
+"The attendant sells at their own register and, alone on site, confirms the "
+"load that arrives. The supervisor does that and what only somebody on site "
+"can do: opens a colleague's register to sort out a problem, discounts beyond"
+" the practised price, counts the table, closes the day, records losses and "
+"sends the goods home. Planning the event and agreeing what each person earns"
+" belong to whoever puts the fair together, back at the house."
+msgstr "A atendente vende no próprio caixa e, sozinha na praça, confere a carga que chega. O supervisor faz isso e o que só alguém na praça pode fazer: abre o caixa de um colega para resolver um problema, dá desconto além do praticado, conta a mesa, fecha o dia, registra perdas e manda a mercadoria de volta. Planejar o evento e combinar quanto cada um ganha é de quem monta a feira, lá na casa."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__discount_pc
+#: model:ir.model.fields,help:liber_fairs_pos.field_pos_config__fair_discount_pc
+msgid ""
+"The discount this event practises. It becomes the discount button at the "
+"counter, already set. Operators can only apply this one; giving more is a "
+"manager's call."
+msgstr "O desconto que este evento pratica. Ele vira o botão de desconto do balcão, já configurado. Os atendentes só podem aplicar este; dar mais é decisão do supervisor."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_account_bank_statement_line__fair_id
+#: model:ir.model.fields,help:liber_fairs_pos.field_account_move__fair_id
+msgid ""
+"The event this cost belongs to. It puts the document in the event's Costs "
+"tab and carries the event's analytic account."
+msgstr "O evento a que este custo pertence. Põe o documento na aba Custos do evento e leva a conta analítica do evento."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_product_pricelist__fair_id
+msgid "The event whose discount this pricelist carries."
+msgstr "O evento cujo desconto esta lista de preços carrega."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_pos_config__fair_id
+msgid ""
+"The fair this register belongs to. It sells from that fair's table, not from"
+" the warehouse."
+msgstr "A feira a que este caixa pertence. Ele vende a mesa daquela feira, não o armazém."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"The goods are on their way back to the warehouse, and your access to this "
+"event has ended."
+msgstr "A mercadoria está voltando para o armazém, e o seu acesso a este evento terminou."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__user_id
+msgid ""
+"The login of this contact, if there is one. Without an account, the person "
+"works the counter but does not open the system."
+msgstr "O login deste contato, se houver. Sem conta, a pessoa trabalha no balcão, mas não entra no sistema."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__uncovered_loss
+msgid ""
+"The part of the loss share that commission and dailies did not cover. Nobody"
+" pays a negative bill: it is written here so the conversation happens with a"
+" number on the table."
+msgstr "A parte do rateio das perdas que a comissão e as diárias não cobriram. Ninguém paga conta negativa: fica escrito aqui para a conversa acontecer com um número na mesa."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__team_loss_total
+msgid ""
+"The part of the losses that vanished under the team's watch. What never "
+"arrived is not theirs, and is not split."
+msgstr "A parte das perdas que sumiu sob a guarda da equipe. O que nunca chegou não é deles e não entra no rateio."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"The register %(caixa)s of %(feira)s still has an unpaid order. Finish or "
+"cancel it in the Point of Sale, then ask for the return."
+msgstr "O caixa %(caixa)s de %(feira)s ainda tem um pedido sem pagamento. Termine ou cancele no Ponto de Venda, e então peça o retorno."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"The register opens for a fair that is planned or already on the road. %s is "
+"not."
+msgstr "O caixa abre para feira planejada ou já na estrada. %s não é nenhuma das duas."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "The team bills are created when the event comes home"
+msgstr "As contas da equipe nascem quando o evento volta"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"The team bills were not created automatically: %(erro)s Use the button in "
+"the Commissions tab once it is sorted."
+msgstr "As contas da equipe não foram criadas automaticamente: %(erro)s Use o botão da aba Comissões quando isso estiver resolvido."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"The team bills were not created: %(empresa)s has no service that pays the "
+"event team. Set it in Settings > Fairs, then use the button in the "
+"Commissions tab."
+msgstr "As contas da equipe não foram criadas: %(empresa)s não tem o serviço que paga a equipe do evento. Configure em Definições > Feiras e depois use o botão da aba Comissões."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid ""
+"The team's bills are born here when the event comes\n"
+"                        home — one per person, in draft, because creating a\n"
+"                        payable is not paying it. Everything else the event\n"
+"                        spends goes in by hand, and carries the event's\n"
+"                        analytic account with it.\n"
+"                        The result takes what the register sold, subtracts\n"
+"                        what those books cost the house, and subtracts these\n"
+"                        costs. It is the difference between \"the fair paid\n"
+"                        for itself\" and \"the fair made money\"."
+msgstr "As contas da equipe nascem aqui quando o evento volta — uma por pessoa, em rascunho, porque criar conta a pagar não é pagar. Todo o resto que o evento gasta se lança à mão, e leva o analítico do evento junto. O resultado pega o que o caixa vendeu, desconta o que aqueles livros custaram à casa e desconta estes custos. É a diferença entre \"a feira se pagou\" e \"a feira deu lucro\"."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"The warehouse has not checked what came back from %s yet. Copies can still "
+"go missing on the way, and the team bills wait for that count."
+msgstr "O depósito ainda não conferiu o que voltou de %s. Exemplares ainda podem sumir no caminho, e as contas da equipe esperam essa contagem."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__access_granted
+msgid ""
+"This module gave the access, and this module takes it back when the event "
+"comes home."
+msgstr "Este módulo deu o acesso, e este módulo o retira quando o evento volta."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__loss_share
+msgid ""
+"This person's share of what the event lost, at cost, split equally between "
+"the team. The table is everybody's."
+msgstr "A parte desta pessoa no que o evento perdeu, a preço de custo, rateada igualmente entre a equipe. A mesa é de todos."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair__payout_total
+#: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__net_amount
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_cashier_settlement_list
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_form_pos
+msgid "To pay"
+msgstr "A pagar"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"To record an expense of the event (freight, stand, travel), click New: the "
+"bill comes already linked to it."
+msgstr "Para lançar uma despesa do evento (frete, estande, viagem), clique em Novo: a conta já nasce ligada a ele."
+
+#. module: liber_fairs_pos
+#: model:ir.model,name:liber_fairs_pos.model_stock_picking
+msgid "Transfer"
+msgstr "Transferir"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
+msgid "Transit"
+msgstr "Transitória"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/res_company.py:0
+msgid "Transit account"
+msgstr "Conta transitória"
+
+#. module: liber_fairs_pos
+#: model:ir.model.constraint,message:liber_fairs_pos.constraint_event_fair_cashier_fair_operator_uniq
+msgid "Two registers of the same fair cannot have the same operator."
+msgstr "Dois caixas da mesma feira não podem ter o mesmo atendente."
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid ""
+"Until then, the amount in the balance comes from the Commissions tab: "
+"commission on each register, dailies, less the share of the losses."
+msgstr "Até lá, o valor do saldo vem da aba Comissões: a comissão de cada caixa e as diárias, menos a parte das perdas."
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
+msgid ""
+"What closing the register needs. Transit: where the counted cash waits to "
+"become a statement line. Receivable: where each payment waits for the "
+"closing. Sales: revenue of a book with no revenue account of its own. "
+"Without the three, the register does not close."
+msgstr "O que o fechamento do caixa pede. Transitória: onde o dinheiro contado espera virar linha de extrato. A receber: onde cada pagamento espera o fechamento. Vendas: receita do livro que não tem conta de receita própria. Sem as três, o caixa não fecha."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__cogs_total
+msgid "What the copies sold at the register cost the house."
+msgstr "O que os exemplares vendidos no caixa custaram à casa."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair__team_cost_total
+msgid ""
+"What the house pays the event team: commission and dailies, less their share"
+" of the losses. Counted from the team list while the fair is on; once the "
+"team bills exist, their amount."
+msgstr "O que a casa paga à equipe do evento: comissões e diárias, menos a parte dela nas perdas. Enquanto a feira acontece, vem da escala; depois que as contas da equipe existem, vale o valor delas."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__daily_rate
+msgid "What this person is paid per day of the event."
+msgstr "Quanto esta pessoa recebe por dia de evento."
+
+#. module: liber_fairs_pos
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__pos_amount
+msgid "What this register sold."
+msgstr "O que este caixa vendeu."
 
 #. module: liber_fairs_pos
 #: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
@@ -656,98 +1306,34 @@ msgid ""
 msgstr "Onde fica o dinheiro da gaveta de cada caixa de feira. Sem ela, cada caixa criaria uma conta própria no plano."
 
 #. module: liber_fairs_pos
-#: model:ir.model.fields,help:liber_fairs_pos.field_pos_payment_method__fair_drawer
+#: model:ir.model.fields,help:liber_fairs_pos.field_event_fair_cashier__partner_id
 msgid ""
-"Cash drawer lent to one fair register at a time. It comes back when the fair"
-" returns, and the next register takes it."
-msgstr "Gaveta de dinheiro emprestada a um caixa de feira por vez. Volta quando a feira retorna, e o próximo caixa a pega."
+"Who works this register. The register is named after the fair and this "
+"person."
+msgstr "Quem trabalha neste caixa. O caixa leva o nome da feira e desta pessoa."
+
+#. module: liber_fairs_pos
+#: model:res.groups,comment:liber_fairs_pos.group_fair_crew
+msgid ""
+"Works the fairs. Trims the home page to what the team on site uses; grants "
+"no access by itself."
+msgstr "Trabalha nas feiras. Reduz a página inicial ao que a equipe usa na praça; não dá acesso a nada por si só."
 
 #. module: liber_fairs_pos
 #. odoo-python
-#: code:addons/liber_fairs_pos/models/res_company.py:0
-msgid "Fair cash %s"
-msgstr "Dinheiro de feira %s"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_pos_payment_method__fair_drawer
-msgid "Fair cash drawer"
-msgstr "Gaveta de feira"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
-msgid "Cash drawers"
-msgstr "Gavetas de dinheiro"
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "config_id"
+msgstr "config_id"
 
 #. module: liber_fairs_pos
 #. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+msgid "fair_id"
+msgstr "fair_id"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
 #: code:addons/liber_fairs_pos/models/res_config_settings.py:0
-msgid "Fair cash drawers"
-msgstr "Gavetas de dinheiro das feiras"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
-msgid "Closing the register"
-msgstr "Fechamento do caixa"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
-msgid ""
-"What closing the register needs. Transit: where the counted cash waits to "
-"become a statement line. Receivable: where each payment waits for the "
-"closing. Sales: revenue of a book with no revenue account of its own. "
-"Without the three, the register does not close."
-msgstr ""
-"O que o fechamento do caixa pede. Transitória: onde o dinheiro contado "
-"espera virar linha de extrato. A receber: onde cada pagamento espera o "
-"fechamento. Vendas: receita do livro que não tem conta de receita própria. "
-"Sem as três, o caixa não fecha."
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
-msgid "Transit"
-msgstr "Transitória"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
-msgid "Receivable"
-msgstr "A receber"
-
-#. module: liber_fairs_pos
-#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.res_config_settings_view_form_fair_registers
-msgid "Sales"
-msgstr "Vendas"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/res_company.py:0
-msgid "Transit account"
-msgstr "Conta transitória"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/res_company.py:0
-msgid "Register receivable account"
-msgstr "Conta a receber do PDV"
-
-#. module: liber_fairs_pos
-#. odoo-python
-#: code:addons/liber_fairs_pos/models/res_company.py:0
-msgid "Sales account"
-msgstr "Conta de receita das vendas"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_company__fair_income_account_id
-#: model:ir.model.fields,field_description:liber_fairs_pos.field_res_config_settings__fair_income_account_id
-msgid "Fair registers sales account"
-msgstr "Conta de receita dos caixas de feira"
-
-#. module: liber_fairs_pos
-#: model:ir.model.fields,help:liber_fairs_pos.field_res_company__fair_income_account_id
-#: model:ir.model.fields,help:liber_fairs_pos.field_res_config_settings__fair_income_account_id
-msgid ""
-"Revenue of a counter sale whose product and category have no revenue "
-"account. It goes on the registers' sales journal, which the point of sale "
-"creates without one."
-msgstr ""
-"Receita da venda de balcão cujo produto e categoria não têm conta de "
-"receita. Ela vai no diário de vendas dos caixas, que o PDV cria sem conta."
+msgid "id"
+msgstr "id"

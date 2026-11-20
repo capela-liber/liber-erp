@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ao lado da aba NFe: token e ambiente são os mesmos, e ficam lá. -->
+    <record id="view_company_form_nfse" model="ir.ui.view">
+        <field name="name">res.company.form.nfse.focus</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="liber_nfe_focus.view_company_form_focus"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='focus_nfe_page']" position="after">
+                <page string="NFS-e" name="nfse_focus_page">
+                    <p class="text-muted">
+                        A nota de serviço usa o mesmo token e o mesmo ambiente
+                        da aba NFe. Na Focus, a NFS-e precisa estar habilitada
+                        no cadastro da empresa.
+                    </p>
+                    <group name="nfse_focus">
+                        <group string="Prestador">
+                            <field name="nfse_inscricao_municipal"/>
+                            <field name="nfse_codigo_municipio"/>
+                            <field name="nfse_regime_especial"/>
+                        </group>
+                        <group string="Serviço (padrão)">
+                            <field name="nfse_item_lista_servico"/>
+                            <field name="nfse_aliquota"/>
+                        </group>
+                        <group string="Reforma tributária (IBS/CBS)">
+                            <field name="nfse_ibs_cbs_classificacao" placeholder="000001"/>
+                            <field name="nfse_codigo_nbs"/>
+                            <field name="nfse_codigo_indicador_operacao"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -21,3 +21,5 @@ access_fair_stock_picking_read,stock.picking read for fairs,stock.model_stock_pi
 access_fair_stock_move_read,stock.move read for fairs,stock.model_stock_move,liber_fairs.group_fair_user,1,0,0,0
 access_fair_stock_move_line_read,stock.move.line read for fairs,stock.model_stock_move_line,liber_fairs.group_fair_user,1,0,0,0
 access_fair_orderpoint_read,stock.warehouse.orderpoint read for fairs,stock.model_stock_warehouse_orderpoint,liber_fairs.group_fair_user,1,0,0,0
+access_event_fair_receipt_check,event.fair.receipt.check,model_event_fair_receipt_check,liber_fairs.group_fair_user,1,1,1,1
+access_event_fair_receipt_check_line,event.fair.receipt.check.line,model_event_fair_receipt_check_line,liber_fairs.group_fair_user,1,1,1,1

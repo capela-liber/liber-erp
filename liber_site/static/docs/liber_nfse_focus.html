@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão. A rota /liber/docs/ serve o mesmo arquivo sem
+   cache; quem chegar pelo caminho antigo vai para lá. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nota de serviço (NFS-e) — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Fiscal<span class="sep">›</span>Nota de serviço (NFS-e)</div>
+      <h1>Nota de serviço (NFS-e)</h1>
+      <p class="lead">A fatura de serviço sai com a nota fiscal de serviço da prefeitura, emitida pela Focus sem sair do Liber: revisão, tradução, preparação de texto, diagramação, o que a editora presta e não é venda de livro. Este manual diz o que configurar, como emitir, como informar retenções e como cancelar.</p>
+
+      <h2 id="visao-geral">Visão geral</h2>
+      <p>A NFS-e é a nota do <b>serviço</b>, e quem a autoriza é a <b>prefeitura</b>, não a <abbr class="sigla" title="Secretaria da Fazenda: o fisco estadual, que autoriza ou rejeita as notas.">SEFAZ</abbr>. Ela sai pela mesma Focus <abbr class="sigla" title="Nota Fiscal eletrônica: o documento fiscal da venda ou da remessa, autorizado pela SEFAZ.">NFe</abbr> da <a href="liber_nfe_focus.html">emissão de NF-e</a>, com o mesmo token, o mesmo ambiente (homologação ou produção) e o mesmo certificado. Três coisas a separam da nota de mercadoria:</p>
+      <ul>
+        <li><b>Quem decide o botão é a fatura.</b> Quando <b>todas</b> as linhas são produtos do tipo serviço, a fatura mostra <b>Emitir NFS-e</b>, e o botão e a aba da NF-e somem. Fatura de livro segue com a NF-e de sempre.</li>
+        <li><b>A nota sai em dois tempos.</b> O envio deixa a nota em <b>Processando</b>; a autorização da prefeitura chega depois, pelo botão <b>Consultar prefeitura</b> ou sozinha, de dez em dez minutos.</li>
+        <li><b>Uma nota leva um serviço só.</b> Fatura que mistura serviços de códigos diferentes é recusada antes do envio: vira uma fatura por serviço.</li>
+      </ul>
+      <div class="callout note"><span class="title">Município</span>
+        <p>O módulo foi conferido com a prefeitura de <b>São Paulo</b>, e é o município que vem preenchido. Outros municípios atendidos pela Focus usam os mesmos campos, mas cada prefeitura tem a sua tabela de serviços e as suas exigências: emita primeiro em homologação.</p>
+      </div>
+
+      <h2 id="configuracao">Configuração</h2>
+      <p>Antes da primeira nota, uma vez por empresa:</p>
+      <ol class="steps">
+        <li>No painel da Focus, a <b>NFS-e habilitada</b> no cadastro da empresa, com o certificado digital válido.</li>
+        <li>No Liber, na ficha da empresa, aba <b>NFS-e</b>: a <span class="field">Inscrição municipal</span>, o <span class="field">Município da NFS-e (IBGE)</span>, o <span class="field">Código do serviço (padrão)</span>, que vem da tabela da prefeitura, e a <span class="field">Alíquota do ISS (%) padrão</span>. Se a empresa tem regime especial no município, o <span class="field">Regime especial de tributação</span>; se não tem, fica vazio.</li>
+        <li>No mesmo lugar, o bloco <b>Reforma tributária (IBS/CBS)</b>: a classificação, o código NBS e o indicador da operação, quando a prefeitura já os exige.</li>
+      </ol>
+      <p>O padrão da empresa vale para todo serviço. Quando um serviço tem código ou alíquota próprios, eles se informam na ficha do <b>produto</b>, e o do produto ganha do padrão. No <b>cliente</b>, o <span class="field">Município (IBGE)</span> só precisa ser preenchido fora de São Paulo, e a <span class="field">Inscrição municipal</span> entra quando ele quer na nota.</p>
+
+      <h2 id="emitir">Emitir</h2>
+      <ol class="steps">
+        <li>Faça a fatura de cliente só com produtos de serviço e <b>confirme</b>.</li>
+        <li>Na aba <b>NFS-e</b>, confira a <span class="field">Discriminação do serviço</span>, que é o texto que vai impresso na nota, e informe as retenções, se houver.</li>
+        <li>Clique em <b>Emitir NFS-e</b>. A nota fica em <b>Processando</b>.</li>
+        <li>Clique em <b>Consultar prefeitura</b> ou espere: o Liber consulta sozinho. Autorizada, a fatura mostra o número, o código de verificação e o link de consulta, e o <b>PDF e o XML ficam anexados</b> a ela.</li>
+      </ol>
+      <p>O que falta é dito <b>antes</b> do envio, numa lista: CPF ou CNPJ do cliente, inscrição municipal da empresa, código do serviço, discriminação. Nada é enviado enquanto a lista não zerar.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Situação</th><th>O que quer dizer</th><th>O que fazer</th></tr></thead>
+        <tbody>
+          <tr><td><b>Processando</b></td><td>A Focus recebeu e a prefeitura ainda não respondeu</td><td>Consultar, ou esperar a consulta automática</td></tr>
+          <tr><td><b>Autorizada</b></td><td>A nota existe na prefeitura</td><td>Enviar o PDF ao cliente; ele está anexado à fatura</td></tr>
+          <tr><td><b>Rejeitada</b></td><td>A prefeitura recusou, e a <span class="field">Mensagem da prefeitura</span> diz por quê</td><td>Corrigir o cadastro e emitir de novo</td></tr>
+          <tr><td><b>Cancelada</b></td><td>A nota foi cancelada na prefeitura</td><td>Nada: a fatura segue a regra contábil de sempre</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="retencoes">Retenções na fonte</h2>
+      <p>Quando o cliente retém imposto, a aba <b>NFS-e</b> da fatura recebe os valores: <span class="field">ISS retido pelo tomador</span>, IR, CSLL, PIS, COFINS e INSS. Eles vão para a nota, e o <span class="field">Líquido da NFS-e</span> mostra quanto o cliente de fato paga.</p>
+      <div class="callout warn"><span class="title">Atenção</span>
+        <p>As retenções <b>entram na nota, não na contabilidade</b>. O lançamento delas continua sendo feito na baixa do recebimento, como antes do módulo.</p>
+      </div>
+
+      <h2 id="cancelar">Cancelar uma nota</h2>
+      <p>Na fatura com nota <b>Autorizada</b>, o botão <b>Cancelar NFS-e</b> pede a justificativa, de 15 a 255 caracteres, que vai para a prefeitura como está escrita. O prazo e as condições são de cada prefeitura: quando ela recusa, a mensagem volta na tela e a nota continua autorizada.</p>
+      <ul>
+        <li><b>Cancelar a nota não cancela a fatura.</b> O estorno contábil é outro passo, com a nota de crédito de sempre.</li>
+        <li><b>Nota rejeitada não se cancela</b>: ela nunca existiu na prefeitura. Corrija e emita de novo.</li>
+      </ul>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="liber_nfe_focus.html">Emissão de NF-e</a>: o token da Focus e o ambiente, que a NFS-e compartilha.</li>
+          <li><a href="liber_pos_nfce.html">Cupom fiscal no balcão (NFC-e)</a>: a terceira nota que sai pela mesma Focus.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -25,9 +25,10 @@ prestação de contas para cada autor.
 11. [Retenção de IRRF](#11-retenção-de-irrf)
 12. [Prestação de contas ao autor](#12-prestação-de-contas-ao-autor)
 13. [Licenciamento de direitos](#13-licenciamento-de-direitos)
-14. [Automações (tarefas agendadas)](#14-automações-tarefas-agendadas)
-15. [Fluxo completo — passo a passo](#15-fluxo-completo--passo-a-passo)
-16. [Glossário](#16-glossário)
+14. [Compra de livros pelo autor](#14-compra-de-livros-pelo-autor)
+15. [Automações (tarefas agendadas)](#15-automações-tarefas-agendadas)
+16. [Fluxo completo — passo a passo](#16-fluxo-completo--passo-a-passo)
+17. [Glossário](#17-glossário)
 
 ---
 
@@ -44,6 +45,7 @@ precisa: cada camada adiciona funcionalidades sobre a anterior. Instalar a
 | **Payments** (`liber_copyright_contracts_payments`) | Gera contas a pagar (vendor bills) para pagar os autores a partir dos royalties em aberto. | Analytics, account |
 | **Author Reports** (`liber_copyright_contracts_reports`) | Página do autor no contato e a *Prestação de contas* (PDF + e-mail). | Payments |
 | **Taxes / IRRF** (`liber_copyright_contracts_taxes`) | Retenção do IRRF sobre o pagamento aos autores e acúmulo do imposto numa conta ao governo. | Author Reports |
+| **Author Book Purchases** (`liber_copyright_contracts_author_purchase`) | Compra de livros pelo autor: lista de preço "Autores" (obras do próprio comprador × catálogo), diário "Pago com direito autoral" e encontro de contas na fatura do autor, depois do IRRF. Ver [seção 14](#14-compra-de-livros-pelo-autor). | Taxes, sale |
 | **Licensing** (`liber_copyright_contracts_licensing`) | Licenciamento de direitos: fatura de cliente pelo contrato, parte do autor (% por linha) lançada como royalty e seção própria na prestação de contas. Ver [seção 13](#13-licenciamento-de-direitos). | Author Reports |
 
 **Ordem de dependência:** `liber_copyright_contracts` → `analytics` → `payments` →
@@ -524,7 +526,89 @@ A parte do licenciamento é um royalty como outro qualquer:
 
 ---
 
-## 14. Automações (tarefas agendadas)
+## 14. Compra de livros pelo autor
+
+> Disponível com o módulo **Copyright Contracts - Author Book Purchases**
+> (`liber_copyright_contracts_author_purchase`).
+
+O autor — ou o herdeiro que assumiu a linha do contrato — compra livros da
+editora com desconto de autor e **paga com o direito autoral** que tem a
+receber. Não é bonificação: é uma venda normal (pedido de venda, entrega,
+NF-e) cujo pagamento é um **encontro de contas** com os royalties.
+
+### O que vem pronto
+
+A instalação deixa tudo preenchido em **Configurações › Copyright › Author
+Purchases**, por empresa:
+
+- **Lista de preço dos autores** — a lista **"Autores"**, com duas regras:
+  **obras do próprio comprador a 50%** e **resto do catálogo a 30%**. É
+  editável em Vendas › Produtos › Listas de preço, como qualquer lista.
+- **Pago com direito autoral** — um diário de pagamento e a sua **conta de
+  compensação** ("Direitos autorais a compensar"). Empresa sem plano de contas
+  na hora da instalação: o diário nasce quando o plano chegar, ou pelo botão
+  **Criar diário e conta**.
+
+### A regra "obras do próprio comprador"
+
+É uma regra de lista de preço que sabe **quem está comprando**: vale só para
+os livros que o comprador detém num **contrato vigente** (válido ou
+renovado, dentro da vigência) da mesma empresa. O campo fica na própria
+regra: **Só as obras do próprio comprador**.
+
+- Herdeiro que assumiu a linha do contrato compra como o autor.
+- Contrato vencido ou cancelado, ou quem não tem contrato: só a regra do
+  catálogo (30%).
+- Como toda lista de preço, ela é lida quando a linha é precificada:
+  **escolha o cliente primeiro**, ou use **Atualizar preços** depois de
+  trocá-lo.
+
+### Vender ao autor
+
+1. No contrato, botão **Compras do autor** (aparece para quem tem Vendas):
+   lista os pedidos dos favorecidos; **Novo** já traz o autor e a lista
+   **Autores**.
+2. Ou crie um pedido de venda qualquer para o autor, com a lista **Autores**
+   (pode ficar atribuída no contato, em *Vendas e compras*).
+3. Confirme, entregue e fature como sempre.
+
+### Pagar com direito autoral
+
+Na fatura, **Registrar pagamento** com o diário **Pago com direito
+autoral**. A fatura fica paga e o valor passa para a conta de compensação, à
+espera da fatura do autor.
+
+- Só aceita **recebimento de cliente** de quem é favorecido de **contrato
+  vigente** na empresa. Para os demais, o pagamento é recusado com a
+  explicação — eles pagam pelo banco, como qualquer cliente.
+
+### Na fatura do autor
+
+O **Generate Royalty Bills** monta a fatura do autor assim:
+
+1. royalties brutos;
+2. **IRRF retido sobre o bruto** — o livro é pago *com* o direito autoral,
+   não o diminui;
+3. linha negativa **"Livros comprados, pagos com direito autoral"**, até o
+   valor líquido e nunca além: a fatura não fica negativa, e o que sobrar
+   espera a próxima fatura (também de outro contrato do mesmo autor — a dívida
+   é do autor, não do contrato).
+
+Ao **lançar** a fatura do autor, a conta de compensação é conciliada com as
+compras, das mais antigas para as mais novas.
+
+### Na prestação de contas
+
+Seção **compras de livros**: data, fatura, pedido, valor e quanto ainda falta
+compensar. O resumo ganha **Livros comprados (pagos com direito autoral)** e
+**Líquido a receber**, abaixo do *Payable*.
+
+> **PDV / feiras:** ainda não. Autor que compra no caixa da feira paga o preço
+> da feira, como qualquer cliente.
+
+---
+
+## 15. Automações (tarefas agendadas)
 
 O conjunto instala rotinas (**cron**) que rodam diariamente:
 
@@ -536,7 +620,7 @@ O conjunto instala rotinas (**cron**) que rodam diariamente:
 
 ---
 
-## 15. Fluxo completo — passo a passo
+## 16. Fluxo completo — passo a passo
 
 1. **Configurar** as camadas instaladas (plano analítico, contas, produto de
    pagamento, diário, tabela IRRF, contato do governo, percentuais).
@@ -557,12 +641,14 @@ O conjunto instala rotinas (**cron**) que rodam diariamente:
 9. Emitir a **Prestação de contas** (Print/Send) para cada autor no período.
     - Licenciou uma obra? Botão **Licensing** › **Novo** no contrato, licenciado
       e valor, confirmar; ao ser paga, a parte do autor entra sozinha (seção 13).
+    - O autor comprou livros? Pedido com a lista **Autores**, fatura paga com
+      **Pago com direito autoral**; a fatura do autor desconta (seção 14).
 10. Deixar as **rotinas diárias** cuidarem de vencimentos, renovações e
     reclassificação de contas.
 
 ---
 
-## 16. Glossário
+## 17. Glossário
 
 | Termo | Significado |
 |-------|-------------|
@@ -577,6 +663,7 @@ O conjunto instala rotinas (**cron**) que rodam diariamente:
 | **Conta a pagar (bill)** | Vendor bill que paga o autor pelos royalties em aberto. |
 | **IRRF** | Imposto de renda retido na fonte sobre o pagamento ao autor. |
 | **Prestação de contas** | Relatório (PDF/e-mail) consolidando royalties, IRRF e líquido do período por autor. |
+| **Pago com direito autoral** | Diário com que o autor paga uma compra de livros com os royalties; o valor é descontado da fatura do autor, depois do IRRF. |
 | **Licenciamento** | Venda a terceiro do direito de reproduzir uma obra; faturado ao licenciado, com a parte do autor (Licensing %) lançada como royalty. |
 | **Licensing (%)** | Parte do favorecido em cada licenciamento da obra, por linha de royalty; independente das faixas de tiragem. |
 | **User / Administrator** | Grupos de acesso; só o Administrator edita a data do último pagamento manualmente. |

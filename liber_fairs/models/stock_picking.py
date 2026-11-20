@@ -44,6 +44,22 @@ class StockPicking(models.Model):
         for picking in self:
             picking.is_fair_replenishment = bool(picking.fair_day_id)
 
+    # A CHEGADA TAMBÉM DIZ QUE É REPOSIÇÃO (15/11/2026). O supervisor abria a
+    # FEIRA/REC e "como ele vai saber que é uma reposição?": só a saída do
+    # armazém guardava o dia. Campo à parte, e não `is_fair_replenishment`: o
+    # filtro da logística existe para achar só a saída, que é o que se separa.
+    fair_replenish_day_id = fields.Many2one(
+        'event.fair.day', string='Replenishment asked at',
+        compute='_compute_fair_replenish_day',
+        help="The daily closing that asked for this load. Empty on the first "
+             "load of the fair.")
+
+    @api.depends('fair_day_id', 'move_ids.move_orig_ids.picking_id.fair_day_id')
+    def _compute_fair_replenish_day(self):
+        for picking in self:
+            picking.fair_replenish_day_id = picking.fair_day_id or \
+                picking.move_ids.move_orig_ids.picking_id.fair_day_id[:1]
+
     # ------------------------------------------------------------------
     # a conferência: duas colunas e um ok
     # ------------------------------------------------------------------
@@ -106,8 +122,13 @@ class StockPicking(models.Model):
             picking.fair_qty_checked = conferido
             picking.fair_shortfall = max(0.0, recebido - conferido)
 
-    def action_fair_check(self):
+    def action_fair_check(self, quantidades=None):
         """O ok geral: confere a carga inteira e assina quem contou.
+
+        `quantidades` ({id do movimento: quanto chegou}) é o que a conferência
+        título a título manda (assistente "Conferir a carga"): o que não está
+        ali chega inteiro. A diferença vira perda "Não recebido", medida em
+        `_action_done`.
 
         É o caminho de quase toda carga -- chegou o que disseram que ia
         chegar. Selecionar as linhas e apertar aqui vale por abrir uma a uma,
@@ -143,18 +164,30 @@ class StockPicking(models.Model):
             raise UserError(_(
                 "Checking a fair load is for whoever works the fairs, or for "
                 "the team scheduled on the event."))
+        # A PRAÇA CONFERE A PRAÇA (14/11/2026). Quem não é da casa (o
+        # supervisor escalado) só confere a CHEGADA NA FEIRA. A volta ao
+        # armazém é do depósito: no dev o gerente de teste conferiu a volta
+        # de uma feira já encerrada.
+        da_casa = self.env.is_superuser() or self.env.user.has_group(
+            'liber_fairs.group_fair_user')
         for picking in self:
             if not picking.fair_is_arrival:
                 raise UserError(_(
                     "%s is not a fair arrival: there is nothing to check "
                     "here.", picking.name))
+            if not da_casa and picking.fair_operation != 'receipt':
+                raise UserError(_(
+                    "%s is the load coming back to the warehouse: the "
+                    "warehouse checks it, not the team on site.",
+                    picking.name))
             if picking.state in ('done', 'cancel'):
                 continue
             conferente = self.env.user
             movimento = picking.sudo()
             movimento.action_assign()
+            contado = quantidades or {}
             for move in movimento.move_ids:
-                move.quantity = move.product_uom_qty
+                move.quantity = contado.get(move.id, move.product_uom_qty)
                 move.picked = True
             movimento.button_validate()
             movimento.write({
@@ -168,6 +201,25 @@ class StockPicking(models.Model):
         movimento.with_user(conferente).sudo()._avisar_a_conferencia()
         return True
 
+
+    def action_open_fair_check(self):
+        """A conferência título a título: quanto chegou de cada um.
+
+        O "Confirmar o que chegou" da lista recebe a carga inteira, que é o
+        caso de quase toda caixa. Quando falta, quem está na praça precisa
+        dizer QUANTO -- e a ficha da chegada é só de leitura (ver
+        fair_receipt_views.xml). Este assistente é a única coisa que se
+        escreve ali.
+        """
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Count the load'),
+            'res_model': 'event.fair.receipt.check',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_picking_id': self.id},
+        }
 
     @api.depends('fair_id', 'fair_is_arrival', 'move_ids.move_orig_ids.state')
     def _compute_fair_on_the_road(self):

@@ -12,6 +12,7 @@ como se fossem três pessoas.
 """
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import format_date, formatLang
 
 
 class EventFairCashier(models.Model):
@@ -153,6 +154,54 @@ class EventFairCashier(models.Model):
             operador.uncovered_loss = max(
                 0.0, operador.loss_share - bruto)
 
+    def _linhas_da_conta(self, produto, analitico):
+        """A conta da pessoa linha a linha (15/11/2026, pedido do dono).
+
+        Era uma linha só, com o líquido. No acerto com a equipe o desconto
+        das perdas precisa aparecer como o que é: um valor NEGATIVO, ao lado
+        da comissão e das diárias que ele desconta. O total é o mesmo
+        líquido; e o desconto nunca passa do que a pessoa tinha a receber
+        (o que sobra fica em "ainda devido", não vira conta negativa).
+        """
+        self.ensure_one()
+        fair = self.fair_id
+        feira = fair.display_name
+        dinheiro = lambda v: formatLang(  # noqa: E731
+            self.env, v, currency_obj=self.currency_id)
+        base = {'product_id': produto.id,
+                'analytic_distribution': {str(analitico.id): 100}}
+        linhas = []
+        # CADA LINHA COMEÇA PELO QUE ELA É (15/11/2026, pedido do dono):
+        # comissão, diárias, perdas -- e traz o número que permite conferir.
+        if self.commission_amount:
+            linhas.append(dict(base, quantity=1,
+                               price_unit=self.commission_amount, name=_(
+                "Commission: %(pc)s%% on %(vendido)s sold at the register "
+                "— %(feira)s",
+                feira=feira, pc=formatLang(self.env, self.commission_pc),
+                vendido=dinheiro(self.pos_amount))))
+        if self.daily_amount:
+            linhas.append(dict(base, quantity=self.days,
+                               price_unit=self.daily_rate, name=_(
+                "Dailies: %(dias)s day(s) at %(diaria)s, from %(inicio)s to "
+                "%(fim)s — %(feira)s",
+                feira=feira, dias=self.days, diaria=dinheiro(self.daily_rate),
+                inicio=format_date(self.env, fair.date_start),
+                fim=format_date(self.env, fair.date_end))))
+        desconto = self.currency_id.round(
+            self.commission_amount + self.daily_amount - self.net_amount)
+        if desconto > 0:
+            da_equipe = fair.loss_ids.filtered('charged_to_team')
+            linhas.append(dict(base, quantity=1, price_unit=-desconto, name=_(
+                "Losses: share of 1 in %(pessoas)s people in the losses under "
+                "the team's watch (%(qtd)s copies, %(valor)s at cost) — "
+                "%(feira)s",
+                feira=feira, pessoas=len(fair.cashier_ids) or 1,
+                qtd=formatLang(self.env, sum(da_equipe.mapped('qty')),
+                               digits=0),
+                valor=dinheiro(sum(da_equipe.mapped('value'))))))
+        return [(0, 0, linha) for linha in linhas]
+
     _fair_operator_uniq = models.Constraint(
         'unique(fair_id, partner_id)',
         'Two registers of the same fair cannot have the same operator.')
@@ -225,6 +274,13 @@ class EventFairCashier(models.Model):
             self.user_id.sudo().write(
                 {'group_ids': [(4, g.id) for g in faltando]})
         self.sudo().granted_group_ids = [(4, g.id) for g in faltando]
+        # A MARCA DE EQUIPE fica de fora de `granted_group_ids` de propósito:
+        # o que está lá sai no Retorno, e a marca é para ficar. Quem é da
+        # casa também a recebe, sem efeito: a home só encolhe para quem não
+        # tem papel nenhum além dos da praça (ver ir_ui_menu.py).
+        marca = self.env.ref('liber_fairs_pos.group_fair_crew')
+        if marca not in self.user_id.all_group_ids:
+            self.user_id.sudo().write({'group_ids': [(4, marca.id)]})
         if not self.access_granted:
             self.sudo().access_granted = True
             self.fair_id.message_post(body=_(
@@ -263,6 +319,16 @@ class EventFairCashier(models.Model):
         precisa = self.env['res.groups']
         for outro in outros:
             precisa |= outro._grupos()
+            # A POSSE PASSA ADIANTE (14/11/2026). A segunda feira não registra
+            # como dela o papel que a pessoa "já tinha" -- e ela já tinha
+            # porque a primeira deu. Sem passar a posse, a primeira sai e
+            # deixa o papel (a segunda precisa), a segunda sai e não tira (não
+            # foi ela que deu): ninguém é dono, e o acesso fica para sempre.
+            # Pegou no dev, com a mesma dupla trocando de feira.
+            herdado = concedidos & outro._grupos()
+            if herdado:
+                outro.sudo().granted_group_ids = [(4, g.id) for g in herdado]
+                concedidos -= herdado
         tirar = concedidos - precisa
         if not tirar:
             return

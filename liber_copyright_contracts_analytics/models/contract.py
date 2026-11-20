@@ -192,11 +192,17 @@ class EdlabContract(models.Model):
         royalty accrual. Extension hook: the intercompany layer restricts it
         to the contract company plus its configured source companies."""
         self.ensure_one()
-        return [
+        domain = [
             ("move_type", "=", "out_invoice"),
             ("state", "=", "posted"),
             ("payment_state", "in", ("paid", "in_payment", "reversed")),
         ]
+        # Remessa notes are auto-paid but are not sales (see
+        # account.move._edlab_is_remessa_note); the engine drops them anyway,
+        # this just keeps them out of the search.
+        if "is_remessa" in self.env["account.journal"]._fields:
+            domain.append(("journal_id.is_remessa", "!=", True))
+        return domain
 
     def action_fill_royalty_lines(self):
         """Fill the contract's analytic accounts with royalty lines.

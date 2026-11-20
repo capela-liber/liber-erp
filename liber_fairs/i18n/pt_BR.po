@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-08 21:35+0000\n"
-"PO-Revision-Date: 2026-09-08 21:35+0000\n"
+"POT-Creation-Date: 2026-11-15 16:39+0000\n"
+"PO-Revision-Date: 2026-11-15 16:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -17,18 +17,65 @@ msgstr ""
 
 #. module: liber_fairs
 #. odoo-python
+#: code:addons/liber_fairs/models/stock_picking.py:0
+msgid ""
+"%(chegada)s cannot be confirmed yet: the load has not left. Validate "
+"%(partida)s first -- a fair transfer never waits for a second delivery, so "
+"confirming an arrival too early turns everything still on the road into a "
+"loss."
+msgstr "%(chegada)s ainda não pode ser confirmada: a carga não saiu. Valide %(partida)s primeiro — transferência de feira nunca espera uma segunda entrega, e confirmar a chegada cedo demais transforma em perda tudo o que ainda está na estrada."
+
+#. module: liber_fairs
+#. odoo-python
 #: code:addons/liber_fairs/models/event_fair_day.py:0
 msgid "%(feira)s / replenishment of %(dia)s"
 msgstr "%(feira)s / reposição de %(dia)s"
 
 #. module: liber_fairs
 #. odoo-python
-#: code:addons/liber_fairs/models/event_fair_line.py:0
-#: code:addons/liber_fairs/models/event_fair_template.py:0
+#: code:addons/liber_fairs/models/event_fair.py:0
 msgid ""
-"%(titulo)s: the minimum on the table (%(minimo)s) cannot be more than the "
-"copies being sent (%(planejado)s). Raise the copies, or lower the minimum."
-msgstr "%(titulo)s: o mínimo na mesa (%(minimo)s) não pode ser maior que os exemplares que vão (%(planejado)s). Aumente os exemplares, ou baixe o mínimo."
+"%(feira)s already has a return waiting to be packed (%(mov)s). Validate it —"
+" a second one would ask for the same copies twice."
+msgstr "%(feira)s já tem um retorno esperando para ser embalado (%(mov)s). Valide esse — um segundo pediria os mesmos exemplares duas vezes."
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair.py:0
+msgid ""
+"%(feira)s still has a load on the road: check %(chegada)s first, in "
+"Receipts. Returning now would leave those copies stuck in transit."
+msgstr "%(feira)s ainda tem carga na estrada: confira %(chegada)s primeiro, em Recebimentos. Retornar agora deixaria esses exemplares presos no trânsito."
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_loss.py:0
+msgid ""
+"%(feira)s — %(qtd)s of %(titulo)s written off as %(motivo)s, from %(lugar)s,"
+" on %(mov)s."
+msgstr "%(feira)s — %(qtd)s de %(titulo)s baixados como %(motivo)s, de %(lugar)s, em %(mov)s."
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_loss.py:0
+msgid ""
+"%(feira)s — %(titulo)s: nothing of this loss was still there, so no stock "
+"was moved. The reason was recorded anyway."
+msgstr "%(feira)s — %(titulo)s: nada desta perda ainda estava lá, então nenhum estoque foi movido. O motivo foi registrado mesmo assim."
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair.py:0
+msgid "%s (transit)"
+msgstr "%s (trânsito)"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_loss.py:0
+msgid ""
+"%s has come home: its losses are explained by the house, not by the team on "
+"site."
+msgstr "%s já voltou: as perdas dela agora são explicadas pela casa, não pela equipe da praça."
 
 #. module: liber_fairs
 #. odoo-python
@@ -38,9 +85,44 @@ msgstr "%s não é uma chegada de feira: não há o que conferir aqui."
 
 #. module: liber_fairs
 #. odoo-python
+#: code:addons/liber_fairs/models/event_fair_day.py:0
+msgid ""
+"%s is the last day of the fair: a replenishment would arrive after it ends. "
+"If the fair really needs more books now, raise the grid on the fair and "
+"dispatch from there."
+msgstr "%s é o último dia da feira: uma reposição chegaria depois que ela acabasse. Se a feira precisa mesmo de mais livros agora, aumente a grade na feira e despache por lá."
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/stock_picking.py:0
+msgid ""
+"%s is the load coming back to the warehouse: the warehouse checks it, not "
+"the team on site."
+msgstr "%s é a carga voltando ao armazém: quem confere é o depósito, não a equipe da praça."
+
+#. module: liber_fairs
+#. odoo-python
 #: code:addons/liber_fairs/models/stock_picking.py:0
 msgid "<p><b>%(feira)s</b> — %(tipo)s.</p>"
 msgstr "<p><b>%(feira)s</b> — %(tipo)s.</p>"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/stock_picking.py:0
+msgid ""
+"<p><b>%(feira)s</b> — <b>%(mov)s</b> arrived short: %(qtd)s copies did not "
+"come. They are in Losses as <b>%(motivo)s</b>, waiting for somebody to say "
+"what happened.</p>"
+msgstr "<p><b>%(feira)s</b> — <b>%(mov)s</b> chegou curta: %(qtd)s exemplares não vieram. Estão em Perdas como <b>%(motivo)s</b>, esperando alguém dizer o que houve.</p>"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/stock_picking.py:0
+msgid ""
+"<p><b>%(feira)s</b> — <b>%(mov)s</b> left short: %(qtd)s copies the table "
+"should have had did not go into the box. They are in Losses as "
+"<b>%(motivo)s</b>, waiting for somebody to say what happened.</p>"
+msgstr "<p><b>%(feira)s</b> — <b>%(mov)s</b> saiu com falta: %(qtd)s exemplares que deveriam estar na mesa não entraram na caixa. Eles estão em Perdas como <b>%(motivo)s</b>, esperando alguém dizer o que aconteceu.</p>"
 
 #. module: liber_fairs
 #. odoo-python
@@ -59,9 +141,15 @@ msgid ""
 msgstr "<p><b>%(feira)s</b> — reposição pedida no fechamento de <b>%(dia)s</b>, pelo movimento <b>%(mov)s</b>:</p><ul>%(linhas)s</ul>"
 
 #. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_day.py:0
+msgid "<p>Already on the way, and not asked again: %(titulos)s.</p>"
+msgstr "<p>Já a caminho, e não pedidos de novo: %(titulos)s.</p>"
+
+#. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_add_products_form
 msgid "<span class=\"mx-1\">a</span>"
-msgstr ""
+msgstr "<span class=\"mx-1\">a</span>"
 
 #. module: liber_fairs
 #: model:ir.model.constraint,message:liber_fairs.constraint_event_fair_day_fair_date_uniq
@@ -108,7 +196,7 @@ msgstr "Grupos de acesso"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Ação necessária"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__active
@@ -118,22 +206,22 @@ msgstr "Ativo"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "Atividades"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Decoração de atividade excepcional"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Status da atividade"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Ícone do tipo de atividade"
 
 #. module: liber_fairs
 #: model:ir.actions.act_window,name:liber_fairs.action_event_fair_add_products
@@ -180,6 +268,22 @@ msgid ""
 msgstr "Já despachado para a feira e ainda não recebido, no dia em que esta contagem foi feita."
 
 #. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/wizards/event_fair_receipt_check.py:0
+msgid "An arrived quantity cannot be negative."
+msgstr "A quantidade que chegou não pode ser negativa."
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair__analytic_account_id
+msgid "Analytic account"
+msgstr "Analítico"
+
+#. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid "Analytic plan for events"
+msgstr "Plano analítico dos eventos"
+
+#. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_add_products__filter_tag_ids
 msgid "Any of them. The house tags come from the Metabooks subjects."
 msgstr "Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks.Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks.Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks.Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks.Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks.Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks.Qualquer uma delas. As etiquetas da casa vêm dos assuntos da Metabooks."
@@ -217,6 +321,12 @@ msgid "Arrival"
 msgstr "Chegada"
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__qty_counted
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_check_form
+msgid "Arrived"
+msgstr "Chegou"
+
+#. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_search
 msgid "Arrived short"
 msgstr "Chegou curto"
@@ -249,7 +359,7 @@ msgstr "Na feira: a mesa tinha menos exemplares do que devia. Na volta: a praça
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Contagem de anexos"
 
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_search
@@ -295,8 +405,14 @@ msgstr "Calendário"
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_add_products_form
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_apply_template_form
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_save_template_form
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_check_form
 msgid "Cancel"
 msgstr "Cancelar"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__check_id
+msgid "Check"
+msgstr "Conferência"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_stock_picking__fair_qty_checked
@@ -314,6 +430,14 @@ msgstr "Conferido por"
 #: model:ir.model.fields,field_description:liber_fairs.field_stock_picking__fair_checked_on
 msgid "Checked on"
 msgstr "Conferido em"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/stock_picking.py:0
+msgid ""
+"Checking a fair load is for whoever works the fairs, or for the team "
+"scheduled on the event."
+msgstr "Conferir carga de feira é de quem trabalha as feiras, ou de quem está escalado no evento."
 
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_day_form
@@ -361,6 +485,12 @@ msgid "Company %s has no warehouse to ship the fair from."
 msgstr "A empresa %s não tem armazém de onde despachar a feira."
 
 #. module: liber_fairs
+#: model:ir.model,name:liber_fairs.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configurações"
+
+#. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_check_form
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_list
 msgid "Confirm what arrived"
 msgstr "Confirmar o que chegou"
@@ -390,6 +520,23 @@ msgid "Count"
 msgstr "Contagem"
 
 #. module: liber_fairs
+#: model:ir.model,name:liber_fairs.model_event_fair_receipt_check
+msgid "Count a Fair Load"
+msgstr "Conferir a carga da feira"
+
+#. module: liber_fairs
+#: model:ir.model,name:liber_fairs.model_event_fair_receipt_check_line
+msgid "Count a Fair Load: Title"
+msgstr "Conferir a carga da feira: título"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_form
+msgid "Count the load"
+msgstr "Conferir a carga"
+
+#. module: liber_fairs
 #. odoo-python
 #: code:addons/liber_fairs/models/event_fair_day.py:0
 msgid "Count the table before closing %s."
@@ -416,11 +563,13 @@ msgstr "Contado mais do que a mesa deveria ter: %s. Ou a reposição não foi la
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__create_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__create_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__create_uid
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__create_uid
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__create_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_save_template__create_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__create_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Criado por"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__create_date
@@ -430,11 +579,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__create_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__create_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__create_date
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__create_date
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__create_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_save_template__create_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__create_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Criado em"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_add_products__limit
@@ -464,7 +615,7 @@ msgstr "Fechamentos diários"
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_loss_search
 msgid "Damaged"
-msgstr ""
+msgstr "Avariado"
 
 #. module: liber_fairs
 #: model:ir.model.fields.selection,name:liber_fairs.selection__event_fair_loss__reason__damaged
@@ -509,6 +660,16 @@ msgid "Days"
 msgstr "Dias"
 
 #. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_loss_search
+msgid "Did not come back"
+msgstr "Não voltou"
+
+#. module: liber_fairs
+#: model:ir.model.fields.selection,name:liber_fairs.selection__event_fair_loss__reason__not_returned
+msgid "Did not come back (to explain)"
+msgstr "Não voltou (a explicar)"
+
+#. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_add_products__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_apply_template__display_name
@@ -516,10 +677,13 @@ msgstr "Dias"
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__display_name
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__display_name
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_save_template__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_res_company__display_name
+#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_res_groups__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_stock_location__display_name
 #: model:ir.model.fields,field_description:liber_fairs.field_stock_picking__display_name
@@ -549,11 +713,37 @@ msgid "Event"
 msgstr "Evento"
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_res_company__fair_analytic_plan_id
+#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__fair_analytic_plan_id
+msgid "Event analytic plan"
+msgstr "Plano analítico dos eventos"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_res_company__fair_service_product_id
+#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__fair_service_product_id
+msgid "Event staff service"
+msgstr "Serviço que paga a equipe"
+
+#. module: liber_fairs
+#: model:ir.ui.menu,name:liber_fairs.menu_fairs_fairs
+#: model:ir.ui.menu,name:liber_fairs.menu_fairs_root
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid "Events"
+msgstr "Eventos"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_res_company__fair_manager_id
+#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__fair_manager_id
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid "Events responsible"
+msgstr "Responsável pelos eventos"
+
+#. module: liber_fairs
 #: model_terms:ir.actions.act_window,help:liber_fairs.action_event_fair_loss
 msgid ""
 "Every copy that left came back, was sold, or was given away on\n"
 "               purpose. Losses show up here when a return is checked."
-msgstr ""
+msgstr "Todo exemplar que saiu voltou, foi vendido ou foi doado de propósito. As perdas aparecem aqui quando um retorno é conferido."
 
 #. module: liber_fairs
 #: model_terms:ir.actions.act_window,help:liber_fairs.action_fair_receipt
@@ -857,8 +1047,6 @@ msgstr "Mesa da feira -> trânsito, quando as caixas são embaladas na praça. N
 #. module: liber_fairs
 #: model:ir.actions.act_window,name:liber_fairs.action_event_fair
 #: model:ir.module.category,name:liber_fairs.module_category_fairs
-#: model:ir.ui.menu,name:liber_fairs.menu_fairs_fairs
-#: model:ir.ui.menu,name:liber_fairs.menu_fairs_root
 #: model:res.groups.privilege,name:liber_fairs.privilege_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_calendar
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_list
@@ -876,17 +1064,17 @@ msgstr "Preenche a contagem com o que deveria estar na mesa. Corrija para baixo 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (parceiros)"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Ícone do Font Awesome, ex.: fa-tasks"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_add_products__found_count
@@ -925,7 +1113,7 @@ msgstr "Modelos de grade"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Tem mensagem"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_apply_template__mode
@@ -983,41 +1171,44 @@ msgstr "Quantos exemplares mandar a mais para o dia seguinte. Sugerido pelo mín
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__id
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__id
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_save_template__id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__id
 #: model:ir.model.fields,field_description:liber_fairs.field_res_company__id
+#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__id
 #: model:ir.model.fields,field_description:liber_fairs.field_res_groups__id
 #: model:ir.model.fields,field_description:liber_fairs.field_stock_location__id
 #: model:ir.model.fields,field_description:liber_fairs.field_stock_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Ícone"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Ícone para indicar uma atividade excepcional."
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se marcado, novas mensagens precisam da sua atenção."
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__message_has_error
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se marcado, algumas mensagens têm erro de entrega."
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day__in_transit_count
 msgid "In Transit Count"
-msgstr ""
+msgstr "Em trânsito"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__qty_warehouse
@@ -1038,7 +1229,7 @@ msgstr "Locais de inventário"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__write_uid
@@ -1048,11 +1239,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__write_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__write_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__write_uid
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__write_uid
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__write_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_save_template__write_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__write_uid
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última atualização por"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__write_date
@@ -1062,11 +1255,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__write_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__write_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__write_date
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__write_date
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__write_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_save_template__write_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__write_date
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última atualização em"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day__is_last_day
+msgid "Last day"
+msgstr "Último dia"
 
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_day_search
@@ -1084,9 +1284,14 @@ msgid "Line Count"
 msgstr "Títulos"
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__picking_id
+msgid "Load"
+msgstr "Carga"
+
+#. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__loss_count
 msgid "Loss Count"
-msgstr ""
+msgstr "Perdas"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__loss_value
@@ -1110,12 +1315,12 @@ msgstr "Perdido"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de entrega da mensagem"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Mensagens"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_add_products__qty_min
@@ -1144,9 +1349,22 @@ msgid "Months of sales"
 msgstr "Meses de venda"
 
 #. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/wizards/event_fair_receipt_check.py:0
+msgid ""
+"More arrived than was sent: %s. Count again: copies that were not sent "
+"cannot arrive."
+msgstr "Chegou mais do que foi enviado: %s. Conte de novo: exemplar que não foi enviado não pode chegar."
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__move_id
+msgid "Move"
+msgstr "Movimento"
+
+#. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Prazo da minha atividade"
 
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_search
@@ -1164,27 +1382,27 @@ msgstr "Nome"
 #. odoo-python
 #: code:addons/liber_fairs/models/event_fair.py:0
 msgid "New"
-msgstr ""
+msgstr "Novo"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
-msgstr ""
+msgstr "Evento de calendário da próxima atividade"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Prazo da próxima atividade"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da próxima atividade"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da próxima atividade"
 
 #. module: liber_fairs
 #: model_terms:ir.actions.act_window,help:liber_fairs.action_event_fair_day
@@ -1238,6 +1456,14 @@ msgid ""
 msgstr "Nada a repor: preencha a coluna \"Repor\" com o que tem de voltar para a mesa."
 
 #. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_day.py:0
+msgid ""
+"Nothing to send: %(titulos)s already asked for and on the way. Wait for it "
+"to arrive, or raise the grid on the fair if the fair really needs more."
+msgstr "Nada a enviar: %(titulos)s já foram pedidos e estão a caminho. Espere chegar, ou aumente a grade da feira se ela realmente precisa de mais."
+
+#. module: liber_fairs
 #: model_terms:ir.actions.act_window,help:liber_fairs.action_fair_receipt
 msgid "Nothing waiting to be checked"
 msgstr "Nada a conferir"
@@ -1245,22 +1471,22 @@ msgstr "Nada a conferir"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de ações"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensagens que exigem ação"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensagens com erro de entrega"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_add_products__skip_existing
@@ -1290,6 +1516,11 @@ msgid ""
 "On hand in the warehouse. Does not count copies already at a fair: those are"
 " ours, but they are not here."
 msgstr "Em mãos no armazém. Não conta o exemplar que já está numa feira: ele é nosso, mas não está aqui."
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_stock_picking__fair_on_the_road
+msgid "On the road"
+msgstr "Na estrada"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__qty_on_shelf
@@ -1380,6 +1611,16 @@ msgid "Planned"
 msgstr "Planejado"
 
 #. module: liber_fairs
+#: model:res.groups,name:liber_fairs.group_fair_planner
+msgid "Planner"
+msgstr "Planejador"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair__is_fair_planner
+msgid "Plans events"
+msgstr "Planeja eventos"
+
+#. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_add_products_form
 msgid "Price"
 msgstr "Preço"
@@ -1402,7 +1643,7 @@ msgstr "Categoria de produtos"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__rating_ids
 msgid "Ratings"
-msgstr ""
+msgstr "Avaliações"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__reason
@@ -1454,14 +1695,22 @@ msgstr "Substituir limpa só o que ainda não saiu: título já despachado fica 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day__replenish_count
 msgid "Replenish Count"
-msgstr ""
+msgstr "Reposições"
 
 #. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_form
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_picking_tree_fair
 msgid "Replenishment"
 msgstr "Reposição"
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_stock_picking__fair_replenish_day_id
+msgid "Replenishment asked at"
+msgstr "Reposição pedida no fechamento de"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_day.py:0
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day__replenish_picking_ids
 msgid "Replenishments"
 msgstr "Reposições"
@@ -1480,12 +1729,17 @@ msgstr "Responsável"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__activity_user_id
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuário responsável"
 
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_form
 msgid "Return"
 msgstr "Retorno"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair__return_pending
+msgid "Return waiting to be packed"
+msgstr "Retorno esperando embalagem"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__qty_returned
@@ -1497,7 +1751,7 @@ msgstr "Retornado"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr ""
+msgstr "Erro de entrega de SMS"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day__picking_id
@@ -1535,6 +1789,13 @@ msgstr "Guardar a grade da feira como modelo"
 #: model_terms:ir.actions.act_window,help:liber_fairs.action_event_fair_template
 msgid "Save the first grid"
 msgstr "Guarde o primeiro modelo"
+
+#. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_form
+msgid ""
+"Says how much of each title arrived. Starts with what was sent: correct only"
+" what is missing."
+msgstr "Diz quanto chegou de cada título. Começa com o que foi enviado: corrija só o que faltou."
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day__is_sealed
@@ -1575,6 +1836,8 @@ msgstr "Manda o que a contagem diz que acabou. Sobe a grade da feira e despacha 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__qty_sent
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__qty_sent
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__qty_sent
+#: model_terms:ir.ui.view,arch_db:liber_fairs.view_fair_receipt_check_form
 msgid "Sent"
 msgstr "Enviado"
 
@@ -1583,6 +1846,19 @@ msgstr "Enviado"
 msgid ""
 "Sent minus returned, sold and lost: what should be on the table right now."
 msgstr "Enviado menos retornado, vendido e perdido: o que deveria estar na mesa agora."
+
+#. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid "Service that pays the team"
+msgstr "Serviço que paga a equipe"
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair.py:0
+msgid ""
+"Set the analytic plan for events in Settings first: the event has no place "
+"to gather what it cost and what it gave."
+msgstr "Defina primeiro o plano analítico dos eventos nas Definições: sem ele, o evento não tem onde juntar o que custou e o que deu."
 
 #. module: liber_fairs
 #: model:ir.model.fields.selection,name:liber_fairs.selection__event_fair__state__settled
@@ -1630,9 +1906,9 @@ msgstr "Começar"
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_loss__reason
 msgid ""
-"Starts as \"Not received\" on the way out and \"Did not come back\" on the way "
-"home: the count knows a copy is missing, not why. Change it here, with time "
-"to think."
+"Starts as \"Not received\" on the way out and \"Did not come back\" on the "
+"way home: the count knows a copy is missing, not why. Change it here, with "
+"time to think."
 msgstr "Começa como \"Não recebido\" na ida e \"Não voltou\" na volta: a contagem sabe que faltou exemplar, não sabe por quê. Troque aqui, com tempo de pensar."
 
 #. module: liber_fairs
@@ -1671,11 +1947,23 @@ msgid ""
 msgstr "Pega tudo o que está abaixo dela. Neste catálogo a árvore de categorias é o selo com as coleções embaixo, então escolher Editora Hedra traz junto Mundo Indígena, Metabiblioteca e as demais."
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__charged_to_team
+msgid "Team pays"
+msgstr "A equipe paga"
+
+#. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_add_products__template_id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_apply_template__template_id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__template_id
 msgid "Template"
 msgstr "Modelo"
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_stock_picking__fair_replenish_day_id
+msgid ""
+"The daily closing that asked for this load. Empty on the first load of the "
+"fair."
+msgstr "O fechamento diário que pediu esta carga. Fica vazio na primeira carga da feira."
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_stock_picking__fair_day_id
@@ -1716,6 +2004,26 @@ msgid "The fair reference must be unique per company."
 msgstr "A referência da feira tem de ser única por empresa."
 
 #. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_event_fair_day__is_last_day
+msgid ""
+"The last day of the fair: there is no next day to sell a replenishment."
+msgstr "O último dia da feira: não há dia seguinte para vender uma reposição."
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_stock_picking__fair_on_the_road
+msgid ""
+"The leg that feeds this arrival is already done, so there is really "
+"something on the way to be checked."
+msgstr "A etapa que alimenta esta chegada já foi concluída, então há de fato algo a caminho para conferir."
+
+#. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid ""
+"The line used on the bill that pays daily rates and commission at the end of"
+" the event."
+msgstr "A linha usada na conta que paga diárias e comissão no fim do evento."
+
+#. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_add_products__qty_min
 msgid ""
 "The minimum each of these titles keeps on the table. The daily count uses it"
@@ -1736,6 +2044,14 @@ msgid ""
 msgstr "O custo do produto quando a perda foi registrada. Congelado de propósito: o custo muda, e o que esta feira perdeu não."
 
 #. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_res_company__fair_service_product_id
+#: model:ir.model.fields,help:liber_fairs.field_res_config_settings__fair_service_product_id
+msgid ""
+"The service line used on the bill that pays the event team: daily rates and "
+"commission."
+msgstr "A linha de serviço usada na conta que paga a equipe do evento: diárias e comissão."
+
+#. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_loss__picking_id
 msgid "The stock move that took these copies off the table."
 msgstr "O movimento de estoque que tirou estes exemplares da mesa."
@@ -1744,6 +2060,13 @@ msgstr "O movimento de estoque que tirou estes exemplares da mesa."
 #: model:ir.model.fields,help:liber_fairs.field_event_fair_day__picking_id
 msgid "The stock move this closing generated."
 msgstr "O movimento de estoque que este fechamento gerou."
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_event_fair_loss__write_off_picking_id
+msgid ""
+"The transfer that took these copies out of transit, once somebody said what "
+"happened to them."
+msgstr "A transferência que tirou estes exemplares do trânsito, quando alguém disse o que houve com eles."
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__stock_location_id
@@ -1764,6 +2087,14 @@ msgid "There is nothing in this grid to save."
 msgstr "Não há nada nesta grade para guardar."
 
 #. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair.py:0
+msgid ""
+"This belongs to whoever works the fairs at the house, or to the supervisor "
+"scheduled on the event."
+msgstr "Isto é de quem trabalha com as feiras na casa, ou do supervisor escalado no evento."
+
+#. module: liber_fairs
 #: model_terms:ir.actions.act_window,help:liber_fairs.action_event_fair_day
 msgid ""
 "This list opens on the fairs that are running. Clear the filter\n"
@@ -1771,9 +2102,27 @@ msgid ""
 msgstr "Esta lista abre nas feiras que estão em curso. Tire o filtro para ver os fechamentos das feiras que já voltaram."
 
 #. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_loss.py:0
+msgid ""
+"This loss came from %(mov)s and was already reported: it cannot be deleted. "
+"Explain it with the reason instead."
+msgstr "Esta perda veio de %(mov)s e já foi notificada: não pode ser apagada. Explique-a pelo motivo."
+
+#. module: liber_fairs
+#. odoo-python
+#: code:addons/liber_fairs/models/event_fair_loss.py:0
+msgid ""
+"This loss came from %(mov)s and was already reported: its title and quantity"
+" are what the count found. Explain it with the reason and the note; if the "
+"count itself was wrong, record a new loss by hand."
+msgstr "Esta perda veio de %(mov)s e já foi notificada: o título e a quantidade são o que a contagem encontrou. Explique-a pelo motivo e pela nota; se a própria contagem errou, lance uma perda nova à mão."
+
+#. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_day_line__product_id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_line__product_id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__product_id
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check_line__product_id
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template_line__product_id
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_loss_search
 msgid "Title"
@@ -1781,9 +2130,15 @@ msgstr "Título"
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_add_products__product_ids
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_receipt_check__line_ids
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_template__line_ids
 msgid "Titles"
 msgstr "Títulos"
+
+#. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__fair_product_ids
+msgid "Titles at the fair"
+msgstr "Títulos na feira"
 
 #. module: liber_fairs
 #. odoo-python
@@ -1824,6 +2179,11 @@ msgid "Transfers"
 msgstr "Transferências"
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair__transit_location_id
+msgid "Transit"
+msgstr "Trânsito"
+
+#. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_res_company__fair_receipt_operation_type_id
 msgid ""
 "Transit -> fair table, confirmed by whoever is at the fair. Numbered "
@@ -1840,7 +2200,7 @@ msgstr "Trânsito -> armazém, conferido na chegada. Numerado FEIRA/IN/. É a pe
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo da atividade excepcional do registro."
 
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__unit_cost
@@ -1889,12 +2249,19 @@ msgstr "Estoque do armazém"
 #. module: liber_fairs
 #: model:ir.model.fields,field_description:liber_fairs.field_event_fair__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensagens do site"
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Histórico de comunicação do site"
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_event_fair_receipt_check_line__qty_counted
+msgid ""
+"What actually came in the box. Starts as what was sent: correct only what is"
+" missing."
+msgstr "O que veio de fato na caixa. Começa com o que foi enviado: corrija só o que faltou."
 
 #. module: liber_fairs
 #: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_day_form
@@ -1949,9 +2316,46 @@ msgid "Where"
 msgstr "Onde"
 
 #. module: liber_fairs
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid ""
+"Where the analytic account of each event is created. It is what gathers, in "
+"one place, what the event cost and what it gave."
+msgstr "Onde nasce a conta analítica de cada evento. É ela que junta, num lugar só, o que o evento custou e o que deu."
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_res_company__fair_analytic_plan_id
+#: model:ir.model.fields,help:liber_fairs.field_res_config_settings__fair_analytic_plan_id
+msgid ""
+"Where the analytic account of each event is created. Without it the event "
+"has no place to gather what it cost and what it gave."
+msgstr "Onde nasce a conta analítica de cada evento. Sem ele, o evento não tem onde juntar o que custou e o que deu."
+
+#. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__location
 msgid "Where the event happens: city, venue, address."
 msgstr "Onde o evento acontece: cidade, local, endereço."
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_event_fair__analytic_account_id
+msgid ""
+"Where this event gathers cost and revenue. Created on the first use if left "
+"empty."
+msgstr "Onde este evento junta custo e receita. Nasce no primeiro uso se ficar vazio."
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_event_fair__transit_location_id
+msgid ""
+"Where this fair's load sits between the warehouse and the table. One per "
+"fair: a leg of this fair never reserves stock that belongs to another "
+"operation."
+msgstr "Onde a carga desta feira fica entre o armazém e a mesa. Uma por feira: uma etapa desta feira nunca reserva estoque de outra operação."
+
+#. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_event_fair_loss__charged_to_team
+msgid ""
+"Whether this loss enters the split that the event team pays. By default, "
+"only what vanished from the table: copies that never arrived are not theirs."
+msgstr "Se esta perda entra no rateio que a equipe do evento paga. Por padrão, só o que sumiu da mesa: exemplar que nunca chegou não é da conta deles."
 
 #. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__team_id
@@ -1964,8 +2368,19 @@ msgid "Who answers"
 msgstr "Quem responde"
 
 #. module: liber_fairs
+#: model:ir.model.fields,help:liber_fairs.field_res_company__fair_manager_id
+#: model:ir.model.fields,help:liber_fairs.field_res_config_settings__fair_manager_id
+#: model_terms:ir.ui.view,arch_db:liber_fairs.res_config_settings_view_form_fairs
+msgid ""
+"Who answers for the fairs team. Every new event starts with this person, and"
+" each event may change it."
+msgstr "Quem responde pela equipe das feiras. Todo evento novo começa com esta pessoa, e cada evento pode trocá-la."
+
+#. module: liber_fairs
 #: model:ir.model.fields,help:liber_fairs.field_event_fair__responsible_id
-msgid "Who answers for the stock in the field."
+msgid ""
+"Who answers for the stock in the field. Starts as the events responsible set"
+" in Settings, and can be changed per event."
 msgstr "Quem responde pelo estoque em campo."
 
 #. module: liber_fairs
@@ -1974,16 +2389,21 @@ msgid "Who runs the event, or answers for the table."
 msgstr "Quem organiza o evento, ou responde pela mesa."
 
 #. module: liber_fairs
+#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__write_off_picking_id
+msgid "Write-off"
+msgstr "Baixa"
+
+#. module: liber_fairs
 #. odoo-python
 #: code:addons/liber_fairs/models/event_fair.py:0
 msgid "fair_id"
-msgstr ""
+msgstr "fair_id"
 
 #. module: liber_fairs
 #. odoo-python
 #: code:addons/liber_fairs/models/event_fair_day.py:0
 msgid "id"
-msgstr ""
+msgstr "id"
 
 #. module: liber_fairs
 #. odoo-python
@@ -2008,94 +2428,3 @@ msgstr "venda na feira"
 #: code:addons/liber_fairs/models/stock_picking.py:0
 msgid "shipment to the fair"
 msgstr "remessa para a feira"
-
-#. module: liber_fairs
-#: model:ir.model.fields.selection,name:liber_fairs.selection__event_fair_loss__reason__not_returned
-msgid "Did not come back (to explain)"
-msgstr "Não voltou (a explicar)"
-
-#. module: liber_fairs
-#: model_terms:ir.ui.view,arch_db:liber_fairs.view_event_fair_loss_search
-msgid "Did not come back"
-msgstr "Não voltou"
-
-#. module: liber_fairs
-#: code:addons/liber_fairs/models/stock_picking.py:0
-msgid ""
-"<p><b>%(feira)s</b> — <b>%(mov)s</b> arrived short: %(qtd)s copies did not "
-"come. They are in Losses as <b>%(motivo)s</b>, waiting for somebody to say "
-"what happened.</p>"
-msgstr "<p><b>%(feira)s</b> — <b>%(mov)s</b> chegou curta: %(qtd)s exemplares não vieram. Estão em Perdas como <b>%(motivo)s</b>, esperando alguém dizer o que houve.</p>"
-
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__write_off_picking_id
-msgid "Write-off"
-msgstr "Baixa"
-
-#. module: liber_fairs
-#: model:ir.model.fields,help:liber_fairs.field_event_fair_loss__write_off_picking_id
-msgid ""
-"The transfer that took these copies out of transit, once somebody said what "
-"happened to them."
-msgstr "A transferência que tirou estes exemplares do trânsito, quando alguém disse o que houve com eles."
-
-#. module: liber_fairs
-#. odoo-python
-#: code:addons/liber_fairs/models/event_fair_loss.py:0
-msgid ""
-"%(feira)s — %(titulo)s: nothing of this loss was still in transit, so no "
-"stock was moved. The reason was recorded anyway."
-msgstr "%(feira)s — %(titulo)s: nada desta perda ainda estava no trânsito, então nenhum estoque se moveu. O motivo ficou registrado de todo jeito."
-
-#. module: liber_fairs
-#. odoo-python
-#: code:addons/liber_fairs/models/event_fair_loss.py:0
-msgid "%(feira)s — %(qtd)s of %(titulo)s left transit as %(motivo)s, on %(mov)s."
-msgstr "%(feira)s — %(qtd)s de %(titulo)s saíram do trânsito como %(motivo)s, em %(mov)s."
-
-#. module: liber_fairs
-#: model:ir.ui.menu,name:liber_fairs.menu_fairs_root
-#: model:ir.ui.menu,name:liber_fairs.menu_fairs_fairs
-msgid "Events"
-msgstr "Eventos"
-
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_event_fair__analytic_account_id
-msgid "Analytic account"
-msgstr "Analítico"
-
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_res_company__fair_analytic_plan_id
-#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__fair_analytic_plan_id
-msgid "Event analytic plan"
-msgstr "Plano analítico dos eventos"
-
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_res_company__fair_service_product_id
-#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__fair_service_product_id
-msgid "Event staff service"
-msgstr "Serviço que paga a equipe"
-
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_res_company__fair_manager_id
-#: model:ir.model.fields,field_description:liber_fairs.field_res_config_settings__fair_manager_id
-msgid "Events responsible"
-msgstr "Responsável pelos eventos"
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_event_fair_loss__charged_to_team
-msgid "Team pays"
-msgstr "A equipe paga"
-
-#. module: liber_fairs
-#: code:addons/liber_fairs/models/stock_picking.py:0
-msgid ""
-"Checking a fair load is for whoever works the fairs, or for the team "
-"scheduled on the event."
-msgstr ""
-"Conferir carga de feira é de quem trabalha as feiras, ou de quem está "
-"escalado no evento."
-
-#. module: liber_fairs
-#: model:ir.model.fields,field_description:liber_fairs.field_event_fair__is_fair_planner
-msgid "Plans events"
-msgstr "Planeja eventos"

@@ -20,22 +20,28 @@
 
             <!-- Smart-button box (analytics owns it; other layers extend it) -->
             <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
-                <div class="oe_button_box" name="button_box"
-                     groups="liber_copyright_contracts.group_contract_manager">
+                <!-- Sem grupo na CAIXA (18/11/2026): com ela só de gerente, todo
+                     botão que outra camada pôs para outro perfil (Chamados para
+                     quem tem o app, Compras do autor para vendedor) sumia junto,
+                     e o tour de vendedor mostrou. Cada botão diz o seu grupo. -->
+                <div class="oe_button_box" name="button_box">
                     <!-- Always visible, unlike the money buttons: a contract with
                          ZERO analytic accounts is exactly the one you need to see,
                          because nothing can be booked until they exist. -->
                     <button name="action_view_contract_beneficiaries" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-users">
                         <field name="beneficiary_count" widget="statinfo"
                                string="Beneficiaries"/>
                     </button>
                     <button name="action_view_contract_analytics" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-th-list">
                         <field name="edlab_analytic_count" widget="statinfo"
                                string="Analytic Accounts"/>
                     </button>
                     <button name="action_view_special_sales" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-star"
                             invisible="special_sales_count == 0">
                         <field name="special_sales_count" widget="statinfo"

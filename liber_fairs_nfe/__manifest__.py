@@ -49,7 +49,7 @@ acontecer, e não escondida numa nota que ninguém emitiu.
 """,
     'author': 'EdLab Press',
     'category': 'Inventory',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.7.0',
     'license': 'AGPL-3',
     'depends': ['liber_fairs', 'liber_nfe_remessa'],
     'data': [

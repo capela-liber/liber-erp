@@ -106,8 +106,11 @@ class ProjectTask(models.Model):
                     default['stage_id'] = self.env['project.task.type'].search(
                         [('project_ids', '=', born_in.id)], limit=1).id
                 sub = template.with_context(copy_from_template=True, **{SYNC_CTX: True}).copy(default)
-                (sub | sub._get_all_subtasks()).with_context(**{SYNC_CTX: True}).write(
-                    {'priority_template_pristine': True})
+                block = {'priority_template_pristine': True}
+                if task.date_deadline:
+                    # the card's Deadline goes to the whole block (core does not copy it)
+                    block['date_deadline'] = task.date_deadline
+                (sub | sub._get_all_subtasks()).with_context(**{SYNC_CTX: True}).write(block)
                 sub.with_context(**{SYNC_CTX: True}).write({'priority_template_source_id': template.id})
                 created |= sub
             task._note_priority_sync(templates, created, removed_names, kept)

@@ -243,6 +243,34 @@ class TestComissoes(TestCaixaDaFeira):
         self.assertEqual(marta.net_amount, 100.0,
                          "A diária dele fica inteira")
 
+    def test_what_the_warehouse_did_not_find_is_the_teams(self):
+        """O dono: "vamos contabilizar as perdas do depósito sim"."""
+        self._preparar_contabilidade()
+        fair = self._feira_na_praca(20)
+        marta, = self._equipe(fair, 'Marta')
+        marta.write({'daily_rate': 100.0, 'days': 1})
+        dia = fair.day_ids[0]
+        dia.action_fill()
+        dia.line_ids.qty_counted = dia.line_ids.qty_expected
+        dia.action_close()
+        self.livro.standard_price = 25.0
+        fair.action_return()
+        chegada = fair.picking_ids.filtered(
+            lambda p: p.fair_operation == 'return' and p.state != 'done')
+        chegada.action_assign()
+        for move in chegada.move_ids:
+            move.quantity = move.product_uom_qty - 2     # duas não voltaram
+            move.picked = True
+        chegada.button_validate()
+        perda = fair.loss_ids.filtered(lambda l: l.picking_id == chegada)
+        self.assertEqual(perda.qty, 2)
+        self.assertTrue(perda.charged_to_team)
+        marta.invalidate_recordset()
+        self.assertEqual(marta.loss_share, 50.0)
+        self.assertEqual(marta.bill_id.amount_untaxed, 50.0,
+                         "A conta nasce depois da conferência, já com o "
+                         "desconto")
+
     def test_what_vanished_from_the_table_is(self):
         fair = self._feira_na_praca(20)
         marta, = self._equipe(fair, 'Marta')
@@ -308,6 +336,36 @@ class TestComissoes(TestCaixaDaFeira):
         self.assertEqual(marta.bill_id.state, 'draft',
                          "Em rascunho: criar não é pagar")
         self.assertEqual(marta.bill_id.amount_untaxed, 240.0)
+
+    def test_the_loss_discount_is_its_own_negative_line(self):
+        """O dono: "colocar o valor negativo referente ao desconto das perdas"."""
+        self._preparar_contabilidade()
+        fair = self._feira_na_praca(20)
+        marta, joana = self._equipe(fair, 'Marta', 'Joana')
+        marta.write({'commission_pc': 10.0, 'daily_rate': 100.0, 'days': 2})
+        joana.write({'daily_rate': 100.0, 'days': 2})
+        self._venda(fair, 3)                 # 120 vendidos -> 12 de comissão
+        self._perder(fair, 4, custo=25.0)    # 100 de perda -> 50 para cada
+        self._fechar(fair)
+        marta.invalidate_recordset()
+        linhas = marta.bill_id.invoice_line_ids.sorted('price_subtotal')
+        self.assertEqual(linhas.mapped('price_subtotal'), [-50.0, 12.0, 200.0],
+                         "Comissão, diárias e o desconto, cada um na sua linha")
+        self.assertEqual(marta.bill_id.amount_untaxed, marta.net_amount)
+        self.assertEqual(
+            joana.bill_id.invoice_line_ids.sorted('price_subtotal').mapped(
+                'price_subtotal'), [-50.0, 200.0],
+            "Sem comissão, não há linha de comissão")
+
+    def test_without_losses_there_is_no_discount_line(self):
+        self._preparar_contabilidade()
+        fair = self._feira_na_praca(20)
+        marta, = self._equipe(fair, 'Marta')
+        marta.write({'daily_rate': 100.0, 'days': 2})
+        self._fechar(fair)
+        marta.invalidate_recordset()
+        self.assertTrue(all(l.price_subtotal > 0
+                            for l in marta.bill_id.invoice_line_ids))
 
     def test_closing_without_numbers_creates_nothing(self):
         """Quem não tem número não ganha conta -- e o evento volta igual."""

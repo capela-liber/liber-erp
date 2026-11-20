@@ -19,7 +19,7 @@ pega o que o caixa não viu.
 import pytz
 from datetime import datetime, time
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class EventFairDay(models.Model):
@@ -33,6 +33,71 @@ class EventFairDay(models.Model):
     def _compute_pos_qty(self):
         for day in self:
             day.pos_qty = sum(day.line_ids.mapped('qty_pos'))
+
+    # O DIA, sem depender da contagem (14/11/2026). Na aba de fechamentos da
+    # feira só aparecia o "Vendido" da contagem -- o que sumiu da mesa SEM
+    # caixa --, e ele é zero quando tudo passou pelo caixa. O dono vendeu,
+    # abriu a aba e perguntou "por que não aparece nada?". Este é o número do
+    # balcão naquele dia, mesmo antes de alguém trazer a mesa.
+    pos_qty_day = fields.Float(
+        string='At the register', digits='Product Unit',
+        compute='_compute_pos_qty_day',
+        help="Copies the fair's registers sold on this day.")
+
+    @api.depends('date', 'fair_id')
+    def _compute_pos_qty_day(self):
+        Linha = self.env['event.fair.day.line']
+        for day in self:
+            day.pos_qty_day = sum(Linha._vendas_do_dia(day).values()) \
+                if day.fair_id and day.date else 0.0
+
+    # ------------------------------------------------------------------
+    # caixa aberto na hora de contar a mesa: ALERTA (14/11/2026)
+    # ------------------------------------------------------------------
+    def _caixas_abertos(self):
+        """Os caixas da feira com sessão aberta, lidos em sudo.
+
+        Em sudo porque a atendente não enxerga o caixa das colegas, e o aviso
+        tem de dizer qual caixa está aberto, mesmo que não seja o dela.
+        """
+        return self.env['pos.session'].sudo().search([
+            ('config_id.fair_id', 'in', self.fair_id.ids),
+            ('state', '!=', 'closed'),
+        ]).config_id
+
+    def _avisar_caixa_aberto(self, resultado):
+        """Pedido do dono: "um alerta pedindo para fechar o caixa quando
+        ainda estiver aberto na hora de trazer pra mesa".
+
+        ALERTA, e não trava. O caixa pode atravessar os dias da feira de
+        propósito (a coluna do caixa no fechamento separa a venda pelas
+        bordas de cada dia, e há testes que contam a mesa com o caixa aberto),
+        e recusar a contagem quebraria isso. O aviso fica na tela até alguém
+        fechá-lo: venda feita depois da contagem fica fora dela.
+        """
+        caixas = self._caixas_abertos()
+        if not caixas:
+            return resultado
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'type': 'warning',
+                'sticky': True,
+                'title': _("Register still open"),
+                'message': _(
+                    "Close the register first: %(caixas)s is still open. "
+                    "A sale made after the count would be left out of it.",
+                    caixas=', '.join(caixas.mapped('name'))),
+                'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'},
+            },
+        }
+
+    def action_fill(self):
+        return self._avisar_caixa_aberto(super().action_fill())
+
+    def action_close(self):
+        return self._avisar_caixa_aberto(super().action_close())
 
 
 class EventFairDayLine(models.Model):

@@ -17,6 +17,18 @@
          evento inteiro): é quem foi contratado para vender três dias, e a
          única tela dele é o caixa. O grupo existe para carregar a regra
          abaixo, que o prende AO CAIXA DELE. -->
+    <!-- A MARCA DE QUEM É DA PRAÇA (15/11/2026). Não dá direito nenhum: diz
+         só que a pessoa entrou na casa para trabalhar feira. Ela nasce na
+         primeira escala e o fim do evento NÃO a tira, ao contrário dos dois
+         papéis abaixo. Sem ela, quem voltava da feira virava um usuário
+         interno comum e caía numa home com Contatos, Painéis, Despesas...
+         (o dono, logado no tablet como gerente.feira depois do Retorno).
+         Sem `privilege_id`: não é papel para escolher na ficha do usuário. -->
+    <record id="group_fair_crew" model="res.groups">
+        <field name="name">Fair crew</field>
+        <field name="comment">Works the fairs. Trims the home page to what the team on site uses; grants no access by itself.</field>
+    </record>
+
     <record id="group_fair_cashier" model="res.groups">
         <field name="name">Fair attendant</field>
         <field name="privilege_id" ref="liber_fairs.privilege_fairs"/>
@@ -110,6 +122,54 @@
             <field name="name">Fair supervisor: every session of their events</field>
             <field name="model_id" ref="point_of_sale.model_pos_session"/>
             <field name="domain_force">[('config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
+        </record>
+
+        <!-- AS VENDAS E OS PAGAMENTOS também são do caixa (15/11/2026). As
+             regras acima prendiam caixa e sessão, mas pedido, linha e
+             pagamento não tinham regra nenhuma: a atendente abria
+             Ponto de Venda > Pagamentos e via as vendas de todas as feiras da
+             editora. Mesmo molde: a atendente, o próprio caixa; o supervisor,
+             os caixas dos eventos dele. -->
+        <record id="rule_fair_cashier_own_order" model="ir.rule">
+            <field name="name">Fair attendant: pos.order of their register</field>
+            <field name="model_id" ref="point_of_sale.model_pos_order"/>
+            <field name="domain_force">[('session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
+        </record>
+
+        <record id="rule_fair_lead_team_order" model="ir.rule">
+            <field name="name">Fair supervisor: pos.order of their events</field>
+            <field name="model_id" ref="point_of_sale.model_pos_order"/>
+            <field name="domain_force">[('session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
+        </record>
+
+        <record id="rule_fair_cashier_own_order_line" model="ir.rule">
+            <field name="name">Fair attendant: pos.order.line of their register</field>
+            <field name="model_id" ref="point_of_sale.model_pos_order_line"/>
+            <field name="domain_force">[('order_id.session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
+        </record>
+
+        <record id="rule_fair_lead_team_order_line" model="ir.rule">
+            <field name="name">Fair supervisor: pos.order.line of their events</field>
+            <field name="model_id" ref="point_of_sale.model_pos_order_line"/>
+            <field name="domain_force">[('order_id.session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
+        </record>
+
+        <record id="rule_fair_cashier_own_payment" model="ir.rule">
+            <field name="name">Fair attendant: pos.payment of their register</field>
+            <field name="model_id" ref="point_of_sale.model_pos_payment"/>
+            <field name="domain_force">[('session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
+        </record>
+
+        <record id="rule_fair_lead_team_payment" model="ir.rule">
+            <field name="name">Fair supervisor: pos.payment of their events</field>
+            <field name="model_id" ref="point_of_sale.model_pos_payment"/>
+            <field name="domain_force">[('session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 

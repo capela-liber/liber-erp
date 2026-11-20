@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acesso pleno ao Sign é do Jurídico (decisão de 18/11/2026).
+         Entra no Assistente; o Jurídico/Gerente implica o Assistente e a
+         Direção implica o Jurídico/Gerente, então os dois herdam. O
+         Administrador do Sign implica "Todos os documentos", que implica
+         "Só os meus" - não se marcam os três. -->
+    <record id="liber_roles.group_juridico_assistente" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('sign_oca.sign_oca_group_admin'))]"/>
+    </record>
+</odoo>

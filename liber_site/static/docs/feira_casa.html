@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na feira: a equipe interna — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Eventos<span class="sep">›</span>Na feira: a equipe interna</div>
+      <h1>Na feira: a equipe interna</h1>
+      <p class="lead">O checklist de quem monta a feira na casa: deixar tudo pronto para a equipe da praça trabalhar, e fechar a conta quando a mercadoria volta.</p>
+
+      <p>É trabalho de quem tem o papel de Feiras da casa (o Comercial planeja; a Logística
+      separa e confere). A equipe da praça não consegue fazer nada desta lista: nem criar caixa,
+      nem planejar, nem combinar o que cada um ganha.</p>
+
+      <h2 id="uma-vez">Uma vez por empresa</h2>
+      <ul>
+        <li>☐ Em <span class="field">Inventário › Configuração › Definições › Caixas de
+        feira</span>, preencher as seis contas: <strong>Conta do dinheiro</strong>, <strong>Conta de
+        sobra de caixa</strong>, <strong>Conta de falta de caixa</strong>, <strong>Conta
+        transitória</strong>, <strong>Conta a receber do PDV</strong> e <strong>Conta de receita das
+        vendas</strong>. Sem elas nenhum caixa nasce, e o botão diz qual falta.</li>
+        <li>☐ No mesmo lugar, em <strong>Outras formas de pagamento</strong>, pôr o
+        <strong>PIX</strong> (e a maquininha, se houver): uma forma de pagamento do Ponto de Venda
+        ligada à conta bancária onde o dinheiro cai. O dinheiro vivo não entra aqui: cada caixa
+        ganha a sua gaveta. Vale para os caixas criados <em>depois</em>; caixa que já existe
+        recebe a forma nova à mão.</li>
+        <li>☐ Conferir a configuração fiscal da remessa de feira, para a nota da carga sair. Ver
+        <a href="liber_fairs_nfe.html">A nota da carga da feira</a>.</li>
+      </ul>
+
+      <h2 id="montar">Montar o evento</h2>
+      <ul>
+        <li>☐ Criar a feira em <span class="field">Eventos</span>: nome, empresa, datas.</li>
+        <li>☐ Montar a <strong>Grade</strong>: <strong>Somar títulos</strong> por regra ou aplicar
+        um modelo, e acertar a quantidade e o <strong>Mínimo</strong> de mesa de cada título.</li>
+        <li>☐ Definir o <strong>Desconto da feira (%)</strong>, se o preço da praça não for o de
+        tabela. Ele já sai aplicado no caixa.</li>
+        <li>☐ <strong>Planejar</strong>. Nascem a localização da feira, os dias e o analítico do
+        evento.</li>
+      </ul>
+
+      <h2 id="equipe">A equipe da praça</h2>
+      <ul>
+        <li>☐ Para cada pessoa que vai entrar no sistema, criar um <strong>usuário interno sem papel
+        nenhum</strong>, só na empresa da feira. Os papéis de feira são dados pelo evento, não à
+        mão.</li>
+        <li>☐ Na aba <strong>Caixas</strong> da feira, acrescentar cada pessoa e escolher o
+        <strong>Perfil</strong>: <em>Supervisor</em> (toca o evento) ou <em>Atendente</em>
+        (balcão). Quem não tem login trabalha o balcão mesmo assim, só não abre o sistema.</li>
+        <li>☐ Na aba <strong>Comissões</strong>, combinar <strong>Comissão (%)</strong>,
+        <strong>Diária</strong> e <strong>Dias</strong> de cada um. Só depois de planejar, e só quem
+        administra Feiras.</li>
+        <li>☐ Apertar <strong>Caixa</strong> na ficha da feira: nasce um caixa por pessoa, com o nome
+        da feira e o dela. A equipe da praça não consegue fazer isso.</li>
+        <li>☐ Mandar a cada um o login e o link do manual dele:
+        <a href="feira_supervisor.html">supervisor</a> ou <a href="feira_atendente.html">atendente</a>.</li>
+      </ul>
+
+      <h2 id="despachar">Despachar</h2>
+      <ul>
+        <li>☐ <strong>Despachar</strong>. O depósito separa a carga em FEIRA/OUT.</li>
+        <li>☐ <strong>Nota fiscal</strong>: a nota de remessa viaja com as caixas.</li>
+        <li>☐ Avisar o supervisor que a carga saiu. É ele quem confere, em
+        <span class="field">Eventos › Recebimentos</span>: a atendente só tem o balcão.</li>
+      </ul>
+
+      <h2 id="durante">Durante a feira</h2>
+      <ul>
+        <li>☐ Ficar de olho nas reposições pedidas no fechamento do dia: aparecem em FEIRA/OUT com a
+        linha colorida e a origem "reposição de …". Mandar no mesmo dia: reposição que chega depois
+        da feira não serve para nada.</li>
+        <li>☐ Cada reposição despachada ganha a sua própria nota pelo mesmo botão
+        <strong>Nota fiscal</strong>.</li>
+      </ul>
+
+      <h2 id="depois">Quando a mercadoria volta</h2>
+      <ul>
+        <li>☐ O supervisor aperta <strong>Retorno</strong>. A Logística confere a chegada em
+        Recebimentos. O que não voltar vira perda <em>Não voltou (a explicar)</em>.</li>
+        <li>☐ Em <span class="field">Eventos › Perdas</span>, trocar todo <em>a explicar</em> pelo
+        motivo de verdade.</li>
+        <li>☐ Na aba <strong>Custos</strong>, <strong>Somar um custo</strong> para o que o evento
+        gastou e <strong>Gerar as contas que faltam</strong> para pagar a equipe.</li>
+        <li>☐ O acesso da equipe cai sozinho no retorno. Arquivar os usuários de quem não vai
+        trabalhar outra feira.</li>
+      </ul>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="feira_supervisor.html">Na feira: o supervisor</a> e <a href="feira_atendente.html">Na feira: a atendente</a> — as listas da praça.</li>
+          <li><a href="liber_fairs.html">Eventos e feiras</a> — o evento inteiro, com o porquê de cada degrau.</li>
+          <li><a href="liber_fairs_pos.html">O caixa do PDV na feira</a> — como o caixa vende o que está na mesa.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

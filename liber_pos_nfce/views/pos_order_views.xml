@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- O cupom no pedido. Os botões ficam no cabeçalho porque é ali que se
+         olha quando o cliente volta ao balcão pedindo a nota. -->
+    <record id="view_pos_order_form_nfce" model="ir.ui.view">
+        <field name="name">pos.order.form.nfce</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state'][1]" position="before">
+                <field name="nfce_pode_cancelar" invisible="1"/>
+                <button name="action_nfce_emitir" string="Emitir NFC-e"
+                        type="object" class="btn-secondary"
+                        invisible="state not in ('paid', 'done') or nfce_status in ('autorizado', 'cancelado', 'denegado') or account_move"/>
+                <button name="action_nfce_consultar" string="Consultar NFC-e"
+                        type="object" invisible="not nfce_ref"/>
+                <button name="action_nfce_abrir_danfe" string="DANFC-e"
+                        type="object" invisible="not nfce_danfe_url"/>
+                <button name="action_nfce_cancelar" string="Cancelar NFC-e"
+                        type="object" invisible="not nfce_pode_cancelar"/>
+            </xpath>
+            <xpath expr="//page[@name='extra']" position="before">
+                <page string="NFC-e" name="nfce">
+                    <group>
+                        <group>
+                            <field name="nfce_status"/>
+                            <field name="nfce_ambiente"/>
+                            <field name="nfce_numero"/>
+                            <field name="nfce_serie"/>
+                            <field name="nfce_emitida_em"/>
+                            <field name="nfce_contingencia" invisible="not nfce_contingencia"/>
+                        </group>
+                        <group>
+                            <field name="nfce_chave"/>
+                            <field name="nfce_protocolo"/>
+                            <field name="nfce_url_consulta" widget="url"/>
+                            <field name="nfce_qrcode_url" widget="url"/>
+                            <field name="nfce_ref"/>
+                        </group>
+                    </group>
+                    <field name="nfce_mensagem" invisible="not nfce_mensagem"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_list_nfce" model="ir.ui.view">
+        <field name="name">pos.order.list.nfce</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="nfce_status" optional="show"
+                       decoration-success="nfce_status == 'autorizado'"
+                       decoration-danger="nfce_status in ('falha_envio', 'erro_autorizacao', 'denegado')"
+                       decoration-muted="nfce_status == 'cancelado'"
+                       widget="badge"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_pos_order_search_nfce" model="ir.ui.view">
+        <field name="name">pos.order.search.nfce</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <search position="inside">
+                <filter name="nfce_pendente" string="NFC-e com problema"
+                        domain="[('nfce_status', 'in', ('falha_envio', 'erro_autorizacao'))]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

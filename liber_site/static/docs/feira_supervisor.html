@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na feira: o supervisor — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Eventos<span class="sep">›</span>Na feira: o supervisor</div>
+      <h1>Na feira: o supervisor</h1>
+      <p class="lead">O que precisa saber quem toca o evento na praça: a carga, os caixas, a mesa, o fim do dia e a volta.</p>
+
+      <p>Você é o <strong>Supervisor da feira</strong> de um evento só. O acesso nasce quando a
+      casa escala você na equipe daquele evento e acaba sozinho quando a mercadoria volta. Na tela
+      inicial aparecem só os aplicativos da praça: <strong>Eventos</strong>, <strong>Ponto de
+      Venda</strong>, <strong>Manual</strong>, <strong>Treinamento</strong> e
+      <strong>Mensagens</strong>.</p>
+
+      <h2 id="chegada">Quando a carga chega</h2>
+      <ul>
+        <li>Em <span class="field">Eventos › Recebimentos</span>, marque a carga da sua feira e
+        aperte <strong>Confirmar o que chegou</strong>. Seu nome fica registrado como quem
+        conferiu.</li>
+        <li>Faltou exemplar na caixa? O que não chegou vira uma linha em <strong>Perdas</strong>
+        com o motivo <em>Não recebido (a explicar)</em>. Não precisa resolver na hora.</li>
+        <li>Reposição chega do mesmo jeito, marcada como reposição, e se confere igual.</li>
+      </ul>
+
+      <h2 id="caixas">Os caixas</h2>
+      <ul>
+        <li>Cada pessoa da equipe tem o próprio caixa, criado pela casa com o nome da feira e o
+        da pessoa. Você vende no seu.</li>
+        <li>Você <strong>entra no caixa das colegas</strong>: balcão travado, troco errado, venda pela
+        metade são com você.</li>
+        <li>O preço já sai com o desconto da feira. <strong>Só você digita desconto a
+        mais</strong> na venda. A atendente não tem essa opção.</li>
+        <li>Sem internet, o caixa continua vendendo no navegador e sincroniza quando a conexão
+        volta. Não feche a aba nesse meio-tempo.</li>
+        <li>No fim do dia cada caixa é fechado com a contagem da gaveta.</li>
+      </ul>
+
+      <h2 id="fim-do-dia">No fim de cada dia</h2>
+      <ul>
+        <li>Em <span class="field">Eventos › Fechamentos diários</span>, abra o dia e aperte
+        <strong>Trazer a mesa</strong>: a contagem chega preenchida com o que deveria estar lá.</li>
+        <li>Corrija para baixo a coluna <strong>Contado</strong> com o que sobrou de verdade. Contado
+        maior que o esperado é recusado: é reposição não lançada ou contagem errada.</li>
+        <li>A coluna <strong>Repor</strong> sugere quanto pedir, pelo mínimo da mesa e pelo que já
+        está a caminho. Ajuste à mão se precisar.</li>
+        <li><strong>Fechar o dia</strong> registra a venda e manda a reposição preenchida no mesmo
+        clique. Pedido de reposição se faz <strong>antes</strong> de fechar. Dia fechado não aceita
+        mais pedido.</li>
+      </ul>
+
+      <h2 id="perdas">Perdas</h2>
+      <ul>
+        <li>Em <span class="field">Eventos › Perdas</span>, troque <em>Não recebido</em> pelo motivo
+        de verdade quando souber: <em>Vendido e não lançado</em>, <em>Avariado, sem venda</em>,
+        <em>Falta</em> ou <em>Doado na feira</em>.</li>
+        <li>A perda que fica na conta da equipe é rateada igual entre todos. A mesa é de todos.</li>
+      </ul>
+
+      <h2 id="volta">Quando a feira acaba</h2>
+      <ul>
+        <li>Na ficha do evento, <strong>Retorno</strong> manda de volta o que está na mesa. A nota
+        da volta sai no mesmo clique e viaja com as caixas.</li>
+        <li>Dia que estiver aberto na hora do retorno fecha vazio. Feche o último dia antes.</li>
+        <li>O depósito confere o que chega. Faltas viram <em>Não voltou (a explicar)</em>.</li>
+        <li>Depois do retorno seu acesso acaba sozinho.</li>
+      </ul>
+
+      <h2 id="nao-e-com-voce">O que não é com você</h2>
+      <ul>
+        <li>Planejar, montar a grade, despachar a carga: é de quem planeja o evento, na casa.</li>
+        <li>Comissão e diária: combinadas antes da feira por quem montou a equipe. A aba nem
+        aparece para você.</li>
+        <li>Outros eventos: você só vê aquele em que está escalado.</li>
+      </ul>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="feira_atendente.html">Na feira: a atendente</a> — a lista de quem trabalha o balcão com você.</li>
+          <li><a href="liber_fairs.html">Eventos e feiras</a> — o evento inteiro, do planejamento ao acerto.</li>
+          <li><a href="liber_fairs_pos.html">O caixa do PDV na feira</a> — como o caixa vende o que está na mesa.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

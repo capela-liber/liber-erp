@@ -673,7 +673,12 @@ class MetabooksExportBatch(models.Model):
         tracking, so an edit made outside the chatter cannot make us send a
         stale one.
         """
-        Tracking = self.env['mail.tracking.value']
+        # sudo: no Odoo 19 o mail.tracking.value só abre para o administrador
+        # (o chatter o lê por dentro, com sudo). Sem isto, quem tem o grupo de
+        # envio mas não é admin -- a Gerente de Marketing -- tomava Erro de
+        # acesso no Buscar alterações (19/11/2026). Quem pode montar o lote já
+        # é decidido pelo ACL do metabooks.export.batch.
+        Tracking = self.env['mail.tracking.value'].sudo()
         domain = [
             ('mail_message_id.model', '=', 'product.template'),
             ('mail_message_id.res_id', '=', product.id),
@@ -956,9 +961,13 @@ class MetabooksExportBatch(models.Model):
             line.track_before = line.product_id.metabooks_export_last_track
         # Everything tracked up to here is what this file carried; anything
         # recorded after it is a change we still owe them.
-        cut_off = self.env['mail.tracking.value'].search(
+        # sudo pelo mesmo motivo de _tracked_since: é só o maior id, e o modelo
+        # é fechado a quem não é administrador.
+        cut_off = self.env['mail.tracking.value'].sudo().search(
             [], order='id desc', limit=1).id or 0
-        products.with_context(metabooks_from_sync=True).write({
+        # sudo: são só os campos da fila, não a ficha do livro. Enviar é
+        # direito do grupo de envio, que não traz edição de produto.
+        products.sudo().with_context(metabooks_from_sync=True).write({
             'metabooks_export_pending': False,
             'metabooks_export_pending_since': False,
             'metabooks_export_last': now,

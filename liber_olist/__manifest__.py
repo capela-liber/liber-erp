@@ -15,7 +15,7 @@ company's CNPJ.
 """,
     'author': "EdLab",
     'category': 'Accounting',
-    'version': '19.0.16.9.0',
+    'version': '19.0.16.12.0',
     'license': 'AGPL-3',
     # `liber_metabooks_integration` porque a casa decidiu (17/08/2026) o que é o
     # CATÁLOGO: livro Metabooks do tipo pbook. Sem ele, "o que é nosso e ainda
@@ -46,6 +46,14 @@ company's CNPJ.
             'liber_olist/static/src/js/relatorio_tour.js',
             'liber_olist/static/src/js/despacho_comercial_tour.js',
             'liber_olist/static/src/js/nota_do_olist_tour.js',
+            'liber_olist/static/src/js/vendas_list.js',
+            'liber_olist/static/src/xml/vendas_list.xml',
+            'liber_olist/static/src/js/relatorio_clientes_tour.js',
+        ],
+        # O gráfico do Odoo 19 mora no bundle preguiçoso: a visão que herda
+        # dele tem de ir junto, ou o módulo nem resolve a importação.
+        'web.assets_backend_lazy': [
+            'liber_olist/static/src/js/relatorio_graph.js',
         ],
     },
     'application': False,

@@ -11,6 +11,7 @@
                     <field name="currency_id" invisible="1"/>
                     <field name="edlab_analytic_count" invisible="1"/>
                     <button name="action_view_contract_analytics" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-book"
                             invisible="edlab_analytic_count == 0">
                         <div class="o_stat_info">
@@ -20,6 +21,7 @@
                         </div>
                     </button>
                     <button name="action_view_contract_analytics" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-money"
                             invisible="edlab_analytic_count == 0">
                         <div class="o_stat_info">
@@ -29,12 +31,14 @@
                         </div>
                     </button>
                     <button name="action_view_bills_to_pay" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-clock-o"
                             invisible="edlab_bill_to_pay_count == 0">
                         <field name="edlab_bill_to_pay_count" widget="statinfo"
                                string="To Pay"/>
                     </button>
                     <button name="action_view_bills_paid" type="object"
+                            groups="liber_copyright_contracts.group_contract_manager"
                             class="oe_stat_button" icon="fa-check"
                             invisible="edlab_bill_paid_count == 0">
                         <field name="edlab_bill_paid_count" widget="statinfo"

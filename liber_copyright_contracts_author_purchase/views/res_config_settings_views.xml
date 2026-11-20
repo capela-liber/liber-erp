@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_author_purchase" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.copyright.author.purchase</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="liber_copyright_contracts.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='copyright_contracts_block']" position="after">
+                <block title="Author Purchases" name="copyright_author_purchase_block">
+                    <setting string="Author price list"
+                             help="Its discounts go by default on the lines of a customer invoice whose customer is an author in force (and on sales orders that use it). The &quot;Authors&quot; list shipped with the module: the buyer&apos;s own works at 50% off, the rest of the catalogue at 30% off.">
+                        <field name="contract_author_pricelist_id"/>
+                    </setting>
+                    <setting string="Paid with royalties"
+                             help="Journal an author uses to pay an invoice with royalties, and the account where the amount waits until the author's bill deducts it. Only beneficiaries of a contract in force can pay with it.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="contract_purchase_journal_id" string="Journal" class="col-lg-4 o_light_label"/>
+                                <field name="contract_purchase_journal_id"/>
+                            </div>
+                            <div class="row">
+                                <label for="contract_purchase_account_id" string="Offset account" class="col-lg-4 o_light_label"/>
+                                <field name="contract_purchase_account_id"/>
+                            </div>
+                            <button name="action_edlab_create_purchase_journal" type="object"
+                                    string="Create journal and account" class="btn-link"
+                                    icon="fa-plus" invisible="contract_purchase_journal_id"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -8,6 +8,7 @@
             <button name="action_return" position="before">
                 <button name="action_generate_remessa_note" type="object"
                         string="Fiscal note" class="btn-secondary"
+                        groups="liber_fairs.group_fair_user"
                         invisible="pickings_without_note == 0"
                         help="Issues one simples remessa note per shipment already out, to ourselves, under the fair fiscal position."/>
             </button>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- The house's author policy, as a price list: global, edited where
+             prices are edited. The first rule only matches the works the
+             BUYER holds under a contract in force (heir included); every
+             other book of the house falls to the second. -->
+        <record id="pricelist_authors" model="product.pricelist">
+            <field name="name">Authors</field>
+            <field name="sequence">90</field>
+            <!-- Global: one list for every company of the house. Without
+                 this, Odoo stamps the company active at install. -->
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="pricelist_authors_own_works" model="product.pricelist.item">
+            <field name="pricelist_id" ref="pricelist_authors"/>
+            <field name="applied_on">3_global</field>
+            <field name="edlab_own_works_only" eval="True"/>
+            <field name="compute_price">percentage</field>
+            <field name="percent_price">50</field>
+        </record>
+
+        <record id="pricelist_authors_catalogue" model="product.pricelist.item">
+            <field name="pricelist_id" ref="pricelist_authors"/>
+            <field name="applied_on">3_global</field>
+            <field name="compute_price">percentage</field>
+            <field name="percent_price">30</field>
+        </record>
+
+    </data>
+</odoo>

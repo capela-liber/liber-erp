@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="liber_pos_nfce.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <!-- O QR do autofaturamento do Odoo não serve ao balcão com cupom: o
+             documento fiscal da venda é a NFC-e, e ela tem o QR dela. -->
+        <xpath expr="//div[hasclass('pos-receipt-qr')]" position="attributes">
+            <attribute name="t-if">order.company.point_of_sale_use_ticket_qr_code and order.finalized and !nfceAtivo</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('before-footer')]" position="before">
+            <div t-if="nfceAtivo and order.finalized" class="liber-nfce pt-3 text-center" style="font-size: 80%;">
+                <t t-if="nfceAutorizada">
+                    <div class="fw-bolder">DANFE NFC-e</div>
+                    <div>Documento Auxiliar da Nota Fiscal de Consumidor Eletrônica</div>
+                    <div t-if="order.nfce_ambiente === 'homologacao'" class="fw-bolder pt-1">
+                        EMITIDA EM AMBIENTE DE HOMOLOGAÇÃO - SEM VALOR FISCAL
+                    </div>
+                    <div t-if="order.nfce_contingencia" class="fw-bolder pt-1">
+                        EMITIDA EM CONTINGÊNCIA - Pendente de autorização
+                    </div>
+                    <div class="pt-2">
+                        NFC-e nº <t t-out="order.nfce_numero"/> Série <t t-out="order.nfce_serie"/>
+                    </div>
+                    <div t-out="nfceConsumidor"/>
+                    <div class="pt-2">Consulte pela chave de acesso em</div>
+                    <div class="text-break" t-out="order.nfce_url_consulta"/>
+                    <div class="pt-1 font-monospace text-break" t-out="nfceChaveFormatada"/>
+                    <div t-if="nfceQrCode" class="pt-2 d-flex justify-content-center">
+                        <img class="liber-nfce-qrcode m-0" t-att-src="nfceQrCode" alt="QR Code da NFC-e"/>
+                    </div>
+                    <div t-if="order.nfce_protocolo" class="pt-1">
+                        Protocolo de autorização: <t t-out="order.nfce_protocolo"/>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="fw-bolder">Cupom fiscal (NFC-e) pendente</div>
+                    <div>O cupom é emitido assim que a venda sincronizar.
+                        Peça a via fiscal no balcão.</div>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('footer-powered-by')]/span" position="replace">
+            <span>Desenvolvido por <b> Liber </b></span>
+        </xpath>
+    </t>
+</templates>

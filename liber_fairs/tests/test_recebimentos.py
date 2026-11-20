@@ -364,6 +364,33 @@ class TestPerdaNoTransito(TestRecebimentos):
                          "O motivo se registra mesmo sem estoque a mover")
         self.assertFalse(perda.write_off_picking_id)
 
+    def test_a_reported_loss_is_explained_not_rewritten(self):
+        """O dono: "louco poder trocar o livro de algo que já foi notificado"."""
+        fair = self._ida_curta()
+        perda = fair.loss_ids.with_user(self.env.ref('base.user_admin'))
+        self.assertTrue(perda.picking_id, "Nasceu da conferência")
+        outro = self.env['product.product'].create(
+            {'name': 'Outro título', 'is_storable': True})
+        with self.assertRaises(UserError):
+            perda.product_id = outro
+        with self.assertRaises(UserError):
+            perda.qty = 1
+        with self.assertRaises(UserError):
+            perda.unlink()
+        # Explicar continua livre, e gravar o mesmo valor não é trocar.
+        perda.write({'reason': 'missing', 'note': 'caixa rasgada',
+                     'qty': perda.qty})
+        self.assertEqual(perda.reason, 'missing')
+
+    def test_a_hand_written_loss_stays_editable(self):
+        fair = self._ida_curta()
+        mao = self.env['event.fair.loss'].with_user(
+            self.env.ref('base.user_admin')).create({
+                'fair_id': fair.id, 'product_id': self.livro.id, 'qty': 1,
+                'reason': 'damaged'})
+        mao.qty = 2
+        mao.unlink()
+
     def test_a_hand_written_loss_is_not_a_transit_loss(self):
         """Avaria da chuva fala da mesa, não do trânsito."""
         fair = self._ida_curta()

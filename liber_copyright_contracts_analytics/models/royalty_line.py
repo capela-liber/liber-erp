@@ -79,6 +79,13 @@ class EdlabContractRoyaltyLine(models.Model):
         # be refused outright.
         AnalyticLine = self.env["account.analytic.line"].sudo()
 
+        # Remessa notes (consignment, bonus, fair shipment) are not sales: they
+        # are auto-paid out_invoices and would otherwise accrue like one. The
+        # filter lives HERE, not only in the callers' domains, because every
+        # path ends here (the invoice button, Fill Royalty Lines, the bill
+        # payment) and a new caller must not reopen the hole.
+        invoices = invoices.filtered(lambda m: not m._edlab_is_remessa_note())
+
         # "Nothing to do" has three very different causes, and saying "already up
         # to date" for all of them is a lie by omission: it tells the user their
         # work is done when in fact nothing could even be attempted. Name the
@@ -134,66 +141,72 @@ class EdlabContractRoyaltyLine(models.Model):
                 out_of_term |= outside
                 invoice_lines -= outside
                 in_term_seen += len(invoice_lines)
+            # Every sale of the work, whatever document recorded it, in ONE
+            # chronological stream: the tier follows the cumulative quantity,
+            # so an invoice and a PoS ticket of the same week must count
+            # toward the same running total. Invoices come from here; other
+            # layers add their own sources (the PoS bridge adds counter sales).
+            items = royalty._edlab_invoice_sale_items(invoice_lines)
+            if royalty.tier_ids:
+                extra = royalty._edlab_extra_sale_items()
+                in_term_seen += len(extra)
+                items += extra
+            items.sort(key=lambda i: (i["date"], i["seq"]))
             # The running total opens where other layers say the work
             # already stood (e.g. the legacy base: copies sold before this
             # system). Core has nothing to add, so it opens at zero.
             cumulative = royalty._edlab_initial_cumulative_qty()
-            for line in invoice_lines:
-                cumulative += line.quantity
+            for item in items:
+                cumulative += item["quantity"]
                 if AnalyticLine.search_count(
-                    [
-                        ("edlab_source_move_line_id", "=", line.id),
-                        ("account_id", "=", account.id),
-                    ]
+                    item["exists_domain"] + [("account_id", "=", account.id)]
                 ):
                     continue
                 percentage = royalty._royalty_percentage_for_qty(cumulative)
-                move = line.move_id
                 # Special sales are always computed on the net invoiced amount,
                 # never on the sales/cover price, overriding "On Sales Price".
                 # A sale is special when its team is one of the configured
                 # special teams and the line discount reaches the minimum.
                 is_special = bool(
                     special_teams
-                    and move.team_id in special_teams
-                    and line.discount >= min_discount
+                    and item["team"] in special_teams
+                    and item["discount"] >= min_discount
                 )
                 # Base: gross sales price (unit price x qty, before discount) when
                 # "On Sales Price" is on and it is not a special sale; otherwise
                 # the net invoiced subtotal.
                 use_net = (not on_sales_price) or is_special
                 base = (
-                    line.price_subtotal
+                    item["price_subtotal"]
                     if use_net
-                    else line.price_unit * line.quantity
+                    else item["price_unit"] * item["quantity"]
                 )
-                AnalyticLine.create(
-                    {
-                        "name": "%.2f%%" % percentage,
-                        # account_id is the family's internal spine (searches,
-                        # reports, group-bys); auto_account_id makes core fill
-                        # the account's PLAN column (x_planN_id), which is the
-                        # only thing core aggregates -- without it the account
-                        # form shows a zero balance over hundreds of entries.
-                        "account_id": account.id,
-                        "auto_account_id": account.id,
-                        "date": move.invoice_date or move.date,
-                        "amount": -(base * percentage / 100.0),
-                        "unit_amount": line.quantity,
-                        "partner_id": royalty.partner_id.id,
-                        "product_id": line.product_id.id,
-                        # The accrual is an entry on the CONTRACT company's
-                        # ledger, whatever company made the sale -- and
-                        # check_company forbids stamping the sale's company on
-                        # an account of another one. The selling company is
-                        # tracked by the source move line (see the
-                        # intercompany layer's edlab_source_company_id).
-                        "company_id": royalty.company_id.id,
-                        "edlab_royalty_percentage": percentage,
-                        "ref": move.name,
-                        "edlab_source_move_line_id": line.id,
-                    }
-                )
+                vals = {
+                    "name": "%.2f%%" % percentage,
+                    # account_id is the family's internal spine (searches,
+                    # reports, group-bys); auto_account_id makes core fill
+                    # the account's PLAN column (x_planN_id), which is the
+                    # only thing core aggregates -- without it the account
+                    # form shows a zero balance over hundreds of entries.
+                    "account_id": account.id,
+                    "auto_account_id": account.id,
+                    "date": item["date"],
+                    "amount": -(base * percentage / 100.0),
+                    "unit_amount": item["quantity"],
+                    "partner_id": royalty.partner_id.id,
+                    "product_id": item["product"].id,
+                    # The accrual is an entry on the CONTRACT company's
+                    # ledger, whatever company made the sale -- and
+                    # check_company forbids stamping the sale's company on
+                    # an account of another one. The selling company is
+                    # tracked by the source line (see the intercompany
+                    # layer's edlab_source_company_id).
+                    "company_id": royalty.company_id.id,
+                    "edlab_royalty_percentage": percentage,
+                    "ref": item["ref"],
+                }
+                vals.update(item["source_vals"])
+                AnalyticLine.create(vals)
                 created += 1
             # Payment cutoff: the beneficiary's last payment date settles every
             # royalty accrued up to it. Book one compensating entry on that date
@@ -321,6 +334,40 @@ class EdlabContractRoyaltyLine(models.Model):
                 "sticky": not success,
             },
         }
+
+    def _edlab_invoice_sale_items(self, invoice_lines):
+        """The engine's view of a sale, built from customer invoice lines.
+
+        Each item is a dict: ``date``, ``seq`` (tie-break within a day),
+        ``quantity``, ``price_unit``, ``price_subtotal`` (net, tax excluded),
+        ``discount``, ``team``, ``product``, ``ref``, ``source_vals`` (the
+        fields that tie the accrual to its source) and ``exists_domain``
+        (finds an accrual already booked from it -- idempotency)."""
+        items = []
+        for line in invoice_lines:
+            move = line.move_id
+            items.append({
+                "date": move.invoice_date or move.date,
+                "seq": (0, line.id),
+                "quantity": line.quantity,
+                "price_unit": line.price_unit,
+                "price_subtotal": line.price_subtotal,
+                "discount": line.discount,
+                "team": move.team_id,
+                "product": line.product_id,
+                "ref": move.name,
+                "source_vals": {"edlab_source_move_line_id": line.id},
+                "exists_domain": [("edlab_source_move_line_id", "=", line.id)],
+            })
+        return items
+
+    def _edlab_extra_sale_items(self):
+        """Sales of this line's work recorded OUTSIDE customer invoices, as
+        items shaped like ``_edlab_invoice_sale_items``. Extension hook: the
+        PoS bridge returns the counter sales. Must already exclude sales
+        outside the contract term. Core has none."""
+        self.ensure_one()
+        return []
 
     def _edlab_accrual_entry_domain(self):
         """Domain of the analytic entries that ACCRUE royalties on this

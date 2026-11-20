@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Copyright Contracts - Licensing',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.2.0',
     'summary': 'Reproduction-rights licensing: customer invoice from the '
                'contract, author share booked as a royalty',
     'description': """
@@ -32,15 +32,19 @@ licensee with a customer invoice, and part of it belongs to the author.
     'depends': ['liber_copyright_contracts_reports'],
     'data': [
         'security/licensing_rules.xml',
+        'security/ir.model.access.csv',
         'data/license_product.xml',
         'views/contract_views.xml',
         'views/account_move_views.xml',
+        'wizard/license_link_wizard_views.xml',
         'views/res_config_settings_views.xml',
         'report/royalty_statement_templates.xml',
     ],
     'assets': {
         'web.assets_backend': [
             'liber_copyright_contracts_licensing/static/src/js/licensing_tour.js',
+            'liber_copyright_contracts_licensing/static/src/js/locate_cog_menu.js',
+            'liber_copyright_contracts_licensing/static/src/xml/locate_cog_menu.xml',
         ],
     },
     'post_init_hook': 'post_init_hook',

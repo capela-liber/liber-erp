@@ -18,6 +18,15 @@ from odoo import api, models
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
+    def _action_done(self):
+        res = super()._action_done()
+        # A CONFERÊNCIA DO DEPÓSITO fecha a conta da equipe (15/11/2026): é
+        # a última contagem que pode achar livro sumido.
+        self.filtered(
+            lambda p: p.fair_id and p.fair_operation == 'return'
+            and p.state == 'done').fair_id.sudo()._retorno_conferido_no_deposito()
+        return res
+
     @api.model_create_multi
     def create(self, vals_list):
         tipos = self.env['stock.picking.type'].browse({

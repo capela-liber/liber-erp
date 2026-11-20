@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The rule's switch, where rules are edited. -->
+    <record id="product_pricelist_item_form_view_author" model="ir.ui.view">
+        <field name="name">product.pricelist.item.form.author</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='applied_on']" position="after">
+                <field name="edlab_own_works_only"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -2,7 +2,8 @@
 
 /**
  * Tarefa-mãe na busca: no board do Design, achar e agrupar as subtarefas que
- * vieram de um card de outro board. Roda como usuário de projeto.
+ * vieram de um card de outro board; e, dentro do card, ler e abrir a mãe.
+ * Roda como usuário de projeto.
  */
 import { registry } from "@web/core/registry";
 
@@ -40,6 +41,20 @@ registry.category("web_tour.tours").add("mother_task_tour", {
         {
             content: "uma coluna por card-mãe",
             trigger: ".o_kanban_group .o_column_title:contains(Livro da Mãe)",
+        },
+        {
+            content: "abre a subtarefa",
+            trigger: ".o_kanban_record:contains(Arte do livro)",
+            run: "click",
+        },
+        {
+            content: "dentro do card, a tarefa-mãe aparece legível sob o título",
+            trigger: ".o_task_mother_line .o_field_widget[name=parent_id] a:contains(Livro da Mãe)",
+            run: "click",
+        },
+        {
+            content: "o link abre o card-mãe",
+            trigger: ".o_form_view .o_task_name textarea:value(Livro da Mãe)",
         },
     ],
 });

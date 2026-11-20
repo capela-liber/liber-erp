@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_nfse" model="ir.ui.view">
+        <field name="name">res.partner.form.nfse.focus</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="liber_nfe_focus.view_partner_form_focus"/>
+        <field name="arch" type="xml">
+            <field name="nfe_indicador_ie" position="after">
+                <field name="nfse_inscricao_municipal"/>
+            </field>
+            <field name="nfe_bairro" position="after">
+                <field name="nfse_codigo_municipio" placeholder="Município IBGE (NFS-e)"/>
+            </field>
+        </field>
+    </record>
+</odoo>

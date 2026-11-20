@@ -11,6 +11,7 @@ parte contábil existir, e como a perda aparece no retorno do canal. Por isso o
 motivo é obrigatório: perda sem motivo é só um número que não fecha.
 """
 from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 MOTIVOS = [
     # O primeiro não é um motivo, é um ESTADO: sabe-se que faltou e não se
@@ -52,8 +53,15 @@ class EventFairLoss(models.Model):
         'event.fair', string='Fair', required=True, ondelete='cascade',
         index=True)
     company_id = fields.Many2one(related='fair_id.company_id', store=True)
+    # SÓ O QUE ENTROU NA FEIRA (14/11/2026, pedido do dono): o campo do
+    # título oferecia o catálogo inteiro, e perda de feira é de exemplar que
+    # chegou à mesa. Título da grade que nunca foi enviado também fica fora.
     product_id = fields.Many2one(
-        'product.product', string='Title', required=True)
+        'product.product', string='Title', required=True,
+        domain="[('id', 'in', fair_product_ids)]")
+    fair_product_ids = fields.Many2many(
+        'product.product', string='Titles at the fair',
+        compute='_compute_fair_product_ids')
     qty = fields.Float(
         string='Copies', digits='Product Unit', required=True)
     reason = fields.Selection(
@@ -106,6 +114,12 @@ class EventFairLoss(models.Model):
              "never arrived are not theirs.")
     note = fields.Char(string='Note')
 
+    @api.depends('fair_id.line_ids.qty_sent', 'fair_id.line_ids.product_id')
+    def _compute_fair_product_ids(self):
+        for perda in self:
+            perda.fair_product_ids = perda.fair_id.line_ids.filtered(
+                lambda l: l.qty_sent > 0).product_id
+
     @api.depends('reason')
     def _compute_to_explain(self):
         for perda in self:
@@ -116,37 +130,110 @@ class EventFairLoss(models.Model):
     def _compute_charged_to_team(self):
         """A guarda decide, e não o motivo.
 
-        Perda que nasceu de uma CHEGADA (na praça ou no armazém) é exemplar
-        que não chegou: ele sumiu entre um lugar e outro, e quem estava no
-        balcão não tinha como cuidar dele. Todo o resto -- o que a mesa
+        Perda que nasceu da CHEGADA NA PRAÇA é exemplar que não chegou: ele
+        sumiu antes de a equipe o receber. A falta na chegada ao depósito,
+        desde 15/11/2026, é da equipe: foi ela quem embalou a volta. Todo o resto -- o que a mesa
         deveria ter e não entrou na caixa, a avaria da chuva, o extravio no
         meio do movimento -- aconteceu sob a guarda da equipe.
         """
+        # A VOLTA É DA EQUIPE (15/11/2026, decisão do dono: "vamos
+        # contabilizar as perdas do depósito sim"). Quem embala a mesa e
+        # despacha a volta responde pelo que o depósito não acha na caixa.
+        # Fica com a casa só o que nunca chegou à mesa.
         for perda in self:
             origem = perda.picking_id
             perda.charged_to_team = not (
-                origem and origem.fair_operation in ('receipt', 'return'))
+                origem and origem.fair_operation == 'receipt')
 
     @api.depends('qty', 'unit_cost')
     def _compute_value(self):
         for perda in self:
             perda.value = perda.qty * perda.unit_cost
 
+    # ------------------------------------------------------------------
+    # feira que voltou: as perdas são da casa (14/11/2026)
+    # ------------------------------------------------------------------
+    def _exigir_feira_aberta_para_a_praca(self, feiras):
+        """Depois do retorno, quem explica perda é a casa.
+
+        O dono, testando como gerente: "consegui editar as perdas. Isso não
+        faz sentido depois de fechado". A regra de acesso do supervisor olha a
+        EQUIPE, não o estado da feira -- e quem está escalado em outra feira
+        aberta continua com o papel, alcançando a que já voltou. A tranca é
+        aqui: quem não é da casa só mexe em perda de feira na rua.
+        """
+        if self.env.is_superuser() or self.env.user.has_group(
+                'liber_fairs.group_fair_user'):
+            return
+        fechadas = feiras.filtered(
+            lambda f: f.state not in ('planned', 'shipped'))
+        if fechadas:
+            raise UserError(_(
+                "%s has come home: its losses are explained by the house, "
+                "not by the team on site.", fechadas[0].display_name))
+
     @api.model_create_multi
     def create(self, vals_list):
+        self._exigir_feira_aberta_para_a_praca(self.env['event.fair'].browse(
+            [v.get('fair_id') for v in vals_list if v.get('fair_id')]))
         for vals in vals_list:
             if not vals.get('unit_cost') and vals.get('product_id'):
                 produto = self.env['product.product'].browse(
                     vals['product_id'])
+                # Custo por empresa no 19: o da empresa da feira.
+                feira = self.env['event.fair'].browse(vals.get('fair_id'))
+                if feira.company_id:
+                    produto = produto.with_company(feira.company_id)
                 vals['unit_cost'] = produto.standard_price
         return super().create(vals_list)
 
+    # O QUE A CONTAGEM DISSE NÃO SE REESCREVE (15/11/2026). A perda que nasceu
+    # de um movimento foi anunciada no histórico ("1 exemplar não veio") com
+    # título e quantidade. Trocar o livro dela depois era reescrever a
+    # conferência -- "louco", nas palavras do dono. Ela se EXPLICA (motivo,
+    # nota, quem paga); não se corrige. Perda lançada à mão continua livre.
+    TRAVADOS_NA_NOTIFICADA = ('product_id', 'qty', 'fair_id')
+
+    def _recusar_reescrever_notificada(self, vals):
+        if self.env.su:
+            return
+        for perda in self.filtered('picking_id'):
+            for campo in self.TRAVADOS_NA_NOTIFICADA:
+                if campo not in vals:
+                    continue
+                atual = perda[campo]
+                novo = vals[campo]
+                if (atual.id if hasattr(atual, 'id') else atual) != novo:
+                    raise UserError(_(
+                        "This loss came from %(mov)s and was already reported: "
+                        "its title and quantity are what the count found. "
+                        "Explain it with the reason and the note; if the "
+                        "count itself was wrong, record a new loss by hand.",
+                        mov=perda.picking_id.name))
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_notificada(self):
+        if self.env.su:
+            return
+        notificada = self.filtered('picking_id')[:1]
+        if notificada:
+            raise UserError(_(
+                "This loss came from %(mov)s and was already reported: it "
+                "cannot be deleted. Explain it with the reason instead.",
+                mov=notificada.picking_id.name))
+
     def write(self, vals):
+        self._exigir_feira_aberta_para_a_praca(self.fair_id)
+        self._recusar_reescrever_notificada(vals)
         res = super().write(vals)
         # Só na TROCA de motivo: é o momento em que a pergunta em aberto vira
         # resposta, e a resposta manda o exemplar para algum lugar.
         if 'reason' in vals:
-            self._baixar_do_transito()
+            # A gravação acima já passou pelo direito e pela regra de quem
+            # explicou (o supervisor só alcança as perdas do evento dele). A
+            # baixa é estoque, e estoque a praça grava em sudo -- ver
+            # event.fair._porteira_da_praca.
+            self.sudo()._baixar_do_transito()
         return res
 
     def _baixar_do_transito(self):

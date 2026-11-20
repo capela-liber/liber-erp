@@ -1,0 +1,343 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_copyright_contracts_author_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260619\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 21:55+0000\n"
+"PO-Revision-Date: 2026-11-06 21:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/account_payment.py:0
+msgid ""
+"%(partner)s cannot pay with royalties: only a beneficiary of a copyright "
+"contract in force at %(company)s can. Check that the contract is valid (not "
+"expired or cancelled) and that the customer is the beneficiary on its "
+"royalty line."
+msgstr "%(partner)s não pode pagar com direito autoral: só quem é favorecido de um contrato vigente na %(company)s pode. Confira se o contrato está válido (não vencido nem cancelado) e se o cliente é o favorecido na linha de royalty."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid ""
+"<em>Books bought at the author price and paid with royalties. They are "
+"deducted from the net, after the IRRF; what the net does not cover is "
+"carried to the next statement.</em>"
+msgstr "<em>Livros comprados a preço de autor e pagos com direito autoral. São descontados do líquido, depois do IRRF; o que o líquido não cobre passa para a próxima prestação de contas.</em>"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "<strong>Books bought (paid with royalties)</strong>"
+msgstr "<strong>Livros comprados (pagos com direito autoral)</strong>"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "<strong>Net to receive</strong>"
+msgstr "<strong>Líquido a receber</strong>"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_res_company__contract_purchase_account_id
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_res_config_settings__contract_purchase_account_id
+msgid ""
+"Account where the author's book purchases wait to be offset against their "
+"royalties. Debited by the payment, credited by the author's bill. Must allow"
+" reconciliation."
+msgstr "Conta onde as compras de livros do autor esperam a compensação com os direitos dele. Debitada pelo pagamento, creditada pela fatura do autor. Precisa permitir conciliação."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "Amount"
+msgstr "Valor"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_company__contract_author_pricelist_id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_config_settings__contract_author_pricelist_id
+msgid "Author Price List"
+msgstr "Lista de preço dos autores"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_edlab_contract__edlab_purchase_count
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.view_edlab_contract_form_author_purchase
+msgid "Author Purchases"
+msgstr "Compras do autor"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid "Author price list"
+msgstr "Lista de preço dos autores"
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/contract.py:0
+msgid "Author purchases - %s"
+msgstr "Compras do autor - %s"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:product.pricelist,name:liber_copyright_contracts_author_purchase.pricelist_authors
+msgid "Authors"
+msgstr "Autores"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_move_line__edlab_purchase_offset
+msgid "Book Purchases Offset"
+msgstr "Compensação de compras de livros"
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/contract.py:0
+msgid "Books bought, paid with royalties - %s"
+msgstr "Livros comprados, pagos com direito autoral - %s"
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/product_pricelist.py:0
+msgid "Buyer's own works"
+msgstr "Obras do próprio comprador"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_edlab_contract
+msgid "Copyright Contract"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid "Create journal and account"
+msgstr "Criar diário e conta"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "Date"
+msgstr "Data"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_move__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_payment__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_edlab_contract__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_product_pricelist__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_company__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_partner__display_name
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_move__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_move_line__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_payment__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_edlab_contract__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_product_pricelist__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_company__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_config_settings__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_partner__id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_sale_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "Invoice"
+msgstr "Fatura"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid "Journal"
+msgstr "Diário"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid ""
+"Journal an author uses to pay an invoice with royalties, and the account "
+"where the amount waits until the author's bill deducts it. Only "
+"beneficiaries of a contract in force can pay with it."
+msgstr "Diário com que o autor paga uma fatura com direito autoral, e a conta onde o valor espera até a fatura do autor descontá-lo. Só favorecidos de contrato vigente podem pagar com ele."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_account_move_line__edlab_purchase_offset
+msgid ""
+"Negative line of an author's royalty bill that deducts the books the author "
+"bought and paid with royalties."
+msgstr "Linha negativa da fatura de royalties do autor que desconta os livros que ele comprou e pagou com direito autoral."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid "Offset account"
+msgstr "Conta de compensação"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_product_pricelist_item__edlab_own_works_only
+msgid "Only the buyer's own works"
+msgstr "Só as obras do próprio comprador"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "Order"
+msgstr "Pedido"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_company__contract_purchase_journal_id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_config_settings__contract_purchase_journal_id
+msgid "Paid with Royalties Journal"
+msgstr "Diário Pago com direito autoral"
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/res_company.py:0
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid "Paid with royalties"
+msgstr "Pago com direito autoral"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_res_company__contract_purchase_journal_id
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_res_config_settings__contract_purchase_journal_id
+msgid ""
+"Payment journal of the invoices an author pays with royalties. Only a "
+"beneficiary of a contract in force may pay with it; the amount waits on the "
+"offset account until the author's bill deducts it."
+msgstr "Diário de pagamento das faturas que o autor paga com direito autoral. Só o favorecido de um contrato vigente pode usá-lo; o valor espera na conta de compensação até a fatura do autor descontá-lo."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_account_payment
+msgid "Payments"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_res_company__contract_author_pricelist_id
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_res_config_settings__contract_author_pricelist_id
+msgid ""
+"Price list suggested on the sales orders of authors (the contract's Author "
+"Purchases button). The \"Authors\" list shipped with the module charges the "
+"buyer's own works at 50% off and the rest of the catalogue at 30% off."
+msgstr "Lista de preço sugerida nos pedidos de venda de autores (botão Compras do autor do contrato). A lista \"Autores\" que vem com o módulo dá 50% nas obras do próprio comprador e 30% no resto do catálogo."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_product_pricelist
+msgid "Pricelist"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_company__contract_purchase_account_id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_res_config_settings__contract_purchase_account_id
+msgid "Royalties Offset Account"
+msgstr "Conta de compensação de direitos"
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/res_company.py:0
+msgid "Royalties to offset (author purchases)"
+msgstr "Direitos autorais a compensar (compras de autores)"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model,name:liber_copyright_contracts_author_purchase.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid ""
+"Suggested on the sales orders started from the contract's Author Purchases "
+"button. The \"Authors\" list shipped with the module: the buyer's own works "
+"at 50% off, the rest of the catalogue at 30% off."
+msgstr "Sugerida nos pedidos de venda abertos pelo botão Compras do autor do contrato. A lista \"Autores\" que vem com o módulo: 50% nas obras do próprio comprador, 30% no resto do catálogo."
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/account_payment.py:0
+msgid ""
+"The \"%s\" journal only receives customer payments: authors are paid through"
+" their royalty bill."
+msgstr "O diário \"%s\" só recebe pagamentos de clientes: o autor é pago pela fatura de royalties."
+
+#. module: liber_copyright_contracts_author_purchase
+#. odoo-python
+#: code:addons/liber_copyright_contracts_author_purchase/models/account_payment.py:0
+msgid "This customer"
+msgstr "Este cliente"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_product_pricelist_item__edlab_own_works_only
+msgid ""
+"This rule applies only to the works the buyer (or the heir who took over the"
+" contract line) holds under a copyright contract in force. Other books fall "
+"to the next rule."
+msgstr "Esta regra vale só para as obras que o comprador (ou o herdeiro que assumiu a linha do contrato) detém num contrato de direitos autorais vigente. Os outros livros caem na regra seguinte."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "To offset"
+msgstr "A compensar"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "Total"
+msgstr "Total"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "book purchases"
+msgstr "compras de livros"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_move__edlab_author_purchase
+#: model:ir.model.fields,field_description:liber_copyright_contracts_author_purchase.field_account_bank_statement_line__edlab_author_purchase
+msgid "Author Purchase"
+msgstr "Compra de autor"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_account_bank_statement_line__edlab_author_purchase
+#: model:ir.model.fields,help:liber_copyright_contracts_author_purchase.field_account_move__edlab_author_purchase
+msgid "Paid with royalties: the customer is an author who bought the house's books, deducted on their next royalty bill."
+msgstr "Paga com direito autoral: o cliente é um autor que comprou livros da casa, a abater na próxima fatura de direito autoral dele."
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.report_royalty_statement_author_purchase
+msgid "Book purchases still to offset (next statements)"
+msgstr "Compras a abater nas próximas prestações de contas"
+
+#. module: liber_copyright_contracts_author_purchase
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_author_purchase.res_config_settings_view_form_author_purchase
+msgid "Its discounts go by default on the lines of a customer invoice whose customer is an author in force (and on sales orders that use it). The \"Authors\" list shipped with the module: the buyer's own works at 50% off, the rest of the catalogue at 30% off."
+msgstr "Os descontos dela entram por padrão nas linhas da fatura de cliente cujo cliente é autor vigente (e nos pedidos de venda que a usarem). A lista \"Autores\" do módulo: obras do próprio comprador com 50% de desconto, o resto do catálogo com 30%."

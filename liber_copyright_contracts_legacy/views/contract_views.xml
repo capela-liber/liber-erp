@@ -19,6 +19,7 @@
                  oe_button_box never renders, as the tour screenshot showed. -->
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_legacy_sales" type="object" class="oe_stat_button"
+                        groups="liber_copyright_contracts.group_contract_manager"
                         icon="fa-history" invisible="not legacy_sale_count">
                     <field name="legacy_sale_count" widget="statinfo" string="Legacy Sales"/>
                 </button>

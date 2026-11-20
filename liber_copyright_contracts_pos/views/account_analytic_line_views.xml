@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Royalty Debts lists accruals and payments; PoS accruals are accruals. -->
+    <record id="liber_copyright_contracts_analytics.action_edlab_royalty_debts" model="ir.actions.act_window">
+        <field name="domain">['|', '|', ('edlab_source_move_line_id', '!=', False), ('edlab_source_pos_line_id', '!=', False), ('edlab_payment_cutoff_line_id', '!=', False)]</field>
+    </record>
+
+    <record id="view_royalty_debt_search_pos" model="ir.ui.view">
+        <field name="name">account.analytic.line.royalty.debt.search.pos</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="liber_copyright_contracts_analytics.view_royalty_debt_search"/>
+        <field name="arch" type="xml">
+            <filter name="accrued" position="attributes">
+                <attribute name="domain">['|', ('edlab_source_move_line_id', '!=', False), ('edlab_source_pos_line_id', '!=', False)]</attribute>
+            </filter>
+            <filter name="accrued" position="after">
+                <filter name="accrued_pos" string="Accrued at the PoS"
+                        domain="[('edlab_source_pos_line_id', '!=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

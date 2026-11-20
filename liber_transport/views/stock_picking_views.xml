@@ -5,6 +5,16 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
         <field name="arch" type="xml">
+            <!-- O BLOCO DE ENTREGA É DO INVENTÁRIO (14/11/2026). Transportadora,
+                 rastreio, peso, caixas e coleta leem `delivery.carrier` e
+                 `liber.transport.pickup.request`, que só o Inventário lê. Quem
+                 abre transferência sem esse papel (o supervisor e a
+                 atendente da feira, conferindo a carga na praça) levava
+                 "Erro de acesso" ao abrir a ficha. Sem o bloco, a ficha abre;
+                 com o papel, nada muda. -->
+            <xpath expr="//group[@name='carrier_data']" position="attributes">
+                <attribute name="groups">stock.group_stock_user</attribute>
+            </xpath>
             <xpath expr="//group[@name='carrier_data']" position="inside">
                 <field name="box_count"/>
                 <field name="pickup_request_date" invisible="not pickup_request_date"/>

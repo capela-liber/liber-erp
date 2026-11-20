@@ -329,3 +329,151 @@ msgstr "dos quais, licenciamento"
 #: code:addons/liber_copyright_contracts_licensing/models/res_partner.py:0
 msgid "variable"
 msgstr "variável"
+
+
+#. module: liber_copyright_contracts_licensing
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_licensing.view_move_list_license_locate
+msgid "Link to this contract"
+msgstr "Vincular a este contrato"
+
+#. module: liber_copyright_contracts_licensing
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_licensing.view_license_link_wizard_form
+msgid "Link"
+msgstr "Vincular"
+
+#. module: liber_copyright_contracts_licensing
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_licensing.view_license_link_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: liber_copyright_contracts_licensing
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_licensing.view_license_link_wizard_form
+msgid "Which work did each line license? The invoices keep their description and income account; they gain the contract, the work and the beneficiaries' analytic accounts. Paid invoices book the authors' shares right away."
+msgstr "Qual obra cada linha licenciou? As faturas mantêm a descrição e a conta de receita; ganham o contrato, a obra e as contas analíticas dos favorecidos. As pagas lançam a parte dos autores na hora."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Only Copyright Contract managers can link invoices to a contract."
+msgstr "Só gerentes de Contratos de Direitos Autorais podem vincular faturas a um contrato."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Locating licences needs Invoicing rights: without them only the invoices already linked to a contract are visible."
+msgstr "Localizar licenças exige o Faturamento: sem ele, só aparecem as faturas já vinculadas a um contrato."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Locate licences - %s"
+msgstr "Localizar licenças - %s"
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Invoice %(move)s already licenses contract %(contract)s."
+msgstr "A fatura %(move)s já é licença do contrato %(contract)s."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Only customer invoices can be licences (%s)."
+msgstr "Só fatura de cliente pode ser licença (%s)."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Invoice %(move)s sells goods (%(products)s): a book sale is not a licence."
+msgstr "A fatura %(move)s vende mercadoria (%(products)s): venda de livro não é licença."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "%(work)s is not a work of contract %(contract)s with an analytic account."
+msgstr "%(work)s não é obra do contrato %(contract)s com conta analítica."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "Linked as a licence of contract %s."
+msgstr "Vinculada como licença do contrato %s."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/contract.py:0
+msgid "%(n)s invoice(s) made outside the module linked as licences: %(moves)s."
+msgstr "%(n)s fatura(s) feita(s) fora do módulo vinculada(s) como licença: %(moves)s."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/models/account_move.py:0
+msgid "Open this list from the contract's Locate button."
+msgstr "Abra esta lista pelo botão Localizar do contrato."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/wizard/license_link_wizard.py:0
+msgid "Contract %s has no beneficiary with an analytic account yet: create the analytic accounts first."
+msgstr "O contrato %s ainda não tem favorecido com conta analítica: crie as contas analíticas primeiro."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/wizard/license_link_wizard.py:0
+msgid "The selected invoices have no product line."
+msgstr "As faturas escolhidas não têm linha de produto."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/wizard/license_link_wizard.py:0
+msgid "Link to contract %s"
+msgstr "Vincular ao contrato %s"
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/wizard/license_link_wizard.py:0
+msgid "Choose the licensed work on every line (%s left)."
+msgstr "Escolha a obra licenciada em todas as linhas (faltam %s)."
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/wizard/license_link_wizard.py:0
+msgid "Licences linked"
+msgstr "Licenças vinculadas"
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-python
+#: code:addons/liber_copyright_contracts_licensing/wizard/license_link_wizard.py:0
+msgid "%(n)s invoice(s) linked to contract %(contract)s; %(shares)s author share(s) booked from the paid ones."
+msgstr "%(n)s fatura(s) vinculada(s) ao contrato %(contract)s; %(shares)s parte(s) de autor lançada(s) das pagas."
+
+#. module: liber_copyright_contracts_licensing
+#: model:ir.model.fields,field_description:liber_copyright_contracts_licensing.field_edlab_license_link_wizard_line__move_id
+msgid "Invoice"
+msgstr "Fatura"
+
+#. module: liber_copyright_contracts_licensing
+#: model:ir.model.fields,field_description:liber_copyright_contracts_licensing.field_edlab_license_link_wizard_line__name
+msgid "Description"
+msgstr "Descrição"
+
+#. module: liber_copyright_contracts_licensing
+#: model:ir.model.fields,field_description:liber_copyright_contracts_licensing.field_edlab_license_link_wizard_line__move_line_id
+msgid "Invoice Line"
+msgstr "Linha da fatura"
+
+#. module: liber_copyright_contracts_licensing
+#: model:ir.model,name:liber_copyright_contracts_licensing.model_edlab_license_link_wizard
+msgid "Link licences made outside the module"
+msgstr "Vincular licenças feitas fora do módulo"
+
+#. module: liber_copyright_contracts_licensing
+#: model:ir.model,name:liber_copyright_contracts_licensing.model_edlab_license_link_wizard_line
+msgid "Line to link as a licence"
+msgstr "Linha a vincular como licença"
+
+#. module: liber_copyright_contracts_licensing
+#. odoo-javascript
+#: code:addons/liber_copyright_contracts_licensing/static/src/xml/locate_cog_menu.xml:0
+msgid "Locate licences made outside the module"
+msgstr "Localizar licenças feitas fora do módulo"

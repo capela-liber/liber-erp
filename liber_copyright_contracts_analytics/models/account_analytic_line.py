@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
+import logging
+
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+
+_logger = logging.getLogger(__name__)
 
 
 class AccountAnalyticLine(models.Model):
@@ -154,3 +158,49 @@ class AccountAnalyticLine(models.Model):
                 missing.write({column: account.id})
                 moved += len(missing)
         return moved
+
+    @api.model
+    def _edlab_purge_remessa_accruals(self):
+        """Delete royalty accruals booked from remessa notes.
+
+        Until 19.0.1.8.0 the engine took remessa notes (consignment, bonus,
+        fair shipment -- auto-paid out_invoices) for sales. This removes what
+        they booked. An entry already covered by the beneficiary's payment
+        cutoff is NOT deleted: the cutoff settled it, so removing it alone
+        would leave the account owing the author money back. Those are kept
+        and returned for a human to look at (none in prod on 17/11/2026).
+
+        Returns ``(removed, kept)``: a count and the kept recordset.
+        """
+        if "is_remessa" not in self.env["account.journal"]._fields:
+            # Say it: a silent 0 here once passed for "nothing to purge" in
+            # prod while 140 entries sat there (registry not fully loaded).
+            _logger.warning(
+                "Royalties: no remessa journal in the registry (is "
+                "liber_nfe_remessa loaded?); remessa accruals NOT purged.")
+            return 0, self.browse()
+        lines = self.sudo().search([
+            ("edlab_source_move_line_id.move_id.journal_id.is_remessa", "=", True),
+        ])
+        if not lines:
+            return 0, self.browse()
+        royalties = self.env["edlab.contract.royalty.line"].sudo().search([
+            ("analytic_account_id", "in", lines.account_id.ids),
+        ])
+        cutoff_by_account = {}
+        for royalty in royalties:
+            cutoff_by_account[royalty.analytic_account_id.id] = royalty.last_payment_date
+        kept = lines.filtered(
+            lambda l: cutoff_by_account.get(l.account_id.id)
+            and l.date <= cutoff_by_account[l.account_id.id])
+        to_remove = lines - kept
+        removed = len(to_remove)
+        accounts = to_remove.account_id  # read before the lines are gone
+        to_remove.unlink()
+        # The intercompany layer keeps a draft accumulator of cross-company
+        # accruals; it is a full recompute, so re-run it on what changed.
+        touched = royalties.filtered(
+            lambda r: r.analytic_account_id in accounts)
+        if touched and hasattr(touched, "_edlab_sync_interco_charge"):
+            touched._edlab_sync_interco_charge()
+        return removed, kept

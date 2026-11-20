@@ -1834,6 +1834,20 @@ class OlistOrderLine(models.Model):
     # pedido só sabe o total (com frete). Valor aqui é mercadoria, sem frete.
     canal = fields.Char(related='order_id.canal', store=True,
                         string="Canal no Olist")
+    # Quem comprou, na linha (11/11/2026): o clique na barra do gráfico abre
+    # a lista das linhas, e a pergunta ali é "quem levou o quê". O Olist dá o
+    # nome no pedido; a linha o carrega para poder AGRUPAR por ele. É o nome
+    # como o Olist escreveu, não o contato do Odoo: o `partner_id` só existe
+    # depois do despacho, e o Relatório mostra a venda antes disso.
+    cliente = fields.Char(related='order_id.cliente_nome', store=True,
+                          string="Cliente", index=True)
+    # A categoria da ficha (selo, coleção), para o Relatório agrupar por ela
+    # (dono, 11/11/2026). Vem do produto CASADO: linha sem produto — ISBN que
+    # não casou — cai em "Nenhum", e esse grupo é o tamanho do casamento que
+    # falta fazer, não um erro do relatório.
+    categoria_id = fields.Many2one(
+        related='product_id.categ_id', store=True, index='btree_not_null',
+        string="Categoria do produto")
     valor_total = fields.Float(
         "Valor bruto", compute='_compute_valores', store=True,
         help="Quantidade × valor unitário da linha, antes do desconto — "

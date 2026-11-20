@@ -44,6 +44,13 @@ class TestTourEquipe(HttpCase):
             self.env['stock.quant']._update_available_quantity(
                 livro, armazem.lot_stock_id, 60)
 
+        # Um aplicativo da casa, aberto a todo usuário interno (como
+        # Contatos ou Painéis): a home da praça não pode mostrá-lo.
+        acao = self.env['ir.actions.client'].create(
+            {'name': 'App da casa', 'tag': 'reload'})
+        self.env['ir.ui.menu'].create(
+            {'name': 'App da casa', 'action': 'ir.actions.client,%d' % acao.id})
+
         fair = self.env['event.fair'].create({
             'name': 'Feira dos Dois Perfis',
             'date_start': hoje,
@@ -87,7 +94,7 @@ class TestTourEquipe(HttpCase):
         saida.button_validate()
         return fair, equipe
 
-    def test_a_operadora_recebe_sozinha(self):
+    def test_a_atendente_so_tem_o_balcao(self):
         self._palco()
         self.start_tour('/odoo', 'fair_operator_tour', login='tour_operator')
 

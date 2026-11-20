@@ -19,12 +19,19 @@
                          diz o que falta preencher. -->
                     <button name="action_replenish" type="object"
                             string="Send a replenishment" class="btn-secondary"
-                            invisible="state == 'closed'"
+                            invisible="state == 'closed' or is_last_day"
                             help="Sends what the count says ran out. Raises the fair grid and ships the difference to the same table."/>
+                    <field name="is_last_day" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <!-- Sem string=: o rótulo vem do campo, já traduzido. -->
+                        <button name="action_view_replenishments" type="object"
+                                class="oe_stat_button" icon="fa-refresh"
+                                invisible="replenish_count == 0">
+                            <field name="replenish_count" widget="statinfo"/>
+                        </button>
                         <button name="action_view_in_transit" type="object"
                                 class="oe_stat_button" icon="fa-truck"
                                 invisible="in_transit_count == 0">
@@ -67,7 +74,8 @@
                             <field name="qty_in_transit" readonly="1"
                                    optional="show"/>
                             <field name="qty_replenish" class="o_fair_input"
-                                   readonly="parent.state == 'closed'"/>
+                                   readonly="parent.state == 'closed'"
+                                   column_invisible="parent.is_last_day"/>
                         </list>
                     </field>
                     <field name="note" placeholder="What happened today..."/>

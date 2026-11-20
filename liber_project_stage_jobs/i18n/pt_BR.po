@@ -191,6 +191,18 @@ msgid ""
 msgstr "A tarefa não tem Prazo final, então os jobs contam de hoje. Defina o Prazo final e as atividades intocadas vão para as suas datas."
 
 #. module: liber_project_stage_jobs
+#. odoo-python
+#: code:addons/liber_project_stage_jobs/models/project_task.py:0
+msgid ""
+"The deadline is %(left)s days away, but column %(column)s plans %(period)s "
+"days of production: %(count)s of these jobs were due before the task entered"
+" the column and start late."
+msgstr ""
+"O Prazo final está a %(left)s dias, mas a coluna %(column)s prevê "
+"%(period)s dias de produção: %(count)s destes jobs venciam antes de o card "
+"entrar na coluna e já nascem atrasados."
+
+#. module: liber_project_stage_jobs
 #: model:ir.model.fields,field_description:liber_project_stage_jobs.field_mail_activity__stage_job_pristine
 msgid "Untouched since scheduled"
 msgstr "Intocada desde o agendamento"

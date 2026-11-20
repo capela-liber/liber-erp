@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_nfce" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.nfce</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_payment_section']" position="before">
+                <block title="Cupom fiscal" id="pos_nfce_section">
+                    <setting string="NFC-e"
+                             help="Cada venda paga sai com NFC-e (modelo 65) pela Focus NFe, na hora. Exige o CSC da empresa cadastrado na Focus.">
+                        <field name="pos_nfce_enabled"/>
+                        <div class="mt8" invisible="not pos_nfce_enabled">
+                            <label for="pos_nfce_operacao_id" string="Operação"/>
+                            <field name="pos_nfce_operacao_id"
+                                   required="pos_nfce_enabled"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_payment_method_view_form_nfce" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.nfce</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <field name="journal_id" position="after">
+                <field name="nfce_forma_pagamento"
+                       placeholder="Dinheiro se conta gaveta; crédito nos outros"/>
+            </field>
+        </field>
+    </record>
+</odoo>

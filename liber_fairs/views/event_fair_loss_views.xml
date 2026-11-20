@@ -6,10 +6,13 @@
         <field name="arch" type="xml">
             <list string="Fair Losses" editable="bottom"
                   decoration-danger="to_explain">
-                <field name="fair_id"/>
+                <!-- Travados na perda que nasceu de um movimento: ela se
+                     explica pelo motivo, não se reescreve (15/11/2026). -->
+                <field name="fair_id" readonly="picking_id"/>
                 <field name="date"/>
-                <field name="product_id"/>
-                <field name="qty" sum="Copies"/>
+                <field name="fair_product_ids" column_invisible="1"/>
+                <field name="product_id" readonly="picking_id"/>
+                <field name="qty" sum="Copies" readonly="picking_id"/>
                 <field name="to_explain" column_invisible="1"/>
                 <!-- SEM widget de crachá: é aqui que a pergunta vira
                      resposta, e crachá não se edita na lista. A linha em

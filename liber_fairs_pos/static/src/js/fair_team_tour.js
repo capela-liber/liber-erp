@@ -16,43 +16,27 @@ registry.category("web_tour.tours").add("fair_operator_tour", {
     url: "/odoo",
     steps: () => [
         {
-            trigger: ".o_app[data-menu-xmlid='liber_fairs.menu_fairs_root']",
-            content: "A atendente tem o aplicativo Eventos: é por ele que ela chega à carga",
+            // A HOME DA ATENDENTE é o balcão (14/11/2026, pedido do dono: "a
+            // atendente nem deveria ver o ícone Eventos, somente o Ponto de
+            // Venda"). Nem o Eventos, nem o app aberto da casa. Positivo e
+            // negativo no mesmo gatilho, para o "não" não passar com a home
+            // ainda vazia.
+            trigger: "body:has(.o_app[data-menu-xmlid='point_of_sale.menu_point_root']):not(:has(.o_app[data-menu-xmlid='liber_fairs.menu_fairs_root'])):not(:has(.o_app:contains('App da casa')))",
+            content: "Na home da atendente, o Ponto de Venda e mais nada da feira",
+        },
+        {
+            trigger: ".o_app[data-menu-xmlid='point_of_sale.menu_point_root']",
+            content: "Ela entra pelo balcão",
             run: "click",
         },
         {
-            // O QUE ELA NÃO VÊ, e é metade do desenho: nem as perdas, nem os
-            // modelos de grade, nem a lista de eventos da casa. Ela recebe a
-            // carga e vende; o resto não é dela.
-            trigger: ".o_menu_sections:not(:has(a:contains('Perdas')))",
-            content: "Perdas não é assunto de quem opera o balcão",
+            // Só o caixa dela, entre os caixas da casa.
+            trigger: ".o_kanban_record:contains('Operadora da Praça')",
+            content: "O caixa dela está lá",
         },
         {
-            trigger: ".o_menu_sections:not(:has(a:contains('Modelos de grade')))",
-            content: "Nem os modelos, que são do planejamento",
-        },
-        {
-            trigger: ".o_menu_sections a:contains('Recebimentos')",
-            content: "O que ela tem é a chegada da carga",
-            run: "click",
-        },
-        {
-            trigger: ".o_list_view .o_data_row",
-            content: "A carga da feira dela está esperando conferência",
-        },
-        {
-            trigger: "thead .o_list_record_selector input",
-            content: "Marcar o que chegou",
-            run: "click",
-        },
-        {
-            trigger: "button[name='action_fair_check']",
-            content: "Sozinha na praça, ela confere e pronto",
-            run: "click",
-        },
-        {
-            trigger: ".o_list_view:not(:has(.o_data_cell:contains('Feira dos Dois Perfis')))",
-            content: "A carga saiu da fila de conferência",
+            trigger: ".o_kanban_view:not(:has(.o_kanban_record:contains('Gerente da Praça')))",
+            content: "O do supervisor, não",
         },
     ],
 });
@@ -61,6 +45,14 @@ registry.category("web_tour.tours").add("fair_lead_tour", {
     url: "/odoo",
     steps: () => [
         {
+            // A HOME DA PRAÇA (14/11/2026): o app aberto a todo usuário
+            // interno, criado pelo teste, não aparece para quem só trabalha
+            // a feira. Positivo e negativo no mesmo gatilho, para o "não"
+            // não passar com a home ainda vazia.
+            trigger: "body:has(.o_app[data-menu-xmlid='liber_fairs.menu_fairs_root']):not(:has(.o_app:contains('App da casa')))",
+            content: "Na home, só os aplicativos da praça",
+        },
+        {
             trigger: ".o_app[data-menu-xmlid='liber_fairs.menu_fairs_root']",
             content: "O supervisor entra pelo mesmo aplicativo",
             run: "click",
@@ -68,6 +60,48 @@ registry.category("web_tour.tours").add("fair_lead_tour", {
         {
             trigger: ".o_menu_sections a:contains('Perdas')",
             content: "Ele vê as perdas: é ele que sabe o que sumiu da mesa",
+        },
+        {
+            trigger: ".o_menu_sections a:contains('Recebimentos')",
+            content: "A carga chegou: conferir é dele",
+            run: "click",
+        },
+        {
+            // A FICHA DA CHEGADA (14/11/2026). O gerente de teste no dev
+            // clicou na linha e levou "Erro de acesso": o bloco de entrega da
+            // ficha do núcleo lia transportadora e coleta. Agora a chegada
+            // abre numa ficha própria, só de leitura.
+            trigger: ".o_list_view .o_data_row .o_data_cell:contains('Feira dos Dois Perfis')",
+            content: "Abrir a ficha da chegada",
+            run: "click",
+        },
+        {
+            trigger: ".o_form_view .o_form_sheet",
+            content: "A ficha abre, sem erro de acesso",
+        },
+        {
+            trigger: ".o_form_view:not(:has(.o_field_widget[name='user_id'])):not(:has(button[name='action_cancel']))",
+            content: "Nada de responsável nem de cancelar a carga",
+        },
+        {
+            // Na ficha se CONTA: o botão abre a conferência título a título,
+            // já preenchida com o que foi enviado.
+            trigger: ".o_form_view .o_form_statusbar button[name='action_open_fair_check']",
+            content: "Abrir a conferência",
+            run: "click",
+        },
+        {
+            trigger: ".modal .o_list_renderer td.o_fair_input",
+            content: "A coluna Chegou, para corrigir o que faltar",
+        },
+        {
+            trigger: ".modal footer button[name='action_confirm']",
+            content: "Chegou tudo: confirmar",
+            run: "click",
+        },
+        {
+            trigger: ".o_form_view .o_statusbar_status button.o_arrow_button_current[data-value='done']",
+            content: "A chegada está concluída",
         },
         {
             // O planejamento não é dele. O evento foi montado antes de ele

@@ -12,6 +12,7 @@ HTTP call but the three seams that make the pilot honest -
    keeps the raw exchange on the record.
 """
 import json
+from datetime import timedelta
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
@@ -371,3 +372,130 @@ class TestCloneNaoEscreve(TransactionCase):
         self._neutraliza('false')
         self.account.read_only = False
         self.assertFalse(self.account.read_only)
+
+
+@tagged('post_install', '-at_install')
+class TestPushDuasContas(TransactionCase):
+    """O cron serve as contas em fila; a que termina não pode voltar ao começo.
+
+    Prod, 18/11/2026: a EdLab Press (primeira por nome) varria o catálogo,
+    zerava o cursor e, na passada seguinte do MESMO job, recomeçava do início
+    e tomava o ciclo inteiro outra vez. A N1-Site, segunda, só via as sobras:
+    14 de 220 livros em 48 h. E cada conta declarava só a própria fila, então
+    o "quanto falta" do job era de quem tinha falado por último.
+    """
+
+    POR_PASSADA = 2
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env['olist.account'].search([]).write({'active': False})
+        cls.cron = cls.env.ref('liber_olist.cron_olist_push_stock')
+        cls.empresa_a = cls.env.company
+        cls.empresa_b = cls.env['res.company'].create({'name': "Selo B"})
+        cls.env.user.company_ids |= cls.empresa_b
+        # A ordem do cron é por nome: a "A" vem primeiro, como a EdLab Press.
+        cls.conta_a = cls.env['olist.account'].create({
+            'name': "A primeira", 'company_id': cls.empresa_a.id,
+            'token': "TOKEN-A", 'read_only': False})
+        cls.conta_b = cls.env['olist.account'].create({
+            'name': "B segunda", 'company_id': cls.empresa_b.id,
+            'token': "TOKEN-B", 'read_only': False})
+        Template = cls.env['product.template']
+        cls.livros_a = Template.create([{
+            'name': "Livro A%s" % i, 'is_storable': True} for i in range(3)])
+        cls.livros_b = Template.create([{
+            'name': "Livro B%s" % i, 'is_storable': True} for i in range(2)])
+        for i, livro in enumerate(cls.livros_a):
+            livro.with_company(cls.empresa_a).olist_produto_id = 'A%s' % i
+        for i, livro in enumerate(cls.livros_b):
+            livro.with_company(cls.empresa_b).olist_produto_id = 'B%s' % i
+
+    def setUp(self):
+        super().setUp()
+        self.enviados = []           # (conta, produto), na ordem do envio
+        self.declarado = []          # cada `restantes` dito ao executor
+
+    def _passada(self, livros=POR_PASSADA):
+        """Uma re-execução do job: o cron inteiro, com tempo para N livros."""
+        saldo = {'n': livros}
+
+        def grava_ja(processados=0, restantes=None):
+            saldo['n'] -= processados
+            if restantes is not None:
+                self.declarado.append(restantes)
+            return 9999.0 if saldo['n'] > 0 else 0.0
+
+        def envia(produto, conta):
+            self.enviados.append((conta.id, produto.id))
+            return 'OK', ''
+
+        Account = type(self.env['olist.account'])
+        Template = type(self.env['product.template'])
+        with patch.object(Account, '_grava_ja', side_effect=grava_ja), \
+             patch.object(Template, '_push_stock_to_olist', autospec=True,
+                          side_effect=envia):
+            self.env['olist.account'].with_context(
+                cron_id=self.cron.id).cron_push_stock()
+        return self.declarado[-1]
+
+    def _rodada(self, limite=10):
+        """Re-executa até o job se dar por concluído (remaining 0)."""
+        for _ in range(limite):
+            if self._passada() == 0:
+                return
+        self.fail("a rodada não terminou em %s passadas" % limite)
+
+    def _de(self, conta):
+        return [p for c, p in self.enviados if c == conta.id]
+
+    def test_a_segunda_conta_recebe_o_tempo_quando_a_primeira_termina(self):
+        self._rodada()
+        self.assertEqual(sorted(self._de(self.conta_b)), self.livros_b.ids,
+                         "a segunda conta não subiu o catálogo dela")
+        self.assertEqual(sorted(self._de(self.conta_a)), self.livros_a.ids,
+                         "a primeira conta recomeçou dentro da mesma rodada "
+                         "e tomou o tempo da segunda")
+
+    def test_o_que_falta_e_a_soma_das_contas(self):
+        # Duas passadas de dois livros: a A (3) terminou e a B (2) subiu um.
+        # O executor tem de ouvir "falta 1", não o zero de quem acabou.
+        self._passada()
+        restante = self._passada()
+        self.assertEqual(restante, 1,
+                         "o job declarou só a fila de uma conta")
+
+    def test_quem_terminou_nao_recomeca_na_mesma_rodada(self):
+        self._rodada()
+        self.enviados.clear()
+        self.assertEqual(self._passada(livros=99), 0)
+        self.assertFalse(self.enviados,
+                         "conta quite com a rodada voltou a subir tudo")
+
+    def test_a_noite_seguinte_varre_de_novo(self):
+        self._rodada()
+        self.enviados.clear()
+        # O executor só move o nextcall quando o job termina de vez.
+        self.cron.nextcall = self.cron.nextcall + timedelta(days=1)
+        self._passada(livros=99)
+        self.assertEqual(len(self.enviados),
+                         len(self.livros_a) + len(self.livros_b),
+                         "a noite seguinte não recomeçou o catálogo")
+
+    def test_fora_do_cron_nada_esta_varrido(self):
+        self._rodada()
+        self.assertTrue(self.conta_a.with_context(
+            cron_id=self.cron.id)._varreu_nesta_rodada())
+        self.assertFalse(self.conta_a._varreu_nesta_rodada(),
+                         "fora do cron a marca da rodada não vale nada")
+
+    def test_conta_somente_leitura_nao_prende_a_rodada(self):
+        # Caso de erro: a conta que levanta (aqui, só-leitura) não sobe nada,
+        # e se entrasse na soma o job re-executaria para sempre.
+        self.conta_b.read_only = True
+        with self.assertLogs('odoo.addons.liber_olist.models.olist_account',
+                             level='ERROR'):
+            self._rodada()
+        self.assertFalse(self._de(self.conta_b))
+        self.assertEqual(self.declarado[-1], 0)

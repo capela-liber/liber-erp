@@ -37,6 +37,18 @@ contratante (dona do contrato); EL = a editora irmã que também vende a obra.
     IRRF e aparece na prestação de contas em seção própria "licensing". Não há
     perna intercompany: a licença é sempre da empresa dona do contrato.
 
+## Compra de livros pelo autor (encontro de contas)
+
+7c. **HE**: vende ao autor (ou ao herdeiro na linha do contrato) por pedido de
+    venda com a lista **Autores**: obras do próprio comprador a 50%, catálogo
+    a 30% — a regra das obras próprias só vale com contrato **vigente**.
+7d. **HE**: registra o pagamento da fatura com o diário **Pago com direito
+    autoral** (só aceito para favorecido de contrato vigente) → a fatura fica
+    paga e o valor espera na conta "Direitos autorais a compensar".
+7e. No evento 14, a bill do autor ganha, **depois do IRRF** (que incide sobre
+    o bruto), a linha negativa "Livros comprados", até o líquido; o resto
+    espera a próxima bill. Lançar a bill concilia a conta de compensação.
+
 ## Booking (o coração)
 
 8. **HE**: roda **Fill Royalty Lines** no contrato → cada venda paga
