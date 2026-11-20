@@ -11,7 +11,7 @@ veja `SUPPORT.md` para onde perguntar.
 
 ## Ver funcionando
 
-A vitrine em **[liber.edlab.press](https://liber.edlab.press)** roda estes 57 módulos
+A vitrine em **[liber.edlab.press](https://liber.edlab.press)** roda estes 63 módulos
 com dados de demonstração. O menu **Demo** explica como entrar com a conta de
 demonstração, que vê tudo e **não grava nada**. Lá dentro:
 
@@ -56,6 +56,9 @@ uma issue por frente e uma "visão geral" por período.
 | `liber_copyright_contracts_legacy` | Vendas anteriores ao sistema entram nas faixas e nos royalties, corrigidas por índice de preço |
 | `liber_copyright_contracts_support` | Missões escrevem aos autores de um conjunto de contratos, e cada resposta vira chamado |
 | `liber_copyright_contracts_licensing` | A licença de reprodução faturada pelo contrato, com a parte do autor lançada como royalty |
+| `liber_copyright_contracts_author_purchase` | O autor compra livros com o preço de autor e paga com o direito autoral, compensado na fatura |
+| `liber_copyright_contracts_pos` | A venda de balcão do Ponto de Venda gera direito autoral, como a fatura gera |
+| `liber_copyright_contracts_pos_intercompany` | A venda de balcão da empresa irmã entra na cobrança entre empresas |
 
 ### Feiras
 
@@ -75,6 +78,8 @@ e volta incompleto — e o que não volta ganha nome.
 |---|---|
 | `liber_nfe_xml` | Painel de NF-e a partir do XML importado (**não emite** — só importa) |
 | `liber_nfe_focus` | Emissão de NF-e modelo 55 pela API da FocusNFe, a partir da fatura |
+| `liber_pos_nfce` | Cupom fiscal (NFC-e) na venda paga do Ponto de Venda, pela FocusNFe; o recibo é o cupom |
+| `liber_nfse_focus` | Nota de serviço (NFS-e municipal) pela FocusNFe, a partir da fatura de serviço |
 | `liber_nfe_remessa` | Documentos fiscais que não geram cobrança (simples remessa) |
 | `liber_nfe_picking` | A logística vê a DANFE no próprio movimento, sem abrir o Faturamento |
 | `liber_in_payment` | O estado "Em pagamento" da fatura, que só o Enterprise tinha |
@@ -151,6 +156,7 @@ são do administrador, e o Odoo é o porteiro de quem baixa o quê.
 | `liber_knowledge` | O app Manual: os manuais do Liber dentro do Odoo, num wiki editável (sobre o `document_page` da OCA) |
 | `liber_training` | O tile Treinamento, que leva todo usuário aos cursos em vídeo |
 | `liber_roles` | Perfis por função da casa, e o Visitante, que vê tudo sem gravar |
+| `liber_sign` | A assinatura eletrônica (sobre o `sign_oca` da OCA) entregue ao perfil Jurídico |
 | `liber_site` | Site de apresentação servido em `/liber`, com os manuais em `/liber/docs/` |
 
 Cada módulo traz o próprio manual na tela **Aplicativos → Module Info** do Odoo,
@@ -158,7 +164,7 @@ no app **Manual** e no site.
 
 ## Dependências
 
-Além do Odoo 19 Community, quatro módulos pedem código da
+Além do Odoo 19 Community, cinco módulos pedem código da
 [OCA](https://github.com/OCA), que não está neste repositório:
 
 | Módulo da OCA | Repositório | Quem usa |
@@ -166,6 +172,7 @@ Além do Odoo 19 Community, quatro módulos pedem código da
 | `account_reconcile_oca` | OCA/account-reconcile | `liber_aged_receivable` |
 | `account_invoice_inter_company` | OCA/multi-company | `liber_intercompany_mirror` |
 | `document_page`, `document_page_access_group` | OCA/knowledge | `liber_knowledge` |
+| `sign_oca` | OCA/sign | `liber_sign` |
 
 ## Instalação
 
