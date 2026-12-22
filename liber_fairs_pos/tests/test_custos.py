@@ -222,7 +222,7 @@ class TestCustosDoEvento(TestCaixaDaFeira):
         dia.line_ids.qty_counted = dia.line_ids.qty_expected
         dia.action_close()
 
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self.assertFalse(marta.bill_id,
                          "Antes de o depósito conferir, nada de conta: livro "
                          "ainda pode sumir na volta")
@@ -282,7 +282,7 @@ class TestCustosDoEvento(TestCaixaDaFeira):
         dia.action_fill()
         dia.line_ids.qty_counted = dia.line_ids.qty_expected
         dia.action_close()
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self._conferir_no_deposito(fair.with_context(lang='en_US'))
         self.assertFalse(marta.bill_id)
         self.assertTrue(any(

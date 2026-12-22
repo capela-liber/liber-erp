@@ -9,6 +9,7 @@ from . import event_fair_cashier
 from . import event_fair
 from . import event_fair_day
 from . import res_groups
+from . import res_users
 from . import ir_ui_menu
 from . import account_move
 from . import res_company

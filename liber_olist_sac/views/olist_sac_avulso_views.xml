@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_olist_sac_avulso_list" model="ir.ui.view">
+        <field name="name">olist.sac.avulso.list</field>
+        <field name="model">olist.sac.avulso</field>
+        <field name="arch" type="xml">
+            <list string="E-mails sem pedido" create="0"
+                  decoration-muted="state != 'novo'"
+                  decoration-bf="state == 'novo'">
+                <header>
+                    <button name="action_dar_baixa" type="object"
+                            string="Dar baixa"
+                            help="Atendidos sem precisar de pedido: saem da fila."/>
+                </header>
+                <field name="create_date" string="Chegou em"/>
+                <field name="email_from"/>
+                <field name="name"/>
+                <field name="account_id" optional="show"/>
+                <field name="order_id" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'novo'"
+                       decoration-success="state in ('vinculado', 'baixado')"/>
+                <field name="baixa_por" optional="hide"/>
+                <field name="company_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_olist_sac_avulso_form" model="ir.ui.view">
+        <field name="name">olist.sac.avulso.form</field>
+        <field name="model">olist.sac.avulso</field>
+        <field name="arch" type="xml">
+            <form string="E-mail sem pedido" create="0">
+                <header>
+                    <button name="action_vincular" type="object"
+                            string="Vincular ao pedido" class="btn-primary"
+                            invisible="state != 'novo'"
+                            help="Leva a conversa inteira para o histórico do pedido escolhido."/>
+                    <button name="action_dar_baixa" type="object"
+                            string="Dar baixa" invisible="state != 'novo'"
+                            help="Atendido sem precisar de pedido (uma pergunta respondida, por exemplo). Responder daqui pelo Enviar mensagem já dá a baixa."/>
+                    <button name="action_descartar" type="object"
+                            string="Descartar" invisible="state != 'novo'"
+                            help="Spam, propaganda, engano: some da fila sem apagar."/>
+                    <button name="action_reabrir" type="object"
+                            string="Reabrir" invisible="state not in ('descartado', 'baixado')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="novo,vinculado,baixado"/>
+                </header>
+                <sheet>
+                    <div class="text-muted small mb-2" invisible="state != 'novo'">
+                        O SAC não achou de que pedido este e-mail fala: o assunto
+                        não cita um número de pedido, e o remetente não é o
+                        e-mail de nenhum comprador. Leia a conversa ao lado,
+                        escolha o pedido e clique em Vincular. Se não precisa de
+                        pedido, responda pelo "Enviar mensagem" (a resposta já
+                        dá a baixa) ou clique em Dar baixa.
+                    </div>
+                    <div class="text-muted small mb-2" invisible="state != 'baixado'">
+                        Baixa dada por <field name="baixa_por" class="d-inline" readonly="1"/>
+                        em <field name="baixa_em" class="d-inline" readonly="1"/>.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="email_from" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="account_id" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="order_id"
+                                   readonly="state != 'novo'"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_olist_sac_avulso_search" model="ir.ui.view">
+        <field name="name">olist.sac.avulso.search</field>
+        <field name="model">olist.sac.avulso</field>
+        <field name="arch" type="xml">
+            <search string="E-mails sem pedido">
+                <field name="email_from"/>
+                <field name="name"/>
+                <filter name="f_novo" string="Por vincular"
+                        domain="[('state', '=', 'novo')]"/>
+                <filter name="f_vinculado" string="Vinculados"
+                        domain="[('state', '=', 'vinculado')]"/>
+                <filter name="f_baixado" string="Baixados"
+                        domain="[('state', '=', 'baixado')]"/>
+                <filter name="f_descartado" string="Descartados"
+                        domain="[('state', '=', 'descartado')]"/>
+                <group>
+                    <filter name="g_conta" string="Conta"
+                            context="{'group_by': 'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_olist_sac_avulso" model="ir.actions.act_window">
+        <field name="name">E-mails sem pedido</field>
+        <field name="res_model">olist.sac.avulso</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_f_novo': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nenhum e-mail por vincular</p>
+            <p>Todo e-mail do SAC que cita o número do pedido, ou que vem do
+               e-mail do comprador, vai direto para o pedido. Aqui ficam só os
+               que o sistema não soube ligar a pedido nenhum.</p>
+        </field>
+    </record>
+</odoo>

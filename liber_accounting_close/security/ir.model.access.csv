@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_accounting_close_readonly,accounting.close.readonly,model_liber_accounting_close,account.group_account_readonly,1,0,0,0
+access_accounting_close_manager,accounting.close.manager,model_liber_accounting_close,account.group_account_manager,1,1,1,1
+access_accounting_close_check_readonly,accounting.close.check.readonly,model_liber_accounting_close_check,account.group_account_readonly,1,0,0,0
+access_accounting_close_check_manager,accounting.close.check.manager,model_liber_accounting_close_check,account.group_account_manager,1,1,1,1
+access_accounting_close_item_readonly,accounting.close.item.readonly,model_liber_accounting_close_check_item,account.group_account_readonly,1,0,0,0
+access_accounting_close_item_manager,accounting.close.item.manager,model_liber_accounting_close_check_item,account.group_account_manager,1,1,1,1

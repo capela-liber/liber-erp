@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_accounting_close_form" model="ir.ui.view">
+        <field name="name">liber.accounting.close.form</field>
+        <field name="model">liber.accounting.close</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_run_checks" type="object"
+                            string="Check the month" class="oe_highlight o_close_check"
+                            invisible="state == 'sent'"/>
+                    <button name="action_build_package" type="object"
+                            string="Build the package" class="o_close_build"
+                            invisible="state == 'sent'"/>
+                    <button name="action_send" type="object"
+                            string="Send to the accountant" class="oe_highlight o_close_send"
+                            invisible="state == 'sent' or not package"
+                            confirm="Send this package to the accountant?"/>
+                    <button name="action_download_package" type="object"
+                            string="Download the package"
+                            class="o_close_download" icon="fa-download"
+                            invisible="not package"/>
+                    <button name="action_new_version" type="object"
+                            string="New version" class="o_close_new_version"
+                            invisible="state != 'sent'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,checked,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" options="{'no_create': True}"
+                                   readonly="state == 'sent'"/>
+                            <field name="date_from" readonly="state == 'sent'"/>
+                            <field name="date_to" readonly="state == 'sent'"/>
+                        </group>
+                        <group>
+                            <field name="version"/>
+                            <field name="checked_on"/>
+                            <field name="blocking_count"/>
+                            <field name="warning_count"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="blocking_count == 0">
+                        <span>The month does not close yet: what is listed below as blocking has to be settled first. Sending is still possible — but now you know.</span>
+                    </div>
+                    <notebook>
+                        <page string="Checks" name="checks">
+                            <field name="check_ids" nolabel="1" readonly="1">
+                                <!-- As larguras não são enfeite: sem elas o
+                                     Detalhe, que é texto longo, come a linha
+                                     toda e o NOME da conferência sai cortado
+                                     em "Lançamento...", justo a coluna que
+                                     diz o que se está olhando. -->
+                                <list decoration-danger="level == 'block'"
+                                      decoration-warning="level == 'warn'"
+                                      decoration-muted="level == 'ok'">
+                                    <field name="name" width="270"/>
+                                    <field name="level" width="110"/>
+                                    <field name="count" width="70"/>
+                                    <field name="detail"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="name" readonly="1"/>
+                                        <field name="level" readonly="1"/>
+                                        <field name="count" readonly="1"/>
+                                        <field name="detail" readonly="1"/>
+                                    </group>
+                                    <field name="item_ids" readonly="1">
+                                        <list>
+                                            <field name="document"/>
+                                            <field name="detail"/>
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Package" name="package">
+                            <group>
+                                <field name="package" filename="package_name"
+                                       readonly="1"/>
+                                <field name="package_name" invisible="1"/>
+                            </group>
+                            <field name="summary" nolabel="1" readonly="1"
+                                   widget="text"/>
+                        </page>
+                        <page string="Sent" name="sent" invisible="state != 'sent'">
+                            <group>
+                                <field name="sent_on"/>
+                                <field name="sent_by_id"/>
+                                <field name="sent_to_id"/>
+                                <field name="sent_to"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_accounting_close_list" model="ir.ui.view">
+        <field name="name">liber.accounting.close.list</field>
+        <field name="model">liber.accounting.close</field>
+        <field name="arch" type="xml">
+            <list
+                  decoration-danger="blocking_count &gt; 0 and state != 'sent'"
+                  decoration-success="state == 'sent'">
+                <field name="date_from"/>
+                <field name="company_id"/>
+                <field name="version"/>
+                <field name="blocking_count" string="Blocking"/>
+                <field name="warning_count" string="To look at"/>
+                <field name="sent_on"/>
+                <field name="sent_to_id" optional="show"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_accounting_close_search" model="ir.ui.view">
+        <field name="name">liber.accounting.close.search</field>
+        <field name="model">liber.accounting.close</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="company_id"/>
+                <field name="date_from"/>
+                <filter name="not_sent" string="Not sent yet"
+                        domain="[('state', '!=', 'sent')]"/>
+                <filter name="blocking" string="With blocking findings"
+                        domain="[('blocking_count', '&gt;', 0)]"/>
+                <group>
+                    <filter name="by_company" string="Company"
+                            context="{'group_by': 'company_id'}"/>
+                    <filter name="by_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_accounting_close" model="ir.actions.act_window">
+        <field name="name">Monthly Package</field>
+        <field name="res_model">liber.accounting.close</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Close a month</p>
+            <p>One package per company and month: the checks, the XML files, the spreadsheets the accountant is used to, and the proof of what was sent.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_accounting_close"
+              name="Monthly Package"
+              parent="account.account_closing_menu"
+              action="action_accounting_close"
+              sequence="10"/>
+
+</odoo>

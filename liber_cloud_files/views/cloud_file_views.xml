@@ -66,16 +66,17 @@
                 <field name="name"/>
                 <field name="tag_ids" widget="many2many_tags"
                        options="{'color_field': 'color', 'no_create': True}"
-                       optional="show"/>
+                       optional="show" width="110px"/>
                 <field name="partner_ids" widget="many2many_tags"
-                       optional="show"/>
-                <field name="product_tmpl_id" optional="show"/>
+                       optional="show" width="110px"/>
+                <field name="product_tmpl_id" optional="show"
+                       class="text-truncate" width="420px"/>
                 <field name="folder_id" optional="hide"/>
                 <field name="company_id" optional="hide"
                        groups="base.group_multi_company"/>
                 <field name="path" optional="hide"/>
-                <field name="size" string="Size (bytes)" optional="show"/>
-                <field name="client_modified" optional="show"/>
+                <field name="size" string="Size (bytes)" optional="show" width="110px"/>
+                <field name="client_modified" optional="show" width="150px"/>
                 <field name="shared_link" optional="hide"/>
                 <field name="share_expires" optional="hide"/>
                 <button name="action_download" type="object" icon="fa-download"

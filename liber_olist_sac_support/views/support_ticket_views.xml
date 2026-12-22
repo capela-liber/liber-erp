@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- No chamado de um comprador do Olist: o pedido dele e o botão que
+         leva a conversa para lá. -->
+    <record id="view_support_ticket_form_olist_sac" model="ir.ui.view">
+        <field name="name">liber.support.ticket.form.olist.sac</field>
+        <field name="model">liber.support.ticket</field>
+        <field name="inherit_id" ref="liber_support.view_support_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_assign_to_me']" position="before">
+                <button name="action_levar_ao_pedido" type="object"
+                        string="Levar ao pedido" class="btn-primary"
+                        invisible="not olist_order_id or olist_chamado_fechado"
+                        groups="liber_olist.group_olist_operador,base.group_system"
+                        help="Quem escreveu é comprador do Olist: a conversa vai inteira para o histórico do pedido, e este chamado fecha."/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="olist_chamado_fechado" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status"
+                     invisible="not olist_order_id or olist_chamado_fechado">
+                    Quem escreveu é comprador do Olist — pedido
+                    <field name="olist_order_id" readonly="1" class="d-inline"
+                           options="{'no_open': False}"/>.
+                    O atendimento dele é feito no pedido.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

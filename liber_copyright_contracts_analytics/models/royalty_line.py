@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from datetime import timedelta
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_compare
@@ -59,6 +61,14 @@ class EdlabContractRoyaltyLine(models.Model):
                 tokens.append("(%s)" % parent)
         return "Contracts: " + " ".join(token for token in tokens if token)
 
+    def _edlab_cutoff_is_settlement(self):
+        """Whether this line's last payment date was stamped by a settlement
+        PAID IN THE SYSTEM, which only covered the accruals booked by then.
+        Extension hook: core has no royalty bill, so every cutoff is an
+        imported/manual one that settles all sales up to it."""
+        self.ensure_one()
+        return False
+
     def _book_royalties_from_invoices(self, invoices):
         """Book royalty analytic lines on each royalty line's analytic account.
 
@@ -113,8 +123,6 @@ class EdlabContractRoyaltyLine(models.Model):
                 continue
             on_sales_price = royalty.on_sales_price
             company = royalty.company_id or self.env.company
-            special_teams = company.contract_special_sales_team_ids
-            min_discount = company.contract_special_min_discount
             contract = royalty.contract_id
             # No tier means no percentage, and booking a 0% / R$ 0,00 entry per
             # invoice line would quietly fill the analytic account with noise
@@ -156,21 +164,38 @@ class EdlabContractRoyaltyLine(models.Model):
             # already stood (e.g. the legacy base: copies sold before this
             # system). Core has nothing to add, so it opens at zero.
             cumulative = royalty._edlab_initial_cumulative_qty()
+            # A sale that reaches the account only AFTER a settlement paid in
+            # the system (paid late, reconciled late, a fill not run before the
+            # bill) was not in that settlement, whatever its date. Booked with
+            # its own date it would fall under the cutoff below, which settles
+            # everything up to it: the author would see it "paid" without ever
+            # being paid. Such a sale is booked the day
+            # after the cutoff, so it goes to the NEXT settlement. Cutoffs that
+            # do not come from a settlement in the system (imported, typed by
+            # an administrator for payments made outside) keep settling every
+            # sale up to them, as before.
+            late_floor = (
+                royalty.last_payment_date + timedelta(days=1)
+                if royalty.last_payment_date
+                and royalty._edlab_cutoff_is_settlement()
+                else None
+            )
             for item in items:
                 cumulative += item["quantity"]
                 if AnalyticLine.search_count(
                     item["exists_domain"] + [("account_id", "=", account.id)]
                 ):
                     continue
-                percentage = royalty._royalty_percentage_for_qty(cumulative)
-                # Special sales are always computed on the net invoiced amount,
-                # never on the sales/cover price, overriding "On Sales Price".
-                # A sale is special when its team is one of the configured
-                # special teams and the line discount reaches the minimum.
-                is_special = bool(
-                    special_teams
-                    and item["team"] in special_teams
-                    and item["discount"] >= min_discount
+                # Special sale (rule on the contract-holding company, see
+                # res.company._edlab_is_special_sale): the contract's HIGHEST
+                # percentage, whatever tier the cumulative quantity is in, on
+                # the net invoiced amount, overriding "On Sales Price". The
+                # quantity still counts toward the tiers of normal sales.
+                is_special = company._edlab_is_special_sale(item)
+                percentage = (
+                    max(royalty.tier_ids.mapped("percentage"))
+                    if is_special
+                    else royalty._royalty_percentage_for_qty(cumulative)
                 )
                 # Base: gross sales price (unit price x qty, before discount) when
                 # "On Sales Price" is on and it is not a special sale; otherwise
@@ -190,7 +215,10 @@ class EdlabContractRoyaltyLine(models.Model):
                     # form shows a zero balance over hundreds of entries.
                     "account_id": account.id,
                     "auto_account_id": account.id,
-                    "date": item["date"],
+                    "date": (
+                        max(item["date"], late_floor)
+                        if late_floor else item["date"]
+                    ),
                     "amount": -(base * percentage / 100.0),
                     "unit_amount": item["quantity"],
                     "partner_id": royalty.partner_id.id,
@@ -203,6 +231,7 @@ class EdlabContractRoyaltyLine(models.Model):
                     # layer's edlab_source_company_id).
                     "company_id": royalty.company_id.id,
                     "edlab_royalty_percentage": percentage,
+                    "edlab_is_special_sale": is_special,
                     "ref": item["ref"],
                 }
                 vals.update(item["source_vals"])

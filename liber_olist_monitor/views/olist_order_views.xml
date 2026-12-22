@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_olist_order_list_monitor" model="ir.ui.view">
+        <field name="name">olist.order.list.monitor</field>
+        <field name="model">olist.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <!-- Especial primeiro, depois o que passou do prazo, depois o
+                 mais antigo na etapa: a ordem em que se deve agir. -->
+            <!-- O agrupamento gravidade > etapa mora AQUI, na lista, e não no
+                 contexto da ação: no contexto ele valeria também para o
+                 quadro, e trocaria as colunas da equipe pela gravidade. -->
+            <list string="Acompanhamento" create="0" delete="0" edit="0"
+                  default_group_by="monitor_gravidade,monitor_etapa"
+                  default_order="monitor_especial desc, monitor_espera desc"
+                  decoration-danger="monitor_gravidade == '1_critico'"
+                  decoration-warning="monitor_gravidade == '2_alerta'"
+                  decoration-muted="not monitor_em_andamento">
+                <!-- Larguras fixas em tudo menos no Motivo, que fica com o
+                     que sobrar: é a coluna que se lê. Gravidade, Espera,
+                     Etapa e Olist explicam a regra no balão do cabeçalho;
+                     o rótulo não leva marca nenhuma (pedido do dono). -->
+                <field name="monitor_especial" widget="boolean_favorite"
+                       nolabel="1" readonly="1" width="30px"/>
+                <field name="numero" string="Nº" width="65px"/>
+                <field name="data_pedido" string="Data" width="85px"/>
+                <field name="account_id" string="Conta" width="100px"
+                       optional="show"/>
+                <field name="canal" string="Canal" width="90px"
+                       optional="hide"/>
+                <field name="cliente_nome" string="Cliente" width="170px"/>
+                <field name="valor" string="Valor" width="85px" sum="Total"/>
+                <field name="monitor_gravidade" string="Gravidade"
+                       width="105px" widget="badge"
+                       decoration-danger="monitor_gravidade == '1_critico'"
+                       decoration-warning="monitor_gravidade == '2_alerta'"
+                       decoration-success="monitor_gravidade == '3_no_prazo'"
+                       decoration-info="monitor_gravidade == '4_aguardando_cliente'"/>
+                <field name="monitor_espera" string="Espera" width="70px"/>
+                <field name="monitor_motivo"/>
+                <field name="monitor_etapa" string="Etapa" width="165px"
+                       widget="badge" optional="show"
+                       decoration-info="monitor_etapa == 'aguardando_pagamento'"
+                       decoration-warning="monitor_etapa in ('pago_sem_nota', 'nota_sem_pacote', 'saiu_parcial')"
+                       decoration-danger="monitor_etapa == 'nao_entregue'"
+                       decoration-success="monitor_etapa == 'entregue'"/>
+                <field name="situacao" string="Olist" width="120px"
+                       optional="hide"
+                       help="A situação que o Olist informa. Serve de consulta: ela não prova se o pacote saiu — o Olist deixa em Aprovado pedidos que já foram despachados."/>
+                <field name="codigo_rastreamento" string="Rastreio"
+                       width="140px" optional="hide"/>
+                <field name="monitor_dias" width="95px" optional="hide"/>
+                <field name="monitor_atrasado" widget="boolean" width="95px"
+                       optional="hide"/>
+                <field name="cliente_email" optional="hide"/>
+                <field name="monitor_desde" optional="hide"/>
+                <field name="monitor_baixa_por" optional="hide"/>
+                <field name="monitor_baixa_em" optional="hide"/>
+                <field name="monitor_coluna_id" optional="hide"/>
+                <field name="monitor_em_andamento" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_olist_order_search_monitor" model="ir.ui.view">
+        <field name="name">olist.order.search.monitor</field>
+        <field name="model">olist.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Acompanhamento">
+                <field name="numero"/>
+                <field name="cliente_nome"/>
+                <field name="codigo_rastreamento"/>
+                <field name="account_id"/>
+                <filter name="f_andamento" string="Em andamento"
+                        domain="[('monitor_em_andamento', '=', True)]"/>
+                <filter name="f_critico" string="Crítico"
+                        domain="[('monitor_gravidade', '=', '1_critico')]"/>
+                <filter name="f_alerta" string="Alerta"
+                        domain="[('monitor_gravidade', '=', '2_alerta')]"/>
+                <filter name="f_sem_confirmacao" string="Fechado, sem confirmação"
+                        domain="[('monitor_gravidade', '=', '5_sem_confirmacao')]"/>
+                <separator/>
+                <filter name="f_atrasado" string="Fora do prazo"
+                        domain="[('monitor_atrasado', '=', True)]"/>
+                <filter name="f_especial" string="Especiais"
+                        domain="[('monitor_especial', '=', True)]"/>
+                <separator/>
+                <filter name="f_pgto" string="Aguardando pagamento"
+                        domain="[('monitor_etapa', '=', 'aguardando_pagamento')]"/>
+                <filter name="f_sem_nota" string="Pago, sem nota"
+                        domain="[('monitor_etapa', '=', 'pago_sem_nota')]"/>
+                <filter name="f_sem_pacote" string="Com nota, sem baixa"
+                        domain="[('monitor_etapa', '=', 'nota_sem_pacote')]"/>
+                <filter name="f_parcial" string="Saiu parcial (backorder)"
+                        domain="[('monitor_etapa', '=', 'saiu_parcial')]"/>
+                <filter name="f_saiu" string="Saiu, sem confirmação"
+                        domain="[('monitor_etapa', '=', 'saiu')]"/>
+                <filter name="f_nao_entregue" string="Não entregue"
+                        domain="[('monitor_etapa', '=', 'nao_entregue')]"/>
+                <filter name="f_entregue" string="Entregue"
+                        domain="[('monitor_etapa', '=', 'entregue')]"/>
+                <separator/>
+                <filter name="f_baixa" string="Com baixa manual"
+                        domain="[('monitor_baixa', '=', True)]"/>
+                <filter name="f_sem_email" string="Sem e-mail"
+                        domain="[('cliente_email', '=', False), ('state', '!=', 'sem_detalhe')]"/>
+                <filter name="f_extravio" string="Saiu há muito tempo, sem confirmação"
+                        domain="[('monitor_etapa', '=', 'saiu'), ('monitor_atrasado', '=', True)]"/>
+                <filter name="f_sem_rastreio" string="Saiu sem rastreio"
+                        domain="[('monitor_etapa', '=', 'saiu'), ('codigo_rastreamento', '=', False)]"/>
+                <group>
+                    <filter name="g_gravidade" string="Gravidade"
+                            context="{'group_by': 'monitor_gravidade'}"/>
+                    <filter name="g_etapa" string="Etapa"
+                            context="{'group_by': 'monitor_etapa'}"/>
+                    <filter name="g_conta" string="Conta"
+                            context="{'group_by': 'account_id'}"/>
+                    <filter name="g_coluna" string="Coluna do quadro"
+                            context="{'group_by': 'monitor_coluna_id'}"/>
+                    <filter name="g_canal" string="Canal"
+                            context="{'group_by': 'canal'}"/>
+                    <filter name="g_data" string="Data do pedido"
+                            context="{'group_by': 'data_pedido:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_olist_order_pivot_monitor" model="ir.ui.view">
+        <field name="name">olist.order.pivot.monitor</field>
+        <field name="model">olist.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Acompanhamento">
+                <field name="monitor_gravidade" type="row"/>
+                <field name="monitor_etapa" type="row"/>
+                <field name="account_id" type="col"/>
+                <field name="valor" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_olist_order_graph_monitor" model="ir.ui.view">
+        <field name="name">olist.order.graph.monitor</field>
+        <field name="model">olist.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Acompanhamento" type="bar" stacked="1">
+                <field name="monitor_gravidade"/>
+                <field name="monitor_etapa"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- O quadro (pedido do dono, 15/12/2026). As COLUNAS são da equipe, como
+         num projeto: o módulo não traz nenhuma, a turma cria no próprio
+         quadro e arrasta os cartões. A COR do cartão é a gravidade — a mesma
+         da etiqueta na lista —, e a barra no topo de cada coluna mostra a
+         mistura de gravidades dela. Etapa e gravidade seguem vindo das
+         provas; a coluna é o que se está fazendo com o pedido. -->
+    <record id="view_olist_order_kanban_monitor" model="ir.ui.view">
+        <field name="name">olist.order.kanban.monitor</field>
+        <field name="model">olist.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban string="Acompanhamento" class="o_olist_monitor_kanban"
+                    create="0" delete="0" quick_create="0"
+                    highlight_color="monitor_cor"
+                    default_group_by="monitor_coluna_id"
+                    default_order="monitor_especial desc, monitor_espera desc">
+                <field name="monitor_cor"/>
+                <field name="monitor_em_andamento"/>
+                <field name="codigo_rastreamento"/>
+                <progressbar field="monitor_gravidade"
+                             colors='{"1_critico": "danger", "2_alerta": "warning", "3_no_prazo": "success", "4_aguardando_cliente": "info"}'/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-baseline gap-1"
+                             name="monitor_card_top">
+                            <field name="monitor_especial"
+                                   widget="boolean_favorite" nolabel="1"
+                                   readonly="1"/>
+                            <span class="fw-bold">Nº <field name="numero"/></span>
+                            <field name="data_pedido" class="text-muted small"/>
+                            <field name="valor" class="ms-auto fw-bold"
+                                   widget="float" options="{'digits': [16, 2]}"/>
+                        </div>
+                        <field name="cliente_nome" class="fw-bold text-truncate"/>
+                        <field name="monitor_etapa" class="small"/>
+                        <field name="monitor_motivo" class="small text-muted"/>
+                        <div name="monitor_card_extra"/>
+                        <footer class="pt-1">
+                            <div class="d-flex align-items-center gap-2"
+                                 name="monitor_card_badges">
+                                <field name="monitor_gravidade" widget="badge"
+                                       decoration-danger="monitor_gravidade == '1_critico'"
+                                       decoration-warning="monitor_gravidade == '2_alerta'"
+                                       decoration-success="monitor_gravidade == '3_no_prazo'"
+                                       decoration-info="monitor_gravidade == '4_aguardando_cliente'"/>
+                                <span class="small text-muted text-nowrap"
+                                      title="Dias desde a compra">
+                                    <i class="fa fa-clock-o"/> <field name="monitor_espera"/> d
+                                </span>
+                                <i t-if="record.codigo_rastreamento.raw_value"
+                                   class="fa fa-truck text-muted"
+                                   title="Tem código de rastreio"/>
+                            </div>
+                            <field name="account_id" class="ms-auto small text-muted text-truncate"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_olist_monitor" model="ir.actions.act_window">
+        <field name="name">Acompanhamento</field>
+        <field name="res_model">olist.order</field>
+        <field name="view_mode">list,kanban,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_olist_order_search_monitor"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_olist_order_list_monitor')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_olist_order_kanban_monitor')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_olist_order_pivot_monitor')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_olist_order_graph_monitor')})]"/>
+        <field name="context">{'search_default_f_andamento': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nenhum pedido em andamento</p>
+            <p>Aqui os pedidos do Olist aparecem pela urgência de quem
+               comprou: Crítico, Alerta, No prazo. Em cada linha, há quantos
+               dias o cliente espera e por quê. Os prazos e o valor do pedido
+               especial ficam na conta Olist.</p>
+        </field>
+    </record>
+
+    <!-- A baixa mora no menu Ações, e não em botão da lista: assim vale
+         com vários pedidos marcados E dentro do pedido aberto, em qualquer
+         tela do Olist. Só para quem pode escrever no pedido. -->
+    <record id="action_server_monitor_baixa" model="ir.actions.server">
+        <field name="name">Dar baixa</field>
+        <field name="model_id" ref="liber_olist.model_olist_order"/>
+        <field name="binding_model_id" ref="liber_olist.model_olist_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_olist.group_olist_operador')), (4, ref('base.group_system'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_monitor_baixa()</field>
+    </record>
+
+    <record id="action_server_monitor_reabrir" model="ir.actions.server">
+        <field name="name">Reabrir</field>
+        <field name="model_id" ref="liber_olist.model_olist_order"/>
+        <field name="binding_model_id" ref="liber_olist.model_olist_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_olist.group_olist_operador')), (4, ref('base.group_system'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_monitor_reabrir()</field>
+    </record>
+
+    <!-- A ficha do pedido não dizia nada do acompanhamento: o dono deu baixa
+         no pedido 796 (12/12/2026), a baixa gravou e a tela ficou igual. Quem
+         age precisa ver o efeito onde agiu. -->
+    <record id="view_olist_order_form_monitor" model="ir.ui.view">
+        <field name="name">olist.order.form.monitor</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist.view_olist_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-secondary mb-0" role="status"
+                     invisible="not monitor_baixa">
+                    Baixa manual no acompanhamento, por
+                    <field name="monitor_baixa_por" readonly="1"
+                           options="{'no_open': True}" class="oe_inline"/>
+                    em <field name="monitor_baixa_em" readonly="1"
+                              class="oe_inline"/>.
+                    Para desfazer: Ações → Reabrir.
+                </div>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="before">
+                <group string="Acompanhamento" name="monitor">
+                    <group>
+                        <field name="monitor_baixa" invisible="1"/>
+                        <field name="monitor_gravidade" widget="badge"
+                               decoration-danger="monitor_gravidade == '1_critico'"
+                               decoration-warning="monitor_gravidade == '2_alerta'"
+                               decoration-success="monitor_gravidade == '3_no_prazo'"
+                               decoration-info="monitor_gravidade == '4_aguardando_cliente'"/>
+                        <field name="monitor_motivo"/>
+                        <field name="monitor_especial" invisible="not monitor_especial"/>
+                    </group>
+                    <group>
+                        <field name="monitor_etapa"/>
+                        <field name="monitor_coluna_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="monitor_espera"/>
+                        <field name="monitor_desde"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- As colunas do quadro também numa lista simples, em Configurações:
+         renomear, reordenar e arquivar sem abrir o quadro. -->
+    <record id="view_olist_order_coluna_list" model="ir.ui.view">
+        <field name="name">olist.order.coluna.list</field>
+        <field name="model">olist.order.coluna</field>
+        <field name="arch" type="xml">
+            <list string="Colunas do quadro" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="fold"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_olist_order_coluna" model="ir.actions.act_window">
+        <field name="name">Colunas do quadro</field>
+        <field name="res_model">olist.order.coluna</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nenhuma coluna ainda</p>
+            <p>As colunas do quadro do Acompanhamento são da equipe: crie aqui
+               ou no próprio quadro ("+ Coluna"), como num projeto.</p>
+        </field>
+    </record>
+
+</odoo>

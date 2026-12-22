@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A fila dos envios de arquivos (Jorge, 16/12/2026): baixar e subir
+         dezenas de megabytes não pode prender a tela. Disparada na hora em
+         que um envio entra na fila (_trigger); o intervalo é só a rede de
+         segurança. -->
+    <record id="ir_cron_metabrasil_send_queue" model="ir.cron">
+        <field name="name">Meta Brasil: send queue</field>
+        <field name="model_id" ref="model_metabrasil_send"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_queue()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

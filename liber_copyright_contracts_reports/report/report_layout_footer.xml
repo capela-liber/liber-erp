@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The royalty statement prints its own footer line (phone written for
+         people, the royalties e-mail, site, CNPJ, separated by bullets).
+         Each company layout prints company.report_footer; when the report
+         sets ``edlab_statement_footer`` the layout prints that instead.
+         No other report sets it, so every other document is unchanged. -->
+    <template id="external_layout_striped_statement_footer" inherit_id="web.external_layout_striped">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <div t-if="edlab_statement_footer" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+    <template id="external_layout_boxed_statement_footer" inherit_id="web.external_layout_boxed">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <span t-if="edlab_statement_footer" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+    <template id="external_layout_bold_statement_footer" inherit_id="web.external_layout_bold">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <span t-if="edlab_statement_footer" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+    <template id="external_layout_standard_statement_footer" inherit_id="web.external_layout_standard">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <div t-if="edlab_statement_footer" class="flex-grow-1 text-start me-2" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+    <template id="external_layout_folder_statement_footer" inherit_id="web.external_layout_folder">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <div t-if="edlab_statement_footer" class="flex-grow-1 me-2 text-start" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+    <template id="external_layout_wave_statement_footer" inherit_id="web.external_layout_wave">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <div t-if="edlab_statement_footer" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+    <template id="external_layout_bubble_statement_footer" inherit_id="web.external_layout_bubble">
+        <xpath expr="//*[@t-field='company.report_footer']" position="before">
+            <div t-if="edlab_statement_footer" class="border-top pt-2" t-out="edlab_statement_footer"/>
+        </xpath>
+        <xpath expr="//*[@t-field='company.report_footer']" position="attributes">
+            <attribute name="t-if">not edlab_statement_footer</attribute>
+        </xpath>
+    </template>
+</odoo>

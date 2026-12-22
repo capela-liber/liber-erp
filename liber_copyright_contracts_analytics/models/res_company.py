@@ -59,28 +59,63 @@ class ResCompany(models.Model):
     contract_special_min_discount = fields.Float(
         string="Special Sales Min. Discount (%)",
         digits=(5, 2),
-        help="Minimum invoice-line discount for a sale from the special sales "
-        "team to count as a special sale (computed on the net amount). "
-        "0 means any discount qualifies.",
+        help="A sale is special when its discount, measured against the "
+        "cover price (the product's sales price), is ABOVE this percentage. "
+        "With channels listed and 0 here, every sale of those channels is "
+        "special. Special sales pay the contract's highest percentage on the "
+        "net invoiced amount.",
     )
     special_sales_count = fields.Integer(
         string="Special Sales",
         compute="_compute_special_sales_count",
     )
 
-    def _special_sales_domain(self):
-        """Customer invoices that qualify as special sales: from a special
-        sales team and with a line discount at/above the minimum."""
+    def _edlab_cover_discount(self, item):
+        """Discount of a sale item measured against the COVER price (the
+        product's sales price), in %. The line's own discount field is not
+        enough: a book sold at R$ 5 against a R$ 100 cover is often invoiced
+        with price 5 and "0% discount" -- 95% off in fact. Falls back to the
+        line discount when the product has no cover price."""
+        cover = item["product"].lst_price
+        if cover and item["quantity"]:
+            return 100.0 * (1.0 - item["price_subtotal"] / (item["quantity"] * cover))
+        return item["discount"] or 0.0
+
+    def _edlab_is_special_sale(self, item):
+        """Whether a sale item is a special sale under THIS (contract-holding)
+        company's settings -- whatever company made the sale.
+
+        - no channel and no minimum: the rule is off;
+        - channels listed: only sales of those channels (empty = any channel);
+        - minimum above 0: the cover discount must be strictly ABOVE it;
+          with channels listed and minimum 0, every sale of those channels
+          is special (the original behaviour)."""
         self.ensure_one()
         teams = self.contract_special_sales_team_ids
-        if not teams:
-            return [("id", "=", False)]
-        return [
+        minimum = self.contract_special_min_discount or 0.0
+        if not teams and not minimum:
+            return False
+        if teams and item["team"] not in teams:
+            return False
+        if not minimum:
+            return True
+        return self._edlab_cover_discount(item) > minimum
+
+    def _special_sales_domain(self):
+        """Customer invoices with a sale the royalty engine booked as SPECIAL
+        on this company's contracts. Read from the accruals themselves, so
+        the screen and the money follow one rule -- and a sister company's
+        sale (one company selling another's book) is listed too."""
+        self.ensure_one()
+        lines = self.env["account.analytic.line"].sudo().search([
             ("company_id", "=", self.id),
-            ("move_type", "=", "out_invoice"),
-            ("team_id", "in", teams.ids),
-            ("invoice_line_ids.discount", ">=", self.contract_special_min_discount),
-        ]
+            ("edlab_is_special_sale", "=", True),
+            ("edlab_source_move_line_id", "!=", False),
+        ])
+        moves = lines.edlab_source_move_line_id.move_id
+        if not moves:
+            return [("id", "=", False)]
+        return [("id", "in", moves.ids)]
 
     @api.depends("contract_special_sales_team_ids", "contract_special_min_discount")
     def _compute_special_sales_count(self):

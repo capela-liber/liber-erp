@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 
 class SaleOrder(models.Model):
@@ -21,14 +21,14 @@ class SaleOrder(models.Model):
         string='PoD Delivery Days', copy=False, readonly=True)
     metabrasil_freight_cost = fields.Float(
         string='PoD Freight Cost', copy=False, readonly=True,
-        help="Raw freight quoted by Metabrasil, before the carrier margin.")
+        help="Raw freight quoted by Meta Brasil, before the carrier margin.")
     metabrasil_total_weight = fields.Float(
         string='PoD Weight (kg)', copy=False, readonly=True)
     metabrasil_total_volumes = fields.Integer(
         string='PoD Volumes', copy=False, readonly=True)
     is_metabrasil = fields.Boolean(
         string='Has Print Products', compute='_compute_is_metabrasil',
-        help="A line's product is supplied by the Metabrasil printer. Drives "
+        help="A line's product is supplied by the Meta Brasil printer. Drives "
              "the print-order smart button and the Dropship ribbon.")
 
     @api.depends('order_line.product_id', 'company_id.metabrasil_enabled',
@@ -68,7 +68,7 @@ class SaleOrder(models.Model):
     # sale_purchase already ships a generic 'Purchase' smart button, but it
     # counts every purchase the sale generated and hides behind the purchase
     # group. The print run is the thing the commercial team follows, so it
-    # gets its own button: only Metabrasil orders, and the print status
+    # gets its own button: only Meta Brasil orders, and the print status
     # travels with it.
     metabrasil_purchase_order_ids = fields.Many2many(
         'purchase.order', string='Print Orders',
@@ -85,6 +85,47 @@ class SaleOrder(models.Model):
                 lambda po: printer and po.partner_id == printer)
             so.metabrasil_purchase_order_ids = orders
             so.metabrasil_purchase_order_count = len(orders)
+
+    metabrasil_dropship_to_confirm = fields.Boolean(
+        compute='_compute_metabrasil_dropship_to_confirm')
+
+    def _metabrasil_dropship_rfqs(self):
+        """Os POs dropship da Meta Brasil desta venda que ainda esperam
+        confirmação. `sudo`: o Comercial não tem o app Compras."""
+        self.ensure_one()
+        printer = self.company_id.metabrasil_partner_id
+        return self.sudo().order_line.purchase_line_ids.order_id.filtered(
+            lambda po: printer and po.partner_id == printer
+            and po.state in ('draft', 'sent')
+            and po.metabrasil_delivery_kind == 'customer')
+
+    @api.depends('order_line.purchase_line_ids.order_id.state',
+                 'company_id.metabrasil_partner_id')
+    def _compute_metabrasil_dropship_to_confirm(self):
+        for so in self:
+            so.metabrasil_dropship_to_confirm = bool(
+                so.id and so._metabrasil_dropship_rfqs())
+
+    def action_metabrasil_confirm_dropship(self):
+        """Confirmar, do pedido de venda, a impressão dropship (18/12/2026):
+        o Comercial/Gerente confirma o PO que a venda gerou sem ganhar o app
+        Compras inteiro. A permissão se confere ANTES do `sudo`."""
+        self.ensure_one()
+        if not (self.env.su or self.env.user.has_group(
+                'liber_metabrasil.group_metabrasil_print_dropship')):
+            raise AccessError(self.env._(
+                "Only Purchasing or the sales manager confirm dropship print "
+                "orders."))
+        orders = self._metabrasil_dropship_rfqs()
+        if not orders:
+            raise UserError(self.env._(
+                "%s has no dropship print order waiting.", self.name))
+        orders.button_confirm()
+        for po in orders:
+            po.message_post(body=self.env._(
+                "Confirmed from %(sale)s by %(user)s.",
+                sale=self._get_html_link(), user=self.env.user.name))
+        return True
 
     def action_view_metabrasil_purchase_orders(self):
         self.ensure_one()
@@ -184,7 +225,7 @@ class SaleOrder(models.Model):
 
     @api.onchange('carrier_id')
     def _onchange_carrier_metabrasil(self):
-        # Selecting a non-Metabrasil carrier invalidates a Metabrasil quote.
+        # Selecting a non-Meta Brasil carrier invalidates a Meta Brasil quote.
         for order in self:
             if order.carrier_id and order.carrier_id.delivery_type != 'metabrasil':
                 order.metabrasil_carrier_name = False

@@ -37,7 +37,7 @@ a conciliação da taxa acontece depois, no financeiro.
 """,
     'author': 'EdLab Press',
     'category': 'Inventory',
-    'version': '19.0.15.14.0',
+    'version': '19.0.15.20.0',
     'license': 'AGPL-3',
     # pos_discount: é ele que traz o desconto global com percentual
     # fixo, que é como a feira pratica desconto -- um número decidido no
@@ -61,6 +61,7 @@ a conciliação da taxa acontece depois, no financeiro.
         'web.assets_backend': [
             'liber_fairs_pos/static/src/js/fair_pos_tour.js',
             'liber_fairs_pos/static/src/js/fair_team_tour.js',
+            'liber_fairs_pos/static/src/js/fair_house_tour.js',
         ],
         'point_of_sale._assets_pos': [
             'liber_fairs_pos/static/src/js/fair_shelf.js',

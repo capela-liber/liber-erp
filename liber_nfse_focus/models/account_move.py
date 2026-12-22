@@ -44,7 +44,8 @@ class AccountMove(models.Model):
 
     nfse_eh_servico = fields.Boolean(
         string='Fatura de serviço', compute='_compute_nfse_eh_servico',
-        help="Todas as linhas de produto são serviços: a nota é NFS-e, não NF-e.")
+        help="Todas as linhas de produto são serviços: a nota é NFS-e, não "
+             "NF-e. Livro digital não conta: é serviço só no estoque.")
     nfse_status = fields.Selection(
         STATUS_NFSE, string='Status da NFS-e', default='nao_enviado',
         copy=False, tracking=True)
@@ -83,7 +84,7 @@ class AccountMove(models.Model):
         for move in self:
             linhas = move._nfse_linhas()
             move.nfse_eh_servico = bool(linhas) and all(
-                l.product_id.type == 'service' for l in linhas)
+                l.product_id.product_tmpl_id._nfse_e_servico() for l in linhas)
 
     @api.depends('amount_untaxed', 'nfse_valor_ir', 'nfse_valor_csll',
                  'nfse_valor_pis', 'nfse_valor_cofins', 'nfse_valor_inss',

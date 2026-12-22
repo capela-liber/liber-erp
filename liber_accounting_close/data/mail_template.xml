@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        O corpo traz os NÚMEROS, e não só o anexo. É o conhecimento de
+        embarque do pacote: o contador lê aqui o que deveria encontrar no ZIP
+        e reclama quando não bate. Um anexo mudo não deixa ninguém perceber
+        que faltam cento e vinte notas.
+    -->
+    <record id="mail_template_accounting_close" model="mail.template">
+        <field name="name">Monthly package for the accountant</field>
+        <field name="model_id" ref="model_liber_accounting_close"/>
+        <field name="subject">{{ object.company_id.name }} - documentos de {{ object.date_from.strftime('%m/%Y') }}{{ ' (versao %s)' % object.version if object.version > 1 else '' }}</field>
+        <field name="email_from">{{ (object.sent_by_id.email_formatted or object.company_id.email_formatted) }}</field>
+        <!-- Só o `partner_to`. Com `email_to` junto o Odoo soma os dois
+             destinatários e o mesmo endereço recebe o pacote duas vezes. -->
+        <field name="partner_to">{{ object.company_id.accountant_id.id }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 13px;">
+                <p>
+                    Prezados<t t-if="object.company_id.accountant_id.name">,
+                    <t t-out="object.company_id.accountant_id.name">Escritorio Contabil</t></t><t t-else="">,</t>
+                </p>
+                <p>
+                    Seguem os documentos de
+                    <strong t-out="object.date_from.strftime('%m/%Y')">07/2026</strong>
+                    da <strong t-out="object.company_id.name">Empresa</strong>.
+                </p>
+                <p>O pacote em anexo contem:</p>
+                <ul>
+                    <li>os arquivos XML das notas do periodo, e os eventos de cancelamento e carta de correcao;</li>
+                    <li>01_RECEBIMENTOS, 02_CONTAS-A-PAGAR e 03_FATURAMENTO;</li>
+                    <li>00_CONFERENCIA, com os totais e o que amarra as notas aos XMLs.</li>
+                </ul>
+                <p><strong>Numeros do periodo:</strong></p>
+                <pre style="font-family: Consolas, monospace; font-size: 12px; background: #f6f6f6; padding: 10px; border-left: 3px solid #ccc;" t-out="object.summary">...</pre>
+                <p>
+                    Se algum numero acima nao corresponder ao que o arquivo
+                    traz, por favor nos avise: o resumo e gerado do sistema e
+                    a divergencia indica problema no envio.
+                </p>
+                <p>
+                    Atenciosamente,<br/>
+                    <t t-out="object.sent_by_id.name or user.name">Financeiro</t><br/>
+                    <t t-out="object.company_id.name">Empresa</t>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

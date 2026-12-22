@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Copyright Contracts - Licensing',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.2',
     'summary': 'Reproduction-rights licensing: customer invoice from the '
                'contract, author share booked as a royalty',
     'description': """

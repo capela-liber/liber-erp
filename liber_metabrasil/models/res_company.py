@@ -6,50 +6,60 @@ class ResCompany(models.Model):
     _inherit = 'res.company'
 
     # Credentials live on the company (five publishing houses run in parallel,
-    # each with its own Metabrasil account), surfaced in Settings via related
+    # each with its own Meta Brasil account), surfaced in Settings via related
     # fields. The O15 connector kept them here too -- one of the few designs
     # worth keeping.
     metabrasil_enabled = fields.Boolean(
-        string='Metabrasil PoD',
+        string='Meta Brasil PoD',
         help="Master switch: when off, purchase orders to the printer are "
              "ordinary purchase orders -- nothing is sent, no cron touches "
              "them, no freight is quoted.")
     metabrasil_mode = fields.Selection(
         [('test', 'Testing'), ('production', 'Production')],
-        string='Metabrasil Mode', default='test',
+        string='Meta Brasil Mode', default='test',
         help="Testing points every call at the sandbox URL below. Switch to "
              "Production only when the account manager confirms the access "
              "key is live.")
     metabrasil_api_url = fields.Char(
         string='Production API URL',
-        help="Base URL of the live Metabrasil API (without the /pedidos "
+        help="Base URL of the live Meta Brasil API (without the /pedidos "
              "path).")
     metabrasil_test_api_url = fields.Char(
         string='Sandbox API URL',
-        help="Base URL of the Metabrasil sandbox, used while Mode is "
+        help="Base URL of the Meta Brasil sandbox, used while Mode is "
              "Testing.")
     metabrasil_access_key = fields.Char(
-        string='Access Key (Metabrasil)',
-        help="The chaveCliente Metabrasil issued for this company; rides "
+        string='Access Key (Meta Brasil)',
+        help="The chaveCliente Meta Brasil issued for this company; rides "
              "inside every request body.")
+    metabrasil_simulate_orders = fields.Boolean(
+        string='Simulate Orders',
+        help="Test switch for copies of the database (dev, staging). Meta "
+             "Brasil has no sandbox: the testing URL is the live API, so a "
+             "print order sent from a copy is printed and shipped for real. "
+             "With this on, only the known read-only calls (freight quote, "
+             "print prices, status query) reach Meta Brasil; sending an order "
+             "and anything else that would write on their side is recorded "
+             "here and never leaves. The database-copy scripts switch it on "
+             "by themselves.")
     metabrasil_username = fields.Char(string='API Username')
     metabrasil_password = fields.Char(string='API Password')
     metabrasil_partner_id = fields.Many2one(
         'res.partner', string='Printer Partner',
-        help="The Metabrasil vendor record. A purchase order is a print "
+        help="The Meta Brasil vendor record. A purchase order is a print "
              "order exactly when its vendor is this partner (and the switch "
              "above is on).")
 
     # -- behaviour knobs -------------------------------------------------
     metabrasil_warehouse_transport = fields.Selection(
-        [('meta_car', 'Metabrasil delivers (CARRO META)'),
+        [('meta_car', 'Meta Brasil delivers (CARRO META)'),
          ('pickup', 'We pick up (RETIRADA)')],
         string='Warehouse Leg', default='meta_car',
-        help="How warehouse-bound print runs travel: Metabrasil's own car "
+        help="How warehouse-bound print runs travel: Meta Brasil's own car "
              "drops them at our depot, or we fetch them at the plant.")
     metabrasil_auto_validate_picking = fields.Boolean(
         string='Auto-validate Receipts', default=True,
-        help="When Metabrasil reports Shipped/Delivered, validate the "
+        help="When Meta Brasil reports Shipped/Delivered, validate the "
              "receipt automatically with their reported weight and volume "
              "count. Off = the warehouse clicks Validate as usual.")
     metabrasil_auto_create_bill = fields.Boolean(
@@ -69,7 +79,7 @@ class ResCompany(models.Model):
     metabrasil_pricing_enabled = fields.Boolean(
         string='Production Pricing API', default=False,
         help="Query /pod-api/precificacao for the production cost ladder in "
-             "the print quote wizard. Leave off until Metabrasil ships the "
+             "the print quote wizard. Leave off until Meta Brasil ships the "
              "endpoint; the wizard shows freight either way.")
 
     # -- print-price ladder ----------------------------------------------

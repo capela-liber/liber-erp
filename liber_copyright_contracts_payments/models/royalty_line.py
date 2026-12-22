@@ -49,6 +49,17 @@ class EdlabContractRoyaltyLine(models.Model):
             )
         )
 
+    def _edlab_cutoff_is_settlement(self):
+        """A cutoff is a settlement in the system when a royalty bill paying
+        this line was posted: the bill paid the accruals booked when it was
+        generated, and nothing booked afterwards."""
+        self.ensure_one()
+        return bool(self.env["account.move.line"].sudo().search_count([
+            ("edlab_royalty_line_id", "=", self.id),
+            ("move_id.move_type", "=", "in_invoice"),
+            ("move_id.state", "=", "posted"),
+        ], limit=1))
+
     def _edlab_advance_deduction(self, owed):
         """Portion of the recoupable advance netted out of what this bill
         pays: the open accruals minus the net owed. Zero when there is no

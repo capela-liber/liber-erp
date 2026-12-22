@@ -3,13 +3,60 @@
     <!-- Yearly view of the legacy correction, between the royalties table
          and the advances. Fixed labels in pt-BR, like the rest of the
          statement (it is a Brazilian accountability document). -->
+    <!-- The royalties table INCLUDES the sales before the system; the
+         yearly table below only details them. Said in the summary, in each
+         row and in the table footer, so nobody adds the two (17/12/2026). -->
+    <template id="report_royalty_statement_legacy_split"
+              inherit_id="liber_copyright_contracts_reports.report_royalty_statement_document">
+        <xpath expr="//table[hasclass('edlab-summary')]//tr[td/span[@t-esc=&quot;st['accrued']&quot;]]" position="before">
+            <t t-if="st.get('legacy_amount')">
+                <tr>
+                    <td>Regular sales</td>
+                    <td class="text-end"><span t-esc="st['system_amount']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                </tr>
+                <tr>
+                    <td><t t-esc="st['legacy_label']"/></td>
+                    <td class="text-end"><span t-esc="st['legacy_amount']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                </tr>
+            </t>
+        </xpath>
+        <xpath expr="//tr[@t-foreach=&quot;st['rows']&quot;]/td[1]" position="inside">
+            <div t-if="row.get('legacy_amount')" class="edlab-part-note">
+                <t t-esc="row['legacy_note']"/>
+                <span t-esc="row['legacy_amount']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/>
+            </div>
+        </xpath>
+        <xpath expr="//table[.//tr[@t-foreach=&quot;st['rows']&quot;]]/tfoot/tr" position="before">
+            <t t-if="st.get('legacy_amount')">
+                <tr class="edlab-part">
+                    <td colspan="5" class="text-end">Regular sales</td>
+                    <td class="text-end"><span t-esc="st['system_amount']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                </tr>
+                <tr class="edlab-part">
+                    <td colspan="5" class="text-end"><t t-esc="st['legacy_label_detail']"/></td>
+                    <td class="text-end"><span t-esc="st['legacy_amount']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
+                </tr>
+            </t>
+        </xpath>
+        <xpath expr="//table[.//tr[@t-foreach=&quot;st['rows']&quot;]]/tfoot/tr/td[1]" position="replace">
+            <td colspan="5" class="text-end"><t t-if="st.get('legacy_amount')">Total royalties</t><t t-else="">Total</t></td>
+        </xpath>
+        <xpath expr="//div[hasclass('edlab-statement')]" position="inside">
+            <style>
+                .edlab-part-note { font-size: 7.5pt; color: #666; }
+                table.edlab-table tfoot tr.edlab-part td { border-top: none; font-weight: normal; color: #444; padding-top: 2px; padding-bottom: 2px; }
+                table.edlab-table tfoot tr.edlab-part:first-child td { border-top: 1px solid #999; }
+            </style>
+        </xpath>
+    </template>
+
     <template id="report_royalty_statement_legacy"
               inherit_id="liber_copyright_contracts_reports.report_royalty_statement_document">
         <xpath expr="//t[@t-if=&quot;st['advances']&quot;]" position="before">
             <t t-if="st.get('legacy_years')">
-                <div style="margin-top: 24px;">
-                    <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">sales before the system: monetary correction by year</div>
-                    <table class="table table-sm o_main_table royalty-table">
+                <div class="edlab-section">
+                    <div class="edlab-label" t-esc="st['legacy_section_label']"/>
+                    <table class="table table-sm o_main_table o_ignore_layout_styling edlab-table royalty-table">
                         <thead>
                             <tr>
                                 <th>Work</th>
@@ -31,7 +78,7 @@
                                 <td class="text-end">
                                     <span t-esc="ly['nominal']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/>
                                 </td>
-                                <td><span t-esc="ly['index_label']"/></td>
+                                <td class="edlab-nowrap"><span t-esc="ly['index_label']"/></td>
                                 <td class="text-end"><span t-esc="ly['factor_label']"/></td>
                                 <td class="text-end">
                                     <span t-esc="ly['corrected']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/>
@@ -44,7 +91,7 @@
                         </tbody>
                         <tfoot>
                             <tr style="font-weight: bold; border-top: 2px solid #000;">
-                                <td colspan="2" class="text-end">Total</td>
+                                <td colspan="2" class="text-end">Total (already in the royalties above)</td>
                                 <td class="text-end"><span t-esc="st['legacy_years_total']['qty']"/></td>
                                 <td class="text-end">
                                     <span t-esc="st['legacy_years_total']['nominal']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/>
@@ -61,7 +108,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                    <p style="color: #555; font-size: 0.9em;"><em>The amount at the time is what the sales added up to in that year's money. The factor is the correction accumulated by the index shown, from the month of each sale to the reference month; the corrected amount is the base the percentage was applied to. These royalties are already included in the table above.</em></p>
+                    <p style="color: #555; font-size: 0.9em;"><em>The amount at the time is what the sales added up to in that year's money. The factor is the correction accumulated by the index shown, from the month of each sale to the reference month; the corrected amount is the base the percentage was applied to. This table does not add to the total: it details the earlier sales already included in the royalties above.</em></p>
                 </div>
             </t>
         </xpath>

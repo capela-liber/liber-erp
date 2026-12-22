@@ -105,7 +105,7 @@ class OlistOrder(models.Model):
     plataforma = fields.Char(
         "Plataforma", index=True,
         help="`intermediador.nome` — a plataforma por trás do canal: Shopify, "
-             "Mercado Livre. O canal é o nome da loja ('Hedra'); a plataforma "
+             "Mercado Livre. O canal é o nome da loja ('Minha Loja'); a plataforma "
              "é onde ela roda. São coisas diferentes e a API devolve as duas.")
     marcadores = fields.Char(
         "Marcadores", help="As etiquetas do pedido no Olist (ex.: '1ª venda').")
@@ -1038,11 +1038,105 @@ class OlistOrder(models.Model):
         if posicao and not documento.fiscal_position_id:
             documento.fiscal_position_id = posicao
 
+    # ------------------------------------------------------------------
+    # O endereço do comprador
+    # ------------------------------------------------------------------
+    # O pedido sai com a etiqueta do Olist, e a importação nunca precisou do
+    # endereço no Odoo: 1.386 de 1.765 vendas do Olist estavam sem CEP (prod,
+    # 17/12/2026). Precisa quando o livro sai por outro caminho -- o dropship
+    # da Meta, que cota e entrega pelo CEP. O detalhe que já guardamos
+    # (raw_json) traz os dois endereços inteiros: o do comprador e o de
+    # entrega. Nenhuma chamada a mais ao Olist.
+
+    def _detalhe_dados(self):
+        self.ensure_one()
+        if not self.raw_json:
+            return {}
+        try:
+            dados = json.loads(self.raw_json)
+        except ValueError:
+            return {}
+        return dados.get('pedido', dados) if isinstance(dados, dict) else {}
+
+    def _endereco_vals(self, bloco):
+        """Valores de res.partner para um bloco do detalhe ('cliente' ou
+        'endereco_entrega'), ou {} quando o bloco não tem CEP."""
+        self.ensure_one()
+        end = self._detalhe_dados().get(bloco) or {}
+        cep = (end.get('cep') or '').strip()
+        if not cep:
+            return {}
+        rua = (end.get('endereco') or '').strip()
+        complemento = (end.get('complemento') or '').strip()
+        numero = (end.get('numero') or '').strip() or 'S/N'
+        # Sem l10n_br, não há campo de complemento: ele vai na linha da rua,
+        # ANTES do número -- quem separa rua e número (a integração da Meta)
+        # acha o número no fim, e o apartamento chega à etiqueta.
+        if complemento:
+            rua = "%s (%s)" % (rua, complemento)
+        pais = self.env.ref('base.br', raise_if_not_found=False)
+        uf = (end.get('uf') or '').strip().upper()
+        estado = pais and uf and self.env['res.country.state'].search(
+            [('country_id', '=', pais.id), ('code', '=', uf)], limit=1)
+        return {
+            'street': "%s, %s" % (rua, numero) if rua else False,
+            'street2': (end.get('bairro') or '').strip() or False,
+            'zip': cep,
+            'city': (end.get('cidade') or '').strip() or False,
+            'state_id': estado.id if estado else False,
+            'country_id': pais.id if pais else False,
+            'phone': (end.get('fone') or '').strip() or False,
+            'name': (end.get('nome_destinatario') or end.get('nome')
+                     or '').strip() or False,
+        }
+
+    def _completa_endereco_do_cliente(self, parceiro):
+        """A ficha de quem tem CPF/CNPJ recebe o endereço do comprador --
+        só se ela não tem endereço: o que o cadastro já diz não se apaga.
+        O contato genérico do canal ("Clientes Mercado Livre") nunca recebe
+        endereço: é de muitos compradores."""
+        self.ensure_one()
+        if not parceiro or not parceiro.vat or parceiro.zip or parceiro.street:
+            return
+        vals = (self._endereco_vals('cliente')
+                or self._endereco_vals('endereco_entrega'))
+        vals.pop('name', None)
+        if vals:
+            parceiro.sudo().write(vals)
+
+    def _contato_de_entrega(self, parceiro):
+        """Para onde a venda entrega: a própria ficha, quando o endereço de
+        entrega é o dela; senão um contato de entrega do comprador, criado do
+        detalhe e reaproveitado quando já existe."""
+        self.ensure_one()
+        vals = (self._endereco_vals('endereco_entrega')
+                or self._endereco_vals('cliente'))
+        if not parceiro or not vals:
+            return parceiro
+
+        def digitos(cep):
+            return ''.join(c for c in (cep or '') if c.isdigit())
+        if (digitos(parceiro.zip) == digitos(vals['zip'])
+                and (parceiro.street or '') == (vals['street'] or '')):
+            return parceiro
+        Partner = self.env['res.partner'].sudo()
+        achado = Partner.search([
+            ('parent_id', '=', parceiro.id), ('type', '=', 'delivery'),
+            ('zip', '=', vals['zip']), ('street', '=', vals['street'])],
+            limit=1)
+        if achado:
+            return achado
+        vals['name'] = vals['name'] or self.cliente_nome or parceiro.name
+        return Partner.create(dict(vals, parent_id=parceiro.id,
+                                   type='delivery', company_id=False))
+
     def _sale_order_vals(self):
         self.ensure_one()
         parceiro = self.account_id._resolve_partner(
             self.cliente_doc, self.cliente_nome, self.cliente_email, self.canal)
         self.partner_id = parceiro
+        self._completa_endereco_do_cliente(parceiro)
+        entrega = self._contato_de_entrega(parceiro)
         # Última chance de o mapeamento carimbar o pedido: o canal pode ter
         # sido mapeado DEPOIS da leitura do detalhe. Não nasce canal nenhum
         # aqui — canal não mapeado devolve vazio, e o pedido entra sem canal
@@ -1051,6 +1145,7 @@ class OlistOrder(models.Model):
             self.team_id = self.account_id._resolve_team(self.canal)
         return {
             'partner_id': parceiro.id,
+            'partner_shipping_id': entrega.id,
             'company_id': self.company_id.id,
             'team_id': self.team_id.id or False,
             'date_order': fields.Datetime.to_datetime(self.data_pedido),
@@ -1060,6 +1155,47 @@ class OlistOrder(models.Model):
             'origin': "Olist #%s" % (self.numero or self.olist_id),
             'order_line': [(0, 0, l._sale_line_vals()) for l in self.line_ids],
         }
+
+    def _desconto_de_mercadoria(self):
+        """A parte do desconto do Olist que saiu do preço dos livros.
+
+        Há loja que manda o frete grátis como um frete E um desconto do
+        mesmo valor, que se anulam: o total do pedido fica igual ao dos
+        livros (por exemplo: 1.200,00 de "frete" -- taxas
+        somadas ao frete pelo canal -- e 1.200,00 de desconto sobre 300,00 de
+        mercadoria). Rateado nos livros, esse desconto deixava as linhas do
+        Relatório negativas e o pedido de venda a 100%, embora a nota diga
+        300,00.
+
+        A regra é estreita de propósito: só o desconto IGUAL ao frete é lido
+        como frete grátis. Um desconto diferente do frete continua sendo da
+        mercadoria, porque o pedido sozinho não separa "cupom no livro com
+        frete pago" de "frete grátis mais cupom" -- e adivinhar ali erraria
+        o primeiro caso, que é o comum.
+        """
+        self.ensure_one()
+        desconto = self.valor_desconto or 0.0
+        frete = self.valor_frete or 0.0
+        if frete > 0.0 and float_compare(
+                desconto, frete, precision_digits=2) == 0:
+            return 0.0
+        return desconto
+
+    def _frete_cobrado(self):
+        """O frete que o comprador pagou neste pedido.
+
+        É o espelho de `_desconto_de_mercadoria`: quando o desconto é igual
+        ao frete, o canal deu frete grátis e os dois se anulam -- o comprador
+        não pagou frete nenhum. Contar o `valor_frete` cru ali inflaria a
+        medida com as taxas que o site soma ao frete (pedido 2934: 1.211,37
+        de "frete" sobre 334,80 de livros).
+        """
+        self.ensure_one()
+        frete = self.valor_frete or 0.0
+        if frete > 0.0 and float_compare(
+                self.valor_desconto or 0.0, frete, precision_digits=2) == 0:
+            return 0.0
+        return frete
 
     def _percentual_de_desconto(self):
         """O desconto do Olist como porcentagem, a mesma em todas as linhas.
@@ -1076,7 +1212,7 @@ class OlistOrder(models.Model):
         self.ensure_one()
         bruto = sum((l.quantidade or 0.0) * (l.valor_unitario or 0.0)
                     for l in self.line_ids)
-        desconto = self.valor_desconto or 0.0
+        desconto = self._desconto_de_mercadoria()
         if not bruto or desconto <= 0.0:
             return 0.0
         return min(desconto / bruto * 100.0, 100.0)
@@ -1592,8 +1728,7 @@ class OlistOrder(models.Model):
 
         E produto cujo NOME é o próprio ISBN, sem código de barras, também não
         é livro: é o registro que o leitor de XML criou quando não achou o
-        `cProd` da nota -- a nota do Olist traz o ISBN ANTIGO do livro (o da
-        Hedra, 978-85-87329...), e a ficha de verdade só conhece o novo
+        `cProd` da nota -- a nota do Olist traz o ISBN ANTIGO do livro (978-85-...), e a ficha de verdade só conhece o novo
         (978-65-5159...). No prod de 06/09/2026 eram 161 desses, 22 em uso em
         fatura, e 119 pedidos de marketplace presos em "A faturar" por causa
         deles: a fatura apontava o fantasma, o pedido apontava o livro.
@@ -1865,9 +2000,30 @@ class OlistOrderLine(models.Model):
              "livro produziu. Não é o dinheiro que cai na conta — o frete "
              "que o comprador pagou e a comissão que o Olist retém no "
              "repasse ficam de fora dos dois lados.")
+    valor_frete = fields.Float(
+        "Frete", compute='_compute_valores', store=True,
+        help="A parte desta linha no frete que o comprador pagou. Como o "
+             "desconto, o Olist dá o frete no pedido inteiro: ele é RATEADO "
+             "pelo peso de cada linha no bruto, exato somado por dia, canal "
+             "ou mês. Frete grátis (o canal manda frete e desconto iguais, "
+             "que se anulam) conta zero. Não entra no Valor líquido.")
+    valor_pago = fields.Float(
+        "Total pago", compute='_compute_valores', store=True,
+        help="Valor líquido mais frete: o que o comprador pagou por esta "
+             "linha. Somado por pedido, é o total do pedido no Olist "
+             "(conferido no prod em 19/12/2026: 2.420 pedidos, todos "
+             "batendo). Ainda não desconta a comissão do canal.")
+    desconto_pct = fields.Float(
+        "% de desconto", compute='_compute_valores', store=True,
+        aggregator='avg', digits=(16, 2),
+        help="Desconto ÷ Valor bruto, em %. Num grupo do Relatório (dia, "
+             "canal, livro) NÃO é a média das linhas: é o desconto do grupo "
+             "sobre o bruto do grupo, recalculado na leitura agrupada. Uma "
+             "média simples daria a um pedido de R$ 20 o peso de um de "
+             "R$ 500.")
 
     @api.depends('quantidade', 'valor_unitario', 'order_id.valor_desconto',
-                 'order_id.line_ids.quantidade',
+                 'order_id.valor_frete', 'order_id.line_ids.quantidade',
                  'order_id.line_ids.valor_unitario')
     def _compute_valores(self):
         for linha in self:
@@ -1879,10 +2035,79 @@ class OlistOrderLine(models.Model):
             # trocar um número aproximado por uma exceção no meio do import.
             total = sum((l.quantidade or 0.0) * (l.valor_unitario or 0.0)
                         for l in linha.order_id.line_ids)
-            desconto_pedido = linha.order_id.valor_desconto or 0.0
+            # Só o que saiu do preço dos livros: o frete grátis que o canal
+            # manda como desconto não é desconto de mercadoria.
+            desconto_pedido = linha.order_id._desconto_de_mercadoria()
             linha.valor_desconto = (
                 desconto_pedido * bruto / total if total else 0.0)
             linha.valor_liquido = bruto - linha.valor_desconto
+            # O frete rateia do mesmo jeito. Sem bruto (brinde integral) ele
+            # se divide igual entre as linhas: ao contrário do desconto, um
+            # brinde pode ter frete pago, e o total do dia tem de fechar.
+            frete_pedido = linha.order_id._frete_cobrado()
+            n_linhas = len(linha.order_id.line_ids)
+            linha.valor_frete = (
+                frete_pedido * bruto / total if total
+                else frete_pedido / n_linhas if n_linhas else 0.0)
+            linha.valor_pago = linha.valor_liquido + linha.valor_frete
+            linha.desconto_pct = (
+                100.0 * linha.valor_desconto / bruto if bruto else 0.0)
+
+    # --- % de desconto ponderado nos grupos (19/12/2026) --------------------
+    # O pivô e o gráfico pedem `desconto_pct:avg`, e o SQL devolveria a média
+    # simples das linhas. A leitura agrupada passa a pedir também a soma do
+    # desconto e do bruto e troca a média pela razão das somas. É o caminho
+    # que o próprio web client prevê (`computeReportMeasures`: "a model with
+    # an overridden read_group"). O contexto marca a chamada já tratada, porque
+    # `_read_grouping_sets` chama a si mesmo em alguns agrupamentos.
+    _PCT = 'desconto_pct'
+    _PCT_SOMAS = ('valor_desconto:sum', 'valor_total:sum')
+
+    def _pct_preparar(self, aggregates):
+        if self.env.context.get('olist_pct_ponderado'):
+            return None
+        aggregates = list(aggregates or ())
+        alvo = [i for i, a in enumerate(aggregates)
+                if a.split(':')[0] == self._PCT]
+        if not alvo:
+            return None
+        return aggregates + list(self._PCT_SOMAS), alvo
+
+    @staticmethod
+    def _pct_linhas(linhas, n_groupby, alvo):
+        saida = []
+        for linha in linhas:
+            linha = list(linha)
+            desconto, bruto = linha[-2] or 0.0, linha[-1] or 0.0
+            for i in alvo:
+                linha[n_groupby + i] = 100.0 * desconto / bruto if bruto else 0.0
+            saida.append(tuple(linha[:-2]))
+        return saida
+
+    def _read_group(self, domain, groupby=(), aggregates=(), having=(),
+                    offset=0, limit=None, order=None):
+        prep = self._pct_preparar(aggregates)
+        if not prep:
+            return super()._read_group(domain, groupby, aggregates, having,
+                                       offset, limit, order)
+        aggs, alvo = prep
+        linhas = super(OlistOrderLine, self.with_context(
+            olist_pct_ponderado=True))._read_group(
+                domain, groupby, aggs, having, offset, limit, order)
+        return self._pct_linhas(linhas, len(groupby), alvo)
+
+    def _read_grouping_sets(self, domain, grouping_sets, aggregates=(),
+                            order=None):
+        prep = self._pct_preparar(aggregates)
+        if not prep:
+            return super()._read_grouping_sets(domain, grouping_sets,
+                                               aggregates, order)
+        aggs, alvo = prep
+        conjuntos = super(OlistOrderLine, self.with_context(
+            olist_pct_ponderado=True))._read_grouping_sets(
+                domain, grouping_sets, aggs, order)
+        return [self._pct_linhas(linhas, len(gs), alvo)
+                for linhas, gs in zip(conjuntos, grouping_sets)]
 
     # O mesmo 34 do relatório da Amazon: cabe numa coluna de pivô sem empurrar
     # a tabela para fora da tela, e ainda deixa reconhecer o livro.

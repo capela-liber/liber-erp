@@ -1,0 +1,31 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_sign.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">Assinatura eletrônica</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">O contrato vai ao autor por um link, ele assina no navegador, sem conta e sem instalar nada, e volta um arquivo só: o documento assinado com o certificado de assinatura nas últimas páginas.</p>
+
+      <h2 id="visao-geral" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Visão geral</h2>
+      <p style="margin:0 0 12px;">A assinatura em si é do <code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">sign_oca</code>, o módulo aberto da comunidade OCA. Ele roda dentro do Odoo e registra quem assinou, quando e de que endereço. O Liber acrescenta duas coisas: <b>quem pode usá-lo</b> na editora e o <b>arquivo final</b>.</p>
+
+      <h2 id="quem" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Quem tem acesso</h2>
+      <p style="margin:0 0 12px;">O acesso pleno é do <b>Jurídico</b>: cria modelos, funções e campos, e vê todos os pedidos de assinatura. A Gerência do Jurídico e a Direção herdam. Os outros departamentos não veem o app. Quem assina de fora, pelo link, não precisa de permissão nenhuma.</p>
+
+      <h2 id="arquivo-final" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">O arquivo final</h2>
+      <p style="margin:0 0 12px;">Quando o último signatário assina, o Liber monta um PDF único: o documento assinado e, nas páginas finais, o <b>certificado</b>, com os signatários, o código que identifica o documento e o registro de acessos com data e endereço.</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">Fica anexado ao <b>pedido de assinatura</b>, com nota no histórico.</li>
+        <li style="margin:0 0 7px;">Se o pedido aponta para um registro, como o contrato, fica anexado também a ele.</li>
+        <li style="margin:0 0 7px;">É o <b>único anexo</b> da cópia final que vai por e-mail aos signatários, quando esse envio está ligado nas Configurações.</li>
+      </ul>
+      <p style="margin:0 0 12px;">Um pedido assinado antes de o módulo existir ganha o botão <b>Gerar arquivo final</b>. O botão só funciona depois que todos assinaram.</p>
+      <div class="callout note" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;background:#f1eaf6;padding:14px 18px;margin:0 0 16px;"><span class="title" style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 4px;color:#6e2f91;">O código do certificado</span>
+        <p style="margin:0 0 12px;">O código impresso identifica o documento assinado <b>sem</b> as páginas do certificado, que continua guardado no pedido. O arquivo final tem páginas a mais e, portanto, outro código. O certificado diz isso numa nota.</p>
+      </div>
+
+      <div class="seealso" style="border:1px solid #e5dbee;border-radius:12px;background:#f1eaf6;padding:16px 20px;margin:32px 0 0;">
+        <strong style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#5d5266;">Ver também</strong>
+        <ul style="margin:0 0 14px 22px;padding:0;">
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_copyright_contracts.html" target="_blank" rel="noopener" style="color:#6e2f91;">Contratos de direitos autorais</a>: o contrato que recebe o arquivo assinado.</li>
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_roles.html" target="_blank" rel="noopener" style="color:#6e2f91;">Papéis e acessos</a>: o que cada departamento enxerga.</li>
+        </ul>
+      </div><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_sign.html" target="_blank" rel="noopener" style="color:#6e2f91;">Assinatura eletrônica</a>.</p></div>

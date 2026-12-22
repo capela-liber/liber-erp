@@ -176,7 +176,7 @@ class AccountMove(models.Model):
                     % (royalty.product_id.display_name, self._edlab_bill_display()),
                     "quantity": 1.0,
                     "price_unit": part,
-                    "account_id": company.contract_tax_account_id.id,
+                    **company._contract_tax_line_vals(),
                     "tax_ids": [(6, 0, [])],
                     "edlab_tax_source_move_id": self.id,
                     "edlab_tax_royalty_line_id": royalty.id,
@@ -186,6 +186,56 @@ class AccountMove(models.Model):
         if self.edlab_tax_move_id != tax_bill:
             self.edlab_tax_move_id = tax_bill
         tax_bill._edlab_tax_refresh_refs()
+
+    @api.model
+    def _edlab_split_irrf_by_gross(self, bills):
+        """Redistribute the IRRF withheld across ``bills`` (one author, one
+        company, drafts) in proportion to each bill's gross royalties; the
+        largest bill absorbs the rounding. The total is unchanged."""
+        bills = bills.filtered(lambda m: m.state == "draft").sorted(
+            lambda m: (sum(m.invoice_line_ids.filtered(
+                "edlab_royalty_line_id").mapped("price_subtotal")), m.id))
+        if len(bills) < 2:
+            return
+        company = bills[0].company_id
+        withholding = bills.invoice_line_ids.filtered("edlab_irrf_withholding")
+        total = float_round(-sum(withholding.mapped("price_subtotal")), precision_digits=2)
+        gross = {m: sum(m.invoice_line_ids.filtered(
+            "edlab_royalty_line_id").mapped("price_subtotal")) for m in bills}
+        all_gross = sum(gross.values())
+        if total <= 0 or all_gross <= 0:
+            return
+        remaining = total
+        for index, move in enumerate(bills):
+            if index < len(bills) - 1:
+                part = float_round(total * gross[move] / all_gross, precision_digits=2)
+            else:
+                part = float_round(remaining, precision_digits=2)
+            remaining -= part
+            line = move.invoice_line_ids.filtered("edlab_irrf_withholding")[:1]
+            if line:
+                cmds = [(1, line.id, {"price_unit": -part})]
+            else:
+                cmds = [(0, 0, {
+                    "name": _("IRRF withheld - %s") % move.partner_id.name,
+                    "quantity": 1.0,
+                    "price_unit": -part,
+                    **company._contract_tax_line_vals(),
+                    "tax_ids": [(6, 0, [])],
+                    "edlab_irrf_withholding": True,
+                })]
+            move.sudo().write({"invoice_line_ids": cmds})
+            # The books the author bought come off the NET, never below zero
+            # (author_purchase): a heavier tax may leave less room for them.
+            offset = move.invoice_line_ids.filtered(
+                lambda l: "edlab_purchase_offset" in l._fields and l.edlab_purchase_offset)[:1]
+            if offset:
+                net_before_offset = gross[move] - part
+                room = max(float_round(net_before_offset, precision_digits=2), 0.0)
+                if -offset.price_subtotal > room:
+                    move.sudo().write({"invoice_line_ids": [
+                        (1, offset.id, {"price_unit": -room})]})
+            move._edlab_sync_tax_bill()
 
     def _edlab_remove_from_tax_bill(self):
         """Drop this author bill's lines from its (draft) tax bill; a posted

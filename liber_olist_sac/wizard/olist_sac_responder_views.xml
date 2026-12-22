@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_olist_sac_responder_form" model="ir.ui.view">
+        <field name="name">olist.sac.responder.form</field>
+        <field name="model">olist.sac.responder</field>
+        <field name="arch" type="xml">
+            <form string="Responder com modelo">
+                <group>
+                    <field name="order_id" readonly="1"
+                           options="{'no_open': True}"/>
+                    <field name="template_id" options="{'no_create': True}"/>
+                    <field name="usa_previsao" invisible="1"/>
+                </group>
+                <group string="Previsão da próxima remessa"
+                       invisible="not usa_previsao">
+                    <group>
+                        <field name="previsao_tipo" widget="radio"
+                               options="{'horizontal': true}"/>
+                        <field name="previsao_dias"
+                               readonly="previsao_tipo != 'n'"/>
+                        <field name="previsao_data"/>
+                    </group>
+                    <group>
+                        <field name="itens_pendentes" nolabel="1" colspan="2"
+                               placeholder="Nenhuma saída por validar neste pedido."/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_abrir_email" type="object"
+                            string="Montar o e-mail" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button special="cancel" string="Cancelar"
+                            data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

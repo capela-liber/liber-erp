@@ -1,0 +1,144 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_accounting_close.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">Fechamento mensal</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">O mês que vai para o contador deixa de ser uma rotina na mão de alguém e passa a ser um registro: conferido, empacotado, enviado, e com prova do que foi enviado.</p>
+
+      <h2 id="visao-geral" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Visão geral</h2>
+      <p style="margin:0 0 12px;">Todo mês alguém exporta três listas para planilha, junta os arquivos XML das notas e
+      manda tudo por e-mail ao contador. Feito à mão, isso quebra de um jeito que ninguém
+      enxerga: a lista do Odoo exporta a <strong style="color:#251d2b;">página carregada</strong>, que são oitenta
+      registros, e a planilha que chega ao contador parece inteira.</p>
+      <p style="margin:0 0 12px;">Um mês real desta casa tinha 200 notas de cliente e 98 contas a pagar. As três
+      planilhas enviadas tinham exatamente oitenta linhas cada. O contador conferiu um mês pela
+      metade e não achou nada de errado — porque nada parecia errado.</p>
+      <p style="margin:0 0 12px;">Este módulo faz o mês virar um registro com três atos, nesta ordem.</p>
+
+      <table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <thead><tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Ato</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">O que faz</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><strong style="color:#251d2b;">Conferir</strong></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Roda a lista de conferências do período e diz o que impede o mês de fechar, antes de qualquer arquivo existir.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><strong style="color:#251d2b;">Empacotar</strong></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Monta um ZIP por empresa e mês: os XMLs, as três planilhas de sempre — agora inteiras — e a folha de conferência.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><strong style="color:#251d2b;">Enviar</strong></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Manda ao contador com os números no corpo da mensagem, e guarda quem enviou, quando, e em que versão.</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin:0 0 12px;">Não há quarto ato. O fluxo é de mão única por decisão: o contador não tem acesso ao
+      sistema, e nada volta por aqui.</p>
+
+      <h2 id="configuracao" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Configuração</h2>
+      <p style="margin:0 0 12px;">Dois campos, ambos <strong style="color:#251d2b;">por empresa</strong>, em
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Contabilidade<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Configuração<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Definições</span>, no bloco
+      <span class="field" style="font-weight:600;color:#251d2b;">Pacote mensal para a contabilidade</span>:</p>
+
+      <table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <thead><tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Campo</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Para que serve</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Contador</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">O <strong style="color:#251d2b;">contato</strong> que recebe o pacote — um por empresa, porque cada uma tem a sua escrituração e muitas vezes o seu contador. O e-mail usado é o da ficha dele, e aparece ao lado assim que você escolhe.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Incluir os documentos das contas</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Põe no pacote todo arquivo anexado às contas do mês — nota, boleto e comprovante. Desligado por padrão.</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin:0 0 12px;">O destinatário é um contato, e não um endereço digitado à mão, porque
+      o escritório de contabilidade tem nome, documento e histórico do que lhe
+      foi mandado. Se o contato escolhido não tiver e-mail na ficha, o envio
+      recusa e diz de quem é a ficha que falta preencher — em vez de descobrir
+      isso na hora de fechar o mês.</p>
+
+      <p style="margin:0 0 12px;">O segundo interruptor tem um custo que vale conhecer antes de ligá-lo: num mês real, os
+      anexos das contas a pagar levam o pacote de pouco mais de um megabyte para cerca de trinta,
+      que é mais do que o e-mail carrega. Um contador que só confere os números não precisa
+      deles; um que escritura a partir dos nossos documentos, sim.</p>
+
+      <h2 id="dia-a-dia" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">O dia a dia</h2>
+      <p style="margin:0 0 12px;">O fechamento mora em
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Faturamento<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Contabilidade<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Fechamento<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Fechamento Mensal</span>,
+      que é onde o Odoo já guarda o que fecha período.</p>
+
+      <ol class="steps" style="margin:0 0 16px 22px;padding:0;">
+        <li style="margin:0 0 7px;">Abra um registro novo. Ele já nasce com a sua empresa e com o <strong style="color:#251d2b;">mês
+        passado</strong>, que é o que se fecha — o corrente ainda está andando. Escolher um dia
+        qualquer fecha o mês inteiro dele.</li>
+        <li style="margin:0 0 7px;">Clique <span class="field" style="font-weight:600;color:#251d2b;">Conferir o mês</span>. A lista de conferências aparece, com
+        a gravidade de cada uma e o detalhe de cada achado.</li>
+        <li style="margin:0 0 7px;">Clique <span class="field" style="font-weight:600;color:#251d2b;">Montar o pacote</span>. O ZIP fica no registro, com o
+        resumo do período ao lado.</li>
+        <li style="margin:0 0 7px;">Clique <span class="field" style="font-weight:600;color:#251d2b;">Enviar ao contador</span>. O e-mail sai com o ZIP anexado e
+        os números no corpo.</li>
+      </ol>
+
+      <p style="margin:0 0 12px;">As conferências são estas, e o que cada uma quer dizer:</p>
+
+      <table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <thead><tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Conferência</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Gravidade</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">O que significa</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Lançamentos ainda em rascunho</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Impede</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Rascunho é mês não fechado, e ele não viaja em planilha nenhuma.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Lançamentos postados que não fecham</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Impede</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Débito e crédito não batem; estes recusam conciliação e distorcem todos os totais.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Notas postadas sem XML</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Olhar</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">A nota está na planilha e o XML não está no pacote.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">XMLs sem nota no sistema</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Olhar</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Uma nota foi emitida e a contabilidade nunca a viu. É a metade que planilha nenhuma pega sozinha.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Buracos na numeração</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Olhar</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Número que não existe de nenhum lado: nem postado, nem cancelado.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Contas bancárias sem extrato</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Olhar</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Sem extrato, o lado bancário do mês fica sem conferência.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Linhas de banco não conciliadas</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Olhar</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Dinheiro que se moveu sem lançamento atrás.</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin:0 0 12px;">Vermelho não impede enviar. Ele impede enviar <strong style="color:#251d2b;">sem saber</strong>, que é o defeito
+      que o módulo existe para consertar.</p>
+
+      <h2 id="o-pacote" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">O que vai no pacote</h2>
+      <p style="margin:0 0 12px;">O ZIP traz os XMLs do período separados por pasta — saídas, entradas, internas,
+      canceladas e eventos, com a <code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">relacao.csv</code> listando cada arquivo — mais quatro
+      planilhas.</p>
+
+      <table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <thead><tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Planilha</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">O que traz</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">00_CONFERENCIA</code></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Os totais do período e as conferências, com uma aba de pendências item a item.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">01_RECEBIMENTOS</code></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">O dinheiro que entrou, uma linha por movimento de banco ou caixa, com o elo para a nota que ele liquidou.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">02_CONTAS-A-PAGAR</code></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">As contas do mês, canceladas incluídas — elas são documento a mostrar, e ficam fora do total.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">03_FATURAMENTO</code></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">As notas do mês, com posição fiscal, situação de pagamento e conta de receita.</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin:0 0 12px;">As colunas são as mesmas que o contador já recebia. Isso é de propósito: quem confere
+      trabalha de memória, olhando sempre para o mesmo lugar da folha. O que muda não é a forma
+      da planilha — é que ela passa a vir inteira.</p>
+
+      <p style="margin:0 0 12px;">A única coluna nova é a <span class="field" style="font-weight:600;color:#251d2b;">Natureza</span> dos recebimentos, e ela
+      existe por um motivo prático. Numa casa com empresas do mesmo grupo, um mês de meio milhão
+      faturado pode ver quase dois milhões entrarem na conta corrente, porque transferência entre
+      empresas também é dinheiro entrando. Sem a coluna, quem confere lê a diferença como venda.</p>
+
+      <h2 id="o-email" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">O e-mail é o conhecimento de embarque</h2>
+      <p style="margin:0 0 12px;">O corpo da mensagem traz os números, e não só o anexo: quantas notas, quanto faturado,
+      quantas contas, quanto entrou, quantos XMLs. O contador lê ali o que <strong style="color:#251d2b;">deveria</strong>
+      encontrar no ZIP, e reclama quando não bate.</p>
+      <p style="margin:0 0 12px;">É o que faltava. Um anexo mudo não deixa ninguém perceber que faltam cento e vinte notas.</p>
+
+      <h2 id="versoes" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Versões</h2>
+      <p style="margin:0 0 12px;">Um pacote já enviado não se reescreve. Corrigido, ele nasce como <strong style="color:#251d2b;">versão 2</strong>,
+      e o registro diz que a que está com o contador ficou desatualizada. Sem isso, um reenvio
+      corrigido deixa duas verdades circulando e ninguém sabe qual delas está do outro lado.</p>
+
+      <h2 id="limitacoes" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Limitações conhecidas</h2>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Nada volta por aqui.</strong> O módulo não recebe guias, balancete nem
+        classificações do contador. Isso não é falta: é o desenho, para o fluxo de mão única de
+        quem manda documentos a um escritório que não tem acesso ao sistema.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Uma empresa por pacote.</strong> Um grupo com seis empresas fecha seis vezes.
+        Cada uma tem a sua escrituração, e misturá-las num ZIP só criaria o trabalho de
+        separá-las de novo.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Os recebimentos são todo o dinheiro que entrou</strong> em contas de banco e
+        caixa da empresa, e não apenas o que liquida nota de cliente. A coluna
+        <span class="field" style="font-weight:600;color:#251d2b;">Natureza</span> separa os dois, e o resumo do e-mail traz a quebra.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">A conferência lê o que existe.</strong> Numa base recém-migrada ela vai achar
+        muito — e isso é o retrato correto do que está no banco, não um defeito do módulo. Costuma
+        ser a primeira surpresa útil que ele dá.</li>
+      </ul>
+
+      <div class="seealso" style="border:1px solid #e5dbee;border-radius:12px;background:#f1eaf6;padding:16px 20px;margin:32px 0 0;">
+        <strong style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#5d5266;">Ver também</strong>
+        <ul style="margin:0 0 14px 22px;padding:0;">
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_nfe_xml.html" target="_blank" rel="noopener" style="color:#6e2f91;">Painel de XML</a> — de onde vêm os arquivos das notas e os eventos de cancelamento e carta de correção.</li>
+        </ul>
+      </div><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_accounting_close.html" target="_blank" rel="noopener" style="color:#6e2f91;">Fechamento mensal</a>.</p></div>

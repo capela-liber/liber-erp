@@ -73,7 +73,7 @@ class RoyaltyStatementReport(models.AbstractModel):
             "statements": {
                 partner.id: dict(partner.with_context(
                     lang=partner.lang or self.env.lang or "pt_BR",
-                )._edlab_royalty_statement(date_to=date_to),
+                )._edlab_royalty_statement_print(date_to=date_to),
                     no_window=bool(data.get("no_window")))
                 for partner in partners
             },

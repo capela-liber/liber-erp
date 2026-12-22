@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sem quadro próprio (dono, 15/12/2026): o kanban é uma das visões do
+         Acompanhamento, com as colunas que a equipe cria. -->
+    <menuitem id="menu_olist_sac_avulso"
+              name="E-mails sem pedido"
+              parent="liber_olist_monitor.menu_olist_sac"
+              action="action_olist_sac_avulso"
+              sequence="8"/>
+
+    <!-- O texto das respostas se mexe pouco e se lê no assistente: mora em
+         Configurações, ao lado das contas (pedido do dono). -->
+    <menuitem id="menu_olist_sac_modelos"
+              name="Modelos de resposta do SAC"
+              parent="liber_olist.menu_olist_config"
+              action="action_olist_sac_modelos"
+              groups="base.group_system,liber_olist.group_olist_operador"
+              sequence="45"/>
+</odoo>

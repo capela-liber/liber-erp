@@ -63,9 +63,9 @@ msgid ""
 "<em>The amount at the time is what the sales added up to in that year's "
 "money. The factor is the correction accumulated by the index shown, from the"
 " month of each sale to the reference month; the corrected amount is the base"
-" the percentage was applied to. These royalties are already included in the "
-"table above.</em>"
-msgstr "<em>O valor da época é o que as vendas somaram no dinheiro daquele ano. O fator é a correção acumulada pelo índice indicado, do mês de cada venda até o mês de referência; o valor corrigido é a base sobre a qual o percentual foi aplicado. Estes direitos já estão incluídos no quadro acima.</em>"
+" the percentage was applied to. This table does not add to the total: it "
+"details the earlier sales already included in the royalties above.</em>"
+msgstr "<em>O valor da época é o que as vendas somaram no dinheiro daquele ano. O fator é a correção acumulada pelo índice indicado, do mês de cada venda até o mês de referência; o valor corrigido é a base sobre a qual o percentual foi aplicado. Este quadro não soma ao total: ele detalha as vendas anteriores já incluídas no quadro de direitos acima.</em>"
 
 #. module: liber_copyright_contracts_legacy
 #. odoo-python
@@ -1717,7 +1717,50 @@ msgstr "Ano"
 msgid "e.g. IPCA"
 msgstr "ex.: IPCA"
 
+
 #. module: liber_copyright_contracts_legacy
 #: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_legacy.report_royalty_statement_legacy
-msgid "sales before the system: monetary correction by year"
-msgstr "vendas anteriores ao sistema: correção monetária por ano"
+msgid "Total (already in the royalties above)"
+msgstr "Total (já incluído no quadro de direitos)"
+
+
+
+
+
+#. module: liber_copyright_contracts_legacy
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_legacy.report_royalty_statement_legacy_split
+msgid "Regular sales"
+msgstr "Vendas regulares"
+
+#. module: liber_copyright_contracts_legacy
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_legacy.report_royalty_statement_legacy_split
+msgid "Total royalties"
+msgstr "Direitos autorais totais"
+
+#. module: liber_copyright_contracts_legacy
+#. odoo-python
+#: code:addons/liber_copyright_contracts_legacy/models/res_partner.py:0
+msgid "Sales before %(year)s"
+msgstr "Vendas anteriores a %(year)s"
+
+#. module: liber_copyright_contracts_legacy
+#. odoo-python
+#: code:addons/liber_copyright_contracts_legacy/models/res_partner.py:0
+msgid "Sales before %(year)s (detailed below)"
+msgstr "Vendas anteriores a %(year)s (detalhe abaixo)"
+
+#. module: liber_copyright_contracts_legacy
+#. odoo-python
+#: code:addons/liber_copyright_contracts_legacy/models/res_partner.py:0
+msgid ""
+"detail of the sales before %(year)s (already in the total above): "
+"correction by year"
+msgstr ""
+"detalhe das vendas anteriores a %(year)s (já incluídas no total acima): "
+"correção por ano"
+
+#. module: liber_copyright_contracts_legacy
+#. odoo-python
+#: code:addons/liber_copyright_contracts_legacy/models/res_partner.py:0
+msgid "includes %(qty)s copies sold before %(year)s:"
+msgstr "inclui %(qty)s exemplares vendidos antes de %(year)s:"

@@ -28,3 +28,6 @@ from . import test_isbn_antigo_na_nota
 from . import test_carimbo_last_sync
 from . import test_desconto_no_pedido
 from . import test_tour_relatorio_clientes
+from . import test_frete_gratis_nao_e_desconto
+from . import test_vigia_estoque
+from . import test_endereco

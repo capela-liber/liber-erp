@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Liber Sign (assinatura eletrônica nas funções da casa)',
-    'version': '19.0.1.0.0',
-    'summary': 'O Jurídico com acesso pleno ao Sign da OCA',
+    'version': '19.0.1.1.0',
+    'summary': 'O Jurídico com acesso pleno ao Sign da OCA; certificado anexado ao contrato',
     'description': """
 Ponte entre o `sign_oca` (assinatura eletrônica da OCA, vendorado aqui) e o
 `liber_roles` (as funções da casa).
@@ -19,12 +19,21 @@ o Sign em toda base, inclusive no prod, sem ninguém pedir. Aqui o Sign entra
 onde se instala o `liber_sign`, e só lá. E a cópia da OCA não é tocada.
 
 Ver `_mds/PERFIS.md`, seção Jurídico.
+
+Arquivo final com certificado (11/12/2026): o `sign_oca` só gera o
+Certificado de Assinatura quando alguém o imprime, e não o guarda. Aqui,
+quando o último signatário assina, nasce UM arquivo: o documento assinado com
+o certificado nas páginas finais. Ele é anexado ao pedido e, se o pedido
+aponta para um registro (o contrato), a esse registro; e é o único anexo do
+e-mail final. Pedidos assinados antes ganham o botão "Gerar arquivo final".
 """,
     'author': 'EdLab Press',
     'category': 'Productivity',
     'depends': ['sign_oca', 'liber_roles'],
     'data': [
         'security/liber_sign_groups.xml',
+        'views/sign_oca_request_views.xml',
+        'reports/signature_certificate.xml',
     ],
     'assets': {
         'web.assets_backend': [

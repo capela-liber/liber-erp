@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fair_nfce" model="ir.ui.view">
+        <field name="name">res.config.settings.form.fair.nfce</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="liber_fairs_pos.res_config_settings_view_form_fair_registers"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='fair_registers_setting_container']" position="inside">
+                <setting string="Fair registers issue NFC-e"
+                         help="Every new fair starts issuing the fiscal coupon at its registers, and each fair may turn it off. Needs the company's CSC registered at Focus.">
+                    <field name="fair_nfce_enabled"/>
+                    <div class="row" invisible="not fair_nfce_enabled">
+                        <label for="fair_nfce_operacao_id" string="Operation" class="col-lg-3 o_light_label"/>
+                        <field name="fair_nfce_operacao_id" placeholder="104"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

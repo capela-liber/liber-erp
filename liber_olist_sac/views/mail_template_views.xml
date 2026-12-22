@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mail_template_form_sac" model="ir.ui.view">
+        <field name="name">mail.template.form.olist.sac</field>
+        <field name="model">mail.template</field>
+        <field name="inherit_id" ref="mail.email_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='model']" position="after">
+                <field name="olist_sac" invisible="model != 'olist.order'"/>
+                <field name="olist_sac_previsao"
+                       invisible="model != 'olist.order' or not olist_sac"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Os modelos do SAC à mão de quem atende: o texto é da casa, e
+         mudá-lo não pede programador. -->
+    <record id="action_olist_sac_modelos" model="ir.actions.act_window">
+        <field name="name">Modelos de resposta</field>
+        <field name="res_model">mail.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('model', '=', 'olist.order'), ('olist_sac', '=', True)]</field>
+        <field name="context">{'default_model': 'olist.order', 'default_olist_sac': True, 'default_use_default_to': True, 'default_email_layout_xmlid': 'liber_olist_sac.mail_layout_sac'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nenhum modelo de resposta</p>
+            <p>Os textos que o SAC usa para responder ao comprador. Dentro do
+               texto, os campos do pedido entram como parâmetros: o número, o
+               rastreio, o prazo em dias úteis e a data prometida.</p>
+        </field>
+    </record>
+</odoo>

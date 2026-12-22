@@ -3,11 +3,11 @@ import { registry } from "@web/core/registry";
 
 /* O caminho inteiro da feira, na tela, com o perfil de quem a opera.
  *
- * Despachar -> conferir a chegada em Recebimentos -> contar a mesa e fechar
+ * Despachar -> conferir a chegada no botão Recebimentos da feira -> contar a mesa e fechar
  * o dia. É o percurso que a equipe faz de verdade, e é justamente o que o
  * teste de ORM não enxerga: o direito de LER stock.picking na lista de
- * Recebimentos, o botão de cabeçalho que só aparece com linhas marcadas, a
- * seção do menu dentro do aplicativo e a coluna editável do fechamento.
+ * Recebimentos, o botão de cabeçalho que só aparece com linhas marcadas, o
+ * botão da ficha da feira e a coluna editável do fechamento.
  *
  * Os passos casam com os rótulos em PORTUGUÊS porque o usuário do tour nasce
  * em pt_BR: é assim que a tela chega para quem trabalha a feira. */
@@ -40,8 +40,10 @@ registry.category("web_tour.tours").add("fair_full_tour", {
             content: "A feira está em curso",
         },
         {
-            trigger: ".o_menu_sections a:contains('Recebimentos')",
-            content: "Ir para Recebimentos, onde a praça confere",
+            // Recebimentos é um botão DA FEIRA desde 27/11/2026, não mais um
+            // item do menu: a praça confere a carga da feira dela.
+            trigger: "button[name='action_view_receipts']",
+            content: "Ir para os Recebimentos desta feira, onde a praça confere",
             run: "click",
         },
         {
@@ -67,17 +69,20 @@ registry.category("web_tour.tours").add("fair_full_tour", {
             content: "A carga desta feira saiu da fila",
         },
         {
-            trigger: ".o_menu_sections a:contains('Fechamentos diários')",
-            content: "Ir para o fechamento do dia",
+            // Fechamentos diários saiu do menu em 27/11/2026: o dia se fecha
+            // a partir do evento. Volta-se à ficha pela trilha.
+            trigger: ".o_breadcrumb .o_back_button",
+            content: "Voltar à ficha da feira",
             run: "click",
         },
         {
-            // A lista de fechamentos abre AGRUPADA POR FEIRA e filtrada nas
-            // que estão na praça: com três feiras rodando, o que existe na
-            // tela é cabeçalho de grupo, não linha.
-            trigger: ".o_group_header:contains('Feira do Tour Completo')",
-            content: "Abrir o grupo da feira do tour",
+            trigger: ".o_form_view button[name='action_view_days']",
+            content: "Ir para os dias desta feira",
             run: "click",
+        },
+        {
+            trigger: ".o_list_view .o_data_row",
+            content: "Os fechamentos desta feira, e só os dela",
         },
         {
             trigger: ".o_data_row .o_data_cell",

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_metabrasil_send_metadata,metabrasil.send metadata,model_metabrasil_send,group_metabrasil_metadata,1,1,1,0
+access_metabrasil_send_admin,metabrasil.send admin,model_metabrasil_send,base.group_system,1,1,1,1
+access_metabrasil_send_line_metadata,metabrasil.send.line metadata,model_metabrasil_send_line,group_metabrasil_metadata,1,0,1,0
+access_metabrasil_send_line_admin,metabrasil.send.line admin,model_metabrasil_send_line,base.group_system,1,1,1,1
+access_metabrasil_files_wizard,metabrasil.files.wizard,model_metabrasil_files_wizard,group_metabrasil_files,1,1,1,1
+access_metabrasil_files_wizard_line,metabrasil.files.wizard.line,model_metabrasil_files_wizard_line,group_metabrasil_files,1,1,1,1
+access_metabrasil_onix_wizard,metabrasil.onix.wizard,model_metabrasil_onix_wizard,group_metabrasil_metadata,1,1,1,1
+access_metabrasil_onix_wizard_line,metabrasil.onix.wizard.line,model_metabrasil_onix_wizard_line,group_metabrasil_metadata,1,1,1,1

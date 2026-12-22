@@ -74,12 +74,24 @@ registry.category("web_tour.tours").add("fair_pos_death_tour", {
             run: "click",
         },
         {
-            trigger: "button[name='action_return']",
+            // Fechamento desde 29/11/2026. A feira do tour acaba hoje, e até
+            // o fim do último dia o botão pergunta antes de fechar.
+            trigger: "button[name='action_ask_early_closing']",
             content: "Encerrar a feira: é isto que fecha os caixas",
             run: "click",
         },
         {
-            trigger: ".o_form_view:not(:has(button[name='action_return']))",
+            trigger: ".modal .o_field_widget[name='reason'] textarea",
+            content: "O motivo de fechar antes do dia seguinte",
+            run: "edit A praça encerrou e a equipe já embalou tudo.",
+        },
+        {
+            trigger: ".modal footer button[name='action_confirm']",
+            content: "Fechar a feira agora",
+            run: "click",
+        },
+        {
+            trigger: ".o_form_view .o_statusbar_status button.o_arrow_button_current[data-value='returned']",
             content: "A feira voltou, e os caixas com ela",
         },
     ],

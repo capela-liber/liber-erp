@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Os prazos ficam na própria conta: cada empresa tem a sua e o seu
+         ritmo. Nenhum menu novo de configuração. -->
+    <record id="view_olist_account_form_monitor" model="ir.ui.view">
+        <field name="name">olist.account.form.monitor</field>
+        <field name="model">olist.account</field>
+        <field name="inherit_id" ref="liber_olist.view_olist_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Acompanhamento dos pedidos" name="monitor">
+                    <!-- Agrupado pelo que cada número faz com a gravidade:
+                         o que acende Alerta, o que acende Crítico. Era uma
+                         lista só, e o dono pediu (14/12/2026) para enxergar e
+                         mexer nos tempos de cada nível. -->
+                    <group string="Vira Alerta quando passa de">
+                        <field name="monitor_prazo_nota"/>
+                        <field name="monitor_prazo_pacote"/>
+                        <field name="monitor_prazo_backorder"/>
+                    </group>
+                    <group string="Vira Crítico quando chega a">
+                        <field name="monitor_critico_espera"/>
+                        <field name="monitor_critico_backorder"/>
+                    </group>
+                    <group string="Depois que sai da casa">
+                        <field name="monitor_prazo_entrega"/>
+                        <field name="monitor_reler_dias"/>
+                    </group>
+                    <group string="Pedido especial">
+                        <field name="monitor_valor_especial"/>
+                        <field name="monitor_especial_com_frete"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

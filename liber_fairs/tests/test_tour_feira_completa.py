@@ -110,7 +110,7 @@ class TestTourFeiraCompleta(HttpCase):
         for linha in dia.line_ids:
             linha.qty_counted = max(0, linha.qty_expected - 3)
         dia.action_close()
-        volta = passada.action_return()
+        volta = passada.with_context(fair_early_closing=True).action_return()
         if volta.state in ('done', 'cancel'):
             return volta
         volta.action_assign()

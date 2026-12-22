@@ -270,3 +270,56 @@ class TestRemessaCancelamento(TransactionCase):
         self.assertEqual(nota.state, 'cancel')
         self.assertEqual(baixa.state, 'cancel',
                          "a baixa ficou lançada sozinha: meia contabilidade")
+
+    def test_cancelar_e_repostar_baixa_de_novo(self):
+        """A remessa cancelada e repostada volta a ser baixada.
+
+        Rascunho, cancelar, rascunho de novo, postar: a NF-e voltou da SEFAZ e
+        a nota foi reaberta. A baixa cancelada continuava no elo, e o post não
+        criava outra -- o cliente da consignação ficava devendo.
+        """
+        nota = self._nota()
+        primeira = nota.remessa_settle_move_id
+        nota.button_draft()
+        nota.button_cancel()
+        nota.button_draft()
+        nota.action_post()
+        self.assertEqual(primeira.state, 'cancel',
+                         "a baixa cancelada é história: fica cancelada")
+        nova = nota.remessa_settle_move_id
+        self.assertTrue(nova and nova != primeira,
+                        "repostar a nota não gerou baixa nova")
+        self.assertEqual(nova.state, 'posted')
+        self.assertEqual(nota.amount_residual, 0.0,
+                         "a remessa repostada voltou a cobrar o cliente")
+        self.assertIn(nota.payment_state, ('paid', 'in_payment'))
+
+    def test_rascunho_e_repostar_sem_cancelar_nao_duplica(self):
+        """Sem cancelar, a baixa segue lançada: repostar não cria a segunda."""
+        nota = self._nota()
+        primeira = nota.remessa_settle_move_id
+        nota.button_draft()
+        nota.action_post()
+        self.assertEqual(nota.remessa_settle_move_id, primeira)
+        self.assertEqual(primeira.state, 'posted')
+        self.assertEqual(nota.amount_residual, 0.0)
+        baixas = self.env['account.move'].search(
+            [('ref', 'ilike', nota.name), ('move_type', '=', 'entry'),
+             ('state', '=', 'posted')])
+        self.assertEqual(len(baixas), 1, "repostar duplicou a baixa")
+
+    def test_repostar_sem_posicao_fiscal_e_barrado(self):
+        """A remessa que voltou sem posição fiscal não posta.
+
+        Cancelada e reaberta, a nota voltou sem posição fiscal e foi repostada
+        -- e a NF-e saiu da tela como venda (CFOP 6101). Uma remessa sem a
+        posição que a quita não posta: a recusa vem antes da emissão.
+        """
+        from odoo.exceptions import UserError
+        nota = self._nota()
+        nota.button_draft()
+        nota.button_cancel()
+        nota.button_draft()
+        nota.fiscal_position_id = False
+        with self.assertRaises(UserError):
+            nota.action_post()

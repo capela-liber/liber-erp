@@ -153,3 +153,50 @@ class TestVendaDiaria(TransactionCase):
         # Sem a conta da empresa, aí sim: o aviso nomeia o título.
         fair.company_id.fair_income_account_id = False
         self.assertEqual(fair._avisar_titulos_sem_receita(livro), livro)
+
+    def test_vendas_por_dia_e_titulo(self):
+        # O botão "Por título": a análise do PDV recortada nos caixas da
+        # feira, com o livro vendido e a quantidade, por dia.
+        fair = self.feiras['Feira da Venda Diária']
+        acao = fair.action_view_sales_by_title()
+        self.assertEqual(acao['res_model'], 'report.pos.order')
+        self.assertEqual([t for _v, t in acao['views']],
+                         ['pivot', 'graph', 'list'])
+        Analise = self.env['report.pos.order'].with_user(self.pessoas['manager'])
+        linhas = Analise._read_group(
+            acao['domain'], ['date:day', 'product_id'], ['product_qty:sum'])
+        self.assertEqual(len(linhas), 1)
+        _dia, livro, qtd = linhas[0]
+        self.assertEqual(livro.name, 'Livro da Venda Diária')
+        self.assertEqual(qtd, 1)
+        # A outra feira não entra.
+        outra = self.feiras['Outra Feira'].action_view_sales_by_title()
+        self.assertFalse(Analise._read_group(
+            outra['domain'], ['product_id'], ['product_qty:sum']))
+
+    def test_a_lista_de_eventos_mostra_o_total_vendido(self):
+        fair = self.feiras['Feira da Venda Diária']
+        lista = self.env['event.fair'].with_user(self.pessoas['manager']) \
+            .get_views([(False, 'list')])['views']['list']['arch']
+        self.assertIn('pos_amount_total', lista)
+        self.assertEqual(fair.pos_amount_total, 40.0)
+
+    def test_titulo_curto_nas_vendas_da_feira(self):
+        # "ISBN · título…", o rótulo das planilhas da Amazon e do Olist.
+        Produto = self.env['product.product']
+        longo = Produto.create({
+            'name': 'A miséria brasileira: Do golpe militar à crise social',
+            'default_code': '9786551590016'})
+        curto = Produto.create({'name': 'Teia', 'default_code': '9786551590085'})
+        sem_isbn = Produto.create({'name': 'Ecobag'})
+        rotulos = (longo | curto | sem_isbn).with_context(
+            fair_short_title=True).mapped('display_name')
+        self.assertEqual(rotulos[0], '9786551590016 · A miséria brasileira: Do golpe mi…')
+        self.assertEqual(len(rotulos[0].split(' · ')[1]), 34)
+        self.assertEqual(rotulos[1], '9786551590085 · Teia')
+        self.assertEqual(rotulos[2], '— · Ecobag')
+        # Fora da tela de vendas da feira, o nome de sempre.
+        self.assertIn('crise social', longo.display_name)
+        # A ação das vendas põe a chave.
+        acao = self.feiras['Feira da Venda Diária'].action_view_sales_by_title()
+        self.assertTrue(acao['context'].get('fair_short_title'))

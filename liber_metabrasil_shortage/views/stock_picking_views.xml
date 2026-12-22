@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_shortage" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.liber.shortage</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_assign']" position="after">
+                <field name="can_refuse_shortage" invisible="1"/>
+                <button name="action_refuse_shortage" type="object"
+                        string="Dropship" class="btn-danger"
+                        invisible="not can_refuse_shortage"
+                        groups="stock.group_stock_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_shortage_sales" type="object"
+                        class="oe_stat_button" icon="fa-reply"
+                        invisible="shortage_sale_count == 0">
+                    <field name="shortage_sale_count" widget="statinfo"
+                           string="Attached Order"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

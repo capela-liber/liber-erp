@@ -324,3 +324,32 @@ o job para sempre). Não pelo `lastcall`: o executor o grava com o relógio do
 INÍCIO da última execução, e a conta que terminasse nela seria dada como varrida na
 noite seguinte. Seis testes em `TestPushDuasContas`; com o modelo antigo, a
 primeira conta sobe cada livro duas vezes e eles falham.
+
+## 23. O estoque estava certo à noite e errado de dia (2026-12-14)
+
+O dono: "o estoque do Olist parece desatualizado de novo — bem grave". O prod dizia o
+contrário do que a memória dos §21–22 sugeria: o push **rodou e terminou** nas duas contas
+(de madrugada), e os livros voltaram `status: OK`.
+
+O defeito era de desenho: o push sobe **uma vez por noite**. Na manhã de 14/12, entre 9h44 e
+11h57, o Odoo concluiu 101 movimentos — venda direta (79 un.), consignação (65), bonificação
+(236), ajustes — e o Olist seguiu oferecendo esses exemplares até a noite. As saídas do tipo
+Marketplaces não importam: o próprio Olist já as baixou.
+
+**Correção, em duas partes.**
+
+1. `cron_push_stock_mudados`, de hora em hora: sobe só os livros com `stock.move` concluído
+   desde a última passada (`stock_push_mudados_desde`). Dezenas de chamadas por dia. Não roda
+   com a varredura noturna no meio (cursor > 0). Nasce **desarmado**, como todo cron que
+   escreve no Olist.
+2. `cron_vigiar_estoque`, a cada 3 h, só leitura: posta no #Administrators (`capela.alert`)
+   quando o cron do push está desarmado, quando a última varredura completa tem mais de 36 h,
+   ou quando um quinto do catálogo voltou recusado. O alerta de cron do `edlab_stack` só fala
+   quando o job **levanta**, e nenhum dos incidentes de estoque depois de agosto levantou: um
+   livro recusado (token vencido, por exemplo) não levanta, e por isso a varredura passou a
+   guardar o placar (`stock_push_ok_ultima` / `stock_push_erros_ultima`). Avisa uma vez por
+   problema e outra quando ele se resolve.
+
+**Ainda aberto:** o `nextcall` do push noturno é 02:00 **UTC**, isto é, 23h em Brasília — a
+mesma armadilha de fuso do §6-quater. Não é defeito grave (o comércio já esfriou), mas o
+comentário do XML diz "de madrugada" e não é.

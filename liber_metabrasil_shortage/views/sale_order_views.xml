@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_inherit_shortage" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.liber.shortage</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">110</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="after">
+                <widget name="web_ribbon" title="Dropship" bg_color="text-bg-warning"
+                        invisible="not shortage_origin_id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_shortage_origin" type="object"
+                        class="oe_stat_button" icon="fa-level-up"
+                        invisible="not shortage_origin_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Original Order</span>
+                        <field name="shortage_origin_id" readonly="1"
+                               options="{'no_open': True}" class="o_stat_value"/>
+                    </div>
+                </button>
+                <button name="action_view_shortage_children" type="object"
+                        class="oe_stat_button" icon="fa-reply"
+                        invisible="shortage_child_count == 0">
+                    <field name="shortage_child_count" widget="statinfo"
+                           string="Attached Order"/>
+                </button>
+            </xpath>
+            <xpath expr="//form/sheet" position="before">
+                <div class="alert alert-warning w-100 d-flex align-items-center gap-1"
+                     role="alert" invisible="not shortage_origin_id">
+                    <span>Dropship requested by delivery</span>
+                    <field name="shortage_picking_id" readonly="1"/>
+                </div>
+                <div class="alert alert-info w-100 d-flex align-items-center gap-1"
+                     role="alert" invisible="not shortage_pending">
+                    <span>Part of this order went to dropship; the attached order is waiting for sales.</span>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
+                <field name="shortage_summary" optional="show"/>
+            </xpath>
+            <xpath expr="//page[@name='other_information']" position="inside">
+                <group string="Depot Shortage" name="shortage"
+                       invisible="not shortage_origin_id">
+                    <field name="shortage_origin_id"/>
+                    <field name="shortage_picking_id"/>
+                    <field name="shortage_reason"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_search_inherit_shortage" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.liber.shortage</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter string="Shortage Awaiting Sales" name="shortage_pending"
+                        domain="[('shortage_pending', '=', True)]"/>
+                <filter string="From Depot Shortage" name="from_shortage"
+                        domain="[('shortage_origin_id', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

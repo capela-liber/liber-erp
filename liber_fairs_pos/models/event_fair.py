@@ -753,6 +753,37 @@ class EventFair(models.Model):
                 active_test=False).pos_config_ids.ids)],
         }
 
+    def action_view_sales_by_title(self):
+        """O que a feira vendeu, por dia e por título (25/11/2026).
+
+        "Vendas no caixa" mostra os pedidos, caixa a caixa, e não os livros.
+        Aqui é a Análise de pedidos do próprio PDV recortada nos caixas desta
+        feira: dia nas linhas, título dentro do dia, quantidade e valor.
+
+        Sem campo nem modelo novo, de propósito: pedido feito com a feira na
+        rua, e as instâncias do Mac leem um clone só -- código que um
+        reinício do prod carregue sem `-u` não pode quebrar nada.
+        """
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Sales by day and title'),
+            'res_model': 'report.pos.order',
+            'view_mode': 'pivot,graph,list',
+            'views': [
+                (self.env.ref('liber_fairs_pos.%s' % xmlid).id, tipo)
+                for xmlid, tipo in (
+                    ('view_report_pos_order_pivot_fair', 'pivot'),
+                    ('view_report_pos_order_graph_fair', 'graph'),
+                    ('view_report_pos_order_list_fair', 'list'))
+            ],
+            'search_view_id': [self.env.ref(
+                'liber_fairs_pos.view_report_pos_order_search_fair').id],
+            'domain': [('config_id', 'in', self.with_context(
+                active_test=False).pos_config_ids.ids)],
+            'context': {'group_by': [], 'fair_short_title': True},
+        }
+
     # --- fechar ----------------------------------------------------------
     def action_return(self):
         """Pedir o retorno fecha os caixas, e nessa ordem.

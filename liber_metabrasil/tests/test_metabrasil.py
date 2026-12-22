@@ -51,7 +51,7 @@ class TestMetabrasil(TransactionCase):
         super().setUpClass()
         cls.company = cls.env.company
         cls.printer = cls.env['res.partner'].create({
-            'name': "Metabrasil (teste)", 'company_type': 'company'})
+            'name': "Meta Brasil (teste)", 'company_type': 'company'})
         cls.company.write({
             'metabrasil_enabled': True,
             'metabrasil_mode': 'test',
@@ -69,10 +69,23 @@ class TestMetabrasil(TransactionCase):
             'name': "Livraria Cliente",
             'street': "Rua João XXIII, 987", 'zip': '06730-000',
             'city': "Cotia"})
-        cls.book = cls.env['product.product'].create({
+        # Só pbook vai à gráfica (06/12/2026). Com o Metabooks instalado, um
+        # livro de teste sem tipo seria deixado de fora da varredura; sem ele
+        # não há tipo nenhum e nada se filtra -- daí o dicionário vazio.
+        cls.pbook_vals = cls._metabooks_type_vals('pbook')
+        cls.book = cls.env['product.product'].create(dict({
             'name': "Livro Teste", 'type': 'consu', 'is_storable': True,
-            'list_price': 60.0, 'barcode': '9786583400999'})
+            'list_price': 60.0, 'barcode': '9786583400999'}, **cls.pbook_vals))
         cls.api_cls = type(cls.env['metabrasil.api'])
+
+    @classmethod
+    def _metabooks_type_vals(cls, name):
+        if 'metabooks_product_type' not in cls.env['product.template']._fields:
+            return {}
+        BookType = cls.env['metabooks.book.type']
+        kind = (BookType.search([('name', '=', name)], limit=1)
+                or BookType.create({'name': name}))
+        return {'metabooks_product_type': kind.id}
 
     def _sale(self):
         return self.env['sale.order'].create({
@@ -116,7 +129,7 @@ class TestMetabrasil(TransactionCase):
         self.assertEqual(payload['metodo_envio'], 'CARRO META')
         self.assertEqual(payload['cpf_cnpj'], '12345678000190')
         self.assertEqual(payload['cep_entrega'], '06700-930')  # our depot
-        # bairro_entrega is required by Metabrasil; a missing one is a hard 400
+        # bairro_entrega is required by Meta Brasil; a missing one is a hard 400
         self.assertEqual(payload['bairro_entrega'], 'Vila Guilherme')
         self.assertEqual(len(payload['listaItems']), 1)
         self.assertEqual(payload['listaItems'][0]['referenciaISBN'],
@@ -332,7 +345,7 @@ class TestMetabrasil(TransactionCase):
         which would die at the same book on every run."""
         Product = self.env['product.template']
         for index in range(4):
-            Product.create({'name': "Lote %s" % index,
+            Product.create({**self.pbook_vals, 'name': "Lote %s" % index,
                             'barcode': '978100000000%s' % index})
         # Count what THIS batch stamped, by time. Counting the table measured
         # the fixture instead of the batch (green on an empty base, red on a
@@ -365,7 +378,7 @@ class TestMetabrasil(TransactionCase):
         """
         Product = self.env['product.template']
         for index in range(4):
-            Product.create({'name': "Sem tiragem %s" % index,
+            Product.create({**self.pbook_vals, 'name': "Sem tiragem %s" % index,
                             'barcode': '978200000000%s' % index})
         self.company.metabrasil_print_runs = ''
         with patch.object(type(self.env['ir.cron']), '_trigger') as chained:
@@ -375,7 +388,7 @@ class TestMetabrasil(TransactionCase):
     def test_cron_nao_varre_casa_que_nao_usa_a_metabrasil(self):
         """Sem a integração ligada não há varredura -- nem consulta de fila."""
         Product = self.env['product.template']
-        Product.create({'name': "Ninguém pergunta", 'barcode': '9782000000099'})
+        Product.create({**self.pbook_vals, 'name': "Ninguém pergunta", 'barcode': '9782000000099'})
         self.company.metabrasil_enabled = False
         with patch.object(self.api_cls, '_request') as called, \
              patch.object(type(self.env['ir.cron']), '_trigger') as chained:
@@ -388,7 +401,7 @@ class TestMetabrasil(TransactionCase):
         """A book asked about yesterday is not asked about again today: that
         is what lets each chained run advance."""
         Product = self.env['product.template']
-        book = Product.create({'name': "Fresco", 'barcode': '9781000009999'})
+        book = Product.create({**self.pbook_vals, 'name': "Fresco", 'barcode': '9781000009999'})
         # Everything else in the base must be non-stale too, or the cron has
         # other work and the assertion below says nothing. Marking them checked
         # is the way to do that: the previous version UNLINKED every barcoded
@@ -426,6 +439,7 @@ class TestMetabrasil(TransactionCase):
         books = self.env['product.template']
         for index in range(3):
             books |= self.env['product.template'].create({
+                **self.pbook_vals,
                 'name': "Livro %s" % index, 'barcode': '978000000000%s' % index})
         with patch.object(type(books), '_metabrasil_refresh_prices') as swept:
             with patch('odoo.addons.liber_metabrasil.models.product_template.'
@@ -557,7 +571,7 @@ class TestMetabrasil(TransactionCase):
             'order_id': sale.id, 'carrier_id': carrier.id})
 
     def test_wizard_lists_every_quoted_transporter(self):
-        """One call to Metabrasil, every service on the table -- and the
+        """One call to Meta Brasil, every service on the table -- and the
         carrier's Pick By rule only decides which one starts selected."""
         sale = self._sale()
         wizard = self._delivery_wizard(sale)
@@ -601,7 +615,7 @@ class TestMetabrasil(TransactionCase):
 
     def test_wizard_keeps_the_choice_across_a_requote(self):
         """Press 'Get rate' again and the transporter already chosen stays
-        chosen, as long as Metabrasil still offers it."""
+        chosen, as long as Meta Brasil still offers it."""
         sale = self._sale()
         wizard = self._delivery_wizard(sale)
         _, fake = _mock_api({('POST', '/fretes/'): (200, RATES)})
@@ -612,3 +626,112 @@ class TestMetabrasil(TransactionCase):
             wizard.update_price()
         self.assertEqual(wizard.metabrasil_option_id.service_code, 72)
         self.assertEqual(wizard.delivery_price, 25.00)
+
+    # -- Consultar Meta Brasil: só pbook, empresa do contrato -------------
+    # Consultar Meta Brasil: só pbook, em nome da empresa do contrato (06/12/2026).
+    #
+    # A varredura de 04/12 fez 4.338 perguntas à gráfica, e 3.290 delas sobre o que
+    # nenhuma gráfica imprime: e-book, audiolivro, e produto sem tipo Metabooks
+    # (serviço, despesa, contrato). E deixou de fora um pbook encadernado 'BE',
+    # porque o filtro antigo `not like 'E%'` virava `%E%` no Odoo.
+    #
+    # Também: o contrato com a gráfica é da empresa em que a integração está
+    # ligada, não da empresa de quem roda. O cron roda como OdooBot, que é de uma
+    # empresa só -- ligar a Metabrasil em outra calava a varredura inteira.
+
+    def _requer_metabooks(self):
+        if 'metabooks_product_type' not in self.env['product.template']._fields:
+            self.skipTest("sem o Metabooks não há tipo de livro para filtrar")
+
+    def _so_estes_pendentes(self, books):
+        """Tira da fila do cron tudo que não seja `books`."""
+        self.env['product.template'].search(
+            [('id', 'not in', books.ids), ('barcode', 'not in', (False, ''))]
+        ).metabrasil_price_check_date = fields.Datetime.now()
+
+    def _cron(self):
+        Product = self.env['product.template']
+        self.company.metabrasil_print_runs = '1'
+        _, fake = self._price_answer({1: 10.0})
+        with patch.object(self.api_cls, '_request', fake), \
+             patch.object(type(self.env['ir.cron']), '_trigger'):
+            return Product._cron_metabrasil_refresh_prices()
+
+    def test_cron_so_consulta_pbook(self):
+        self._requer_metabooks()
+        Product = self.env['product.template']
+        pbook = Product.create({**self.pbook_vals, 'name': "Impresso",
+                                'barcode': '9783000000001'})
+        ebook = Product.create({**self._metabooks_type_vals('ebook'),
+                                'name': "Digital", 'barcode': '9783000000002'})
+        sem_tipo = Product.create({'name': "Sem tipo",
+                                   'barcode': '9783000000003'})
+        self._so_estes_pendentes(pbook | ebook | sem_tipo)
+        summary = self._cron()
+        self.assertEqual(summary['priced'], 1)
+        self.assertTrue(pbook.metabrasil_price_check_date)
+        self.assertFalse(ebook.metabrasil_price_check_date)
+        self.assertFalse(sem_tipo.metabrasil_price_check_date)
+
+    def test_pbook_com_forma_be_entra(self):
+        """O `not like 'E%'` antigo descartava qualquer forma com E no meio."""
+        self._requer_metabooks()
+        Product = self.env['product.template']
+        book = Product.create({**self.pbook_vals, 'name': "Espiral",
+                               'barcode': '9783000000004'})
+        if 'metabooks_product_form' in Product._fields:
+            book.metabooks_product_form = 'BE'
+        self._so_estes_pendentes(book)
+        self._cron()
+        self.assertTrue(book.metabrasil_price_check_date)
+
+    def test_acao_da_lista_pula_o_que_nao_e_pbook(self):
+        self._requer_metabooks()
+        Product = self.env['product.template']
+        ebook = Product.create({**self._metabooks_type_vals('ebook'),
+                                'name': "Digital", 'barcode': '9783000000005'})
+        with patch.object(self.api_cls, '_request') as called:
+            action = ebook.action_metabrasil_refresh_prices()
+        called.assert_not_called()
+        self.assertFalse(ebook.metabrasil_price_check_date)
+        self.assertEqual(action['params']['type'], 'warning')
+        self.assertIn('pbook', action['params']['message'])
+
+    def test_acao_mista_consulta_o_pbook_e_conta_o_resto(self):
+        self._requer_metabooks()
+        Product = self.env['product.template']
+        ebook = Product.create({**self._metabooks_type_vals('ebook'),
+                                'name': "Digital", 'barcode': '9783000000006'})
+        self.company.metabrasil_print_runs = '1'
+        _, fake = self._price_answer({1: 10.0})
+        with patch.object(self.api_cls, '_request', fake):
+            summary = (self.book.product_tmpl_id | ebook)._metabrasil_refresh_prices()
+        self.assertEqual(summary['priced'], 1)
+        self.assertEqual(summary['not_pbook'], 1)
+
+    def test_cron_usa_a_empresa_do_contrato(self):
+        """O OdooBot é de uma empresa; o contrato pode estar em outra."""
+        outra = self.env['res.company'].create({'name': "Casa do contrato"})
+        outra.write({
+            'metabrasil_enabled': True, 'metabrasil_mode': 'test',
+            'metabrasil_test_api_url': 'https://sandbox.invalid/api',
+            'metabrasil_access_key': 'chave-teste',
+            'metabrasil_partner_id': self.printer.id,
+            'metabrasil_print_runs': '1'})
+        self.company.metabrasil_enabled = False
+        Product = self.env['product.template']
+        self.assertEqual(Product._metabrasil_contract_company(), outra)
+        book = self.book.product_tmpl_id
+        self._so_estes_pendentes(book)
+        _, fake = self._price_answer({1: 10.0})
+        with patch.object(self.api_cls, '_request', fake), \
+             patch.object(type(self.env['ir.cron']), '_trigger'):
+            summary = Product._cron_metabrasil_refresh_prices()
+        self.assertEqual(summary['priced'], 1)
+        line = book.seller_ids.filtered(lambda s: s.partner_id == self.printer)
+        self.assertEqual(line.company_id, outra)
+
+    def test_sem_empresa_configurada_nao_ha_contrato(self):
+        self.env['res.company'].search([]).metabrasil_enabled = False
+        self.assertFalse(
+            self.env['product.template']._metabrasil_contract_company())

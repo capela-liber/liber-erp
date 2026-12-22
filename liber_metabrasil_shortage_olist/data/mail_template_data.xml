@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: o texto passa a ser da casa, editado em SAC ‣ Modelos de
+         resposta. Parâmetros, além dos do liber_olist_sac:
+           object.sac_itens_pendentes     já inclui "(direto da gráfica)"
+           object.dropship_rastreio_url   o rastreio da gráfica, se já saiu
+           object.dropship_prazo_dias     o prazo da transportadora da Meta -->
+    <data noupdate="1">
+        <record id="mail_template_sac_dropship" model="mail.template">
+            <field name="name">SAC: segunda remessa direto da gráfica (dropship)</field>
+            <field name="model_id" ref="liber_olist.model_olist_order"/>
+            <field name="olist_sac" eval="True"/>
+            <field name="olist_sac_previsao" eval="True"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_layout_xmlid">liber_olist_sac.mail_layout_sac</field>
+            <field name="reply_to">{{ object.account_id.alias_email or '' }}</field>
+            <field name="subject">Seu pedido {{ object.numero or '' }} vai em dois pacotes</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Olá<t t-if="object.cliente_nome">, <t t-out="object.cliente_nome.split()[0].title()"/></t>!</p>
+    <p>Para que você não espere pelo livro que faltou no nosso estoque, seu
+       pedido nº <strong t-out="object.numero or ''"/> vai em <strong>dois pacotes</strong>.</p>
+    <p>O <strong>primeiro</strong> sai do nosso depósito<t t-if="object.codigo_rastreamento">, com o código de rastreio
+       <strong t-out="object.codigo_rastreamento"/><t t-if="object.transportadora"> (<t t-out="object.transportadora"/>)</t></t>.</p>
+    <t t-if="object.sac_itens_pendentes">
+        <p>O <strong>segundo</strong> sai direto da gráfica que imprime nossos livros, com outro
+           remetente e outro código de rastreio:</p>
+        <ul>
+            <t t-foreach="object.sac_itens_pendentes.splitlines()" t-as="item">
+                <li t-out="item"/>
+            </t>
+        </ul>
+    </t>
+    <p t-if="object.dropship_rastreio_codigo or object.dropship_rastreio_url">O segundo pacote tem
+       o código de rastreio <strong t-out="object.dropship_rastreio_codigo or ''"/><t t-if="object.dropship_rastreio_url">,
+       que você acompanha por aqui: <a t-att-href="object.dropship_rastreio_url" t-out="object.dropship_rastreio_url"/></t>.</p>
+    <p t-else="">A previsão para o segundo pacote é
+       <strong><t t-out="object.sac_previsao_texto"/></strong><t t-if="object.sac_previsao_efetiva_data"> — até
+       <strong t-out="format_date(object.sac_previsao_efetiva_data)"/></t>; mandamos o código de rastreio assim que ele sair.</p>
+    <p>Não há nenhum custo a mais para você. Qualquer dúvida, é só responder este e-mail.</p>
+    <p>Um abraço,<br/>
+       <t t-out="object.company_id.name or ''"/> — atendimento</p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

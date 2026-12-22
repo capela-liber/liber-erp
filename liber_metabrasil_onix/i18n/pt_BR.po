@@ -1,0 +1,1489 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_metabrasil_onix
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 19:49+0000\n"
+"PO-Revision-Date: 2026-12-16 19:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "%(book)s has %(color)s color pages and only %(pages)s pages in all."
+msgstr ""
+"%(book)s tem %(color)s páginas coloridas e só %(pages)s páginas no total."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid ""
+"%(file)s (%(book)s) is no longer in the storage. Choose the file again on "
+"the book and send again."
+msgstr ""
+"%(file)s (%(book)s) não está mais no repositório. Escolha o arquivo de novo "
+"no livro e envie outra vez."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "%(file)s (%(book)s) is not a valid PDF: nothing was sent."
+msgstr "%(file)s (%(book)s) não é um PDF válido: nada foi enviado."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "%(file)s cannot be both the cover and the body of %(book)s."
+msgstr "%(file)s não pode ser ao mesmo tempo a capa e o miolo de %(book)s."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_onix_wizard.py:0
+msgid ""
+"%(file)s generated with %(books)s book(s). %(left)s selected book(s) left "
+"out."
+msgstr ""
+"%(file)s gerado com %(books)s livro(s). %(left)s livro(s) selecionado(s) "
+"ficaram de fora."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid ""
+"%(filled)s field(s) filled. %(doubtful)s left empty because more than one "
+"file could be it. %(missing)s product(s) still miss the cover or the body."
+msgstr ""
+"%(filled)s campo(s) preenchido(s). %(doubtful)s ficaram vazios porque mais "
+"de um arquivo poderia ser o certo. %(missing)s produto(s) ainda sem capa ou "
+"sem miolo."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_files_wizard.py:0
+msgid ""
+"%(n)s books at once is too much for one send (the limit is %(max)s): select "
+"fewer and send in parts."
+msgstr "%(n)s livros de uma vez é demais para um envio (o limite é %(max)s): selecione menos e envie em partes."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "%(name)s: the chosen file no longer exists."
+msgstr "%(name)s: o arquivo escolhido não existe mais."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "%(part)s %(file)s is archived, not a PDF or no longer this book's"
+msgstr "%(part)s %(file)s está arquivado, não é PDF ou não é mais deste livro"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "%(ref)s failed: %(error)s. Open it to try again."
+msgstr "%(ref)s falhou: %(error)s. Abra o envio para tentar de novo."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "%s is ready to download."
+msgstr "%s está pronto para baixar."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "%s not chosen"
+msgstr "%s não escolhido"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "%s was sent to Meta Brasil by SFTP."
+msgstr "%s foi enviado à Meta Brasil por SFTP."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_state__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid ""
+"Being prepared in the background: the files are\n"
+"                        downloaded and checked<span invisible=\"not sftp_after\">,\n"
+"                        then sent by SFTP</span>. You get a note in your Odoo\n"
+"                        inbox when it is done; you can leave this screen."
+msgstr "Em preparação em segundo plano: os arquivos estão sendo baixados e conferidos<span invisible=\"not sftp_after\">, e depois enviados por SFTP</span>. Você recebe um aviso na sua caixa de entrada do Odoo quando terminar; pode sair desta tela."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__blocked_count
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__blocked_count
+msgid "Blocked Count"
+msgstr "Barrados"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__problem
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__problem
+msgid "Blocked because"
+msgstr "Barrado porque"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__body_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_body_file_id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_body_file_id
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send_line__part__body
+msgid "Body"
+msgstr "Miolo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_paper
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_paper
+msgid "Body Paper (Meta Brasil)"
+msgstr "Papel do miolo (Meta Brasil)"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_files_wizard__parts__body
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__parts__body
+msgid "Body only"
+msgstr "Só miolo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__product_tmpl_id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__product_tmpl_id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Book"
+msgstr "Livro"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__book_count
+msgid "Book Count"
+msgstr "Livros"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_books
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__line_ids
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__line_ids
+#: model:ir.ui.menu,name:liber_metabrasil_onix.menu_metabrasil_books
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_list
+msgid "Books"
+msgstr "Livros"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_onix_cancel
+msgid "Cancel at Meta Brasil"
+msgstr "Cancelar na Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_onix_wizard__operation__cancel
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__kind__cancel
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Cancellation"
+msgstr "Cancelamento"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__state__cancel
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_onix_wizard_form
+msgid ""
+"Cancelled books stop being printed and sold by Meta Brasil,\n"
+"                    and leave the marketplaces. Sending the metadata again\n"
+"                    brings them back."
+msgstr ""
+"Livros cancelados deixam de ser impressos e vendidos pela Meta Brasil e saem"
+" dos marketplaces. Enviar os metadados de novo os traz de volta."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_form_metabrasil_files
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Check in POD portal"
+msgstr "Conferir no portal POD"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_files_wizard__sftp_after
+msgid ""
+"Checked, the files go straight to Meta Brasil's SFTP as soon as they are "
+"ready, without a .zip. Unchecked, a .zip is prepared to download."
+msgstr "Marcado, os arquivos vão direto para o SFTP da Meta Brasil assim que ficam prontos, sem .zip. Desmarcado, um .zip é preparado para baixar."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__marketplace
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_marketplace
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_marketplace
+msgid ""
+"Checked: Meta Brasil sells this book on the marketplaces "
+"(PublicarMarketPlace = S). Unchecked: it does not, or it leaves them (N), on"
+" the next metadata send."
+msgstr ""
+"Marcada: a Meta Brasil vende este livro nos marketplaces "
+"(PublicarMarketPlace = S). Desmarcada: não vende, ou tira de lá (N), no "
+"próximo envio de metadados."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_files_wizard_form
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_onix_wizard_form
+msgid "Close"
+msgstr "Fechar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_color_pages
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_color_pages
+msgid "Color Pages"
+msgstr "Páginas coloridas"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "Color pages cannot be negative."
+msgstr "Páginas coloridas não podem ser negativas."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__company_id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_files_state__complete
+msgid "Complete"
+msgstr "Completos"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configurações"
+
+#. module: liber_metabrasil_onix
+#: model:ir.ui.menu,name:liber_metabrasil_onix.menu_metabrasil_config
+msgid "Configuration"
+msgstr "Configuração"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid ""
+"Confirm that this package was uploaded to the Meta Brasil portal "
+"(Configurações › Importar Onix)."
+msgstr ""
+"Confirma que este pacote foi enviado no portal da Meta Brasil (Configurações"
+" › Importar Onix)?"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/res_config_settings.py:0
+msgid "Connected to %(host)s. In the folder: %(names)s"
+msgstr "Conectado a %(host)s. Na pasta: %(names)s"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/res_config_settings.py:0
+msgid "Connected, but could not list the folder: %s"
+msgstr "Conectou, mas não conseguiu listar a pasta: %s"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__couche_brilho_115
+msgid "Couche Brilho 115g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__couche_brilho_150
+msgid "Couche Brilho 150g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__couche_fosco_115
+msgid "Couche Fosco 115g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__couche_fosco_150
+msgid "Couche Fosco 150g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid ""
+"Could not connect to %(host)s:%(port)s as %(user)s: %(error)s. Check server,"
+" port, user and password in Settings > Meta Brasil."
+msgstr ""
+"Não foi possível conectar a %(host)s:%(port)s como %(user)s: %(error)s. "
+"Confira servidor, porta, usuário e senha em Configurações > Meta Brasil."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__cover_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_cover_file_id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_cover_file_id
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send_line__part__cover
+msgid "Cover"
+msgstr "Capa"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_files_wizard__parts__both
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__parts__both
+msgid "Cover and body"
+msgstr "Capa e miolo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_files_wizard__parts__cover
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__parts__cover
+msgid "Cover only"
+msgstr "Só capa"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__create_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__create_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__create_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__create_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__create_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__create_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__create_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__create_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__create_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__create_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__date
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_list
+msgid "Date"
+msgstr "Data"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Download"
+msgstr "Baixar"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid ""
+"Download the file and upload it in the Meta Brasil\n"
+"                        portal, <b>Configurações › Importar Onix</b>, or press\n"
+"                        <b>Send by SFTP</b> when it is switched on. Then\n"
+"                        press <b>Mark as sent</b>."
+msgstr ""
+"Baixe o arquivo e envie no portal da Meta Brasil, em <b>Configurações › "
+"Importar Onix</b>, ou clique em <b>Enviar por SFTP</b> quando estiver "
+"ligado. Depois clique em <b>Marcar como enviado</b>."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__error_message
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__state__error
+msgid "Error"
+msgstr "Erro"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__file_id
+msgid "File"
+msgstr "Arquivo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__file_count
+msgid "File Count"
+msgstr "Arquivos"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__filename
+msgid "Filename"
+msgstr "Nome do pacote"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__line_ids
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__kind__files
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_list
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Files"
+msgstr "Arquivos"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_search_metabrasil_files
+msgid "Files complete"
+msgstr "Arquivos completos"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_form_metabrasil_files
+msgid "Files for Meta Brasil"
+msgstr "Arquivos para a Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_search_metabrasil_files
+msgid "Files incomplete"
+msgstr "Arquivos incompletos"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Files packed for Meta Brasil (%(ref)s), not yet uploaded: %(files)s"
+msgstr ""
+"Arquivos empacotados para a Meta Brasil (%(ref)s), ainda não enviados: "
+"%(files)s"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/res_config_settings.py:0
+msgid "Fill server, port, user and password first."
+msgstr "Preencha antes servidor, porta, usuário e senha."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__source_hash
+msgid "Fingerprint"
+msgstr "Impressão digital"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_onix_wizard_form
+msgid "Generate file"
+msgstr "Gerar arquivo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__state__generated
+msgid "Generated"
+msgstr "Gerado"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__user_id
+msgid "Generated by"
+msgstr "Gerado por"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Generated on"
+msgstr "Gerado em"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_color_pages
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_color_pages
+msgid ""
+"How many of the pages are printed in color. Zero: the whole body is black "
+"and white (1x1). The rest of the pages go as black and white."
+msgstr ""
+"Quantas páginas são impressas em cores. Zero: o miolo inteiro é preto e "
+"branco (1x1). As demais páginas vão como preto e branco."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__isbn
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__isbn
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__isbn
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "ISBN"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__message_has_error
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_onix_wizard.py:0
+msgid "In the Meta Brasil file %(files)s (%(ref)s), not yet sent."
+msgstr "No arquivo da Meta Brasil %(files)s (%(ref)s), ainda não enviado."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "In the queue"
+msgstr "Na fila"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_files_state__partial
+msgid "Incomplete"
+msgstr "Incompletos"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__write_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__write_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__write_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__write_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__write_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__write_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__write_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__write_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__write_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__write_date
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_onix_unavailable
+msgid "Make unavailable at Meta Brasil"
+msgstr "Indisponibilizar na Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Mark as sent"
+msgstr "Marcar como enviado"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__marketplace
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_marketplace
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_marketplace
+#: model:ir.ui.menu,name:liber_metabrasil_onix.menu_metabrasil_root
+msgid "Meta Brasil"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_files_state
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_files_state
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_search_metabrasil_files
+msgid "Meta Brasil Files"
+msgstr "Arquivos Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_metabrasil_send
+msgid "Meta Brasil Send"
+msgstr "Envio à Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_metabrasil_send_line
+msgid "Meta Brasil Send Line"
+msgstr "Arquivo enviado à Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_send
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_send_count
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_send_line_ids
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_send_count
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_send_line_ids
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_form_metabrasil_sends
+msgid "Meta Brasil Sends"
+msgstr "Envios à Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "Meta Brasil files"
+msgstr "Arquivos Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_metabrasil_onix_wizard
+msgid "Meta Brasil metadata, unavailable or cancel"
+msgstr "Meta Brasil: metadados, indisponibilizar ou cancelar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_metabrasil_onix_wizard_line
+msgid "Meta Brasil metadata, unavailable or cancel: book"
+msgstr "Meta Brasil: metadados, indisponibilizar ou cancelar: livro"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid ""
+"Meta Brasil sends no return file. To see whether each\n"
+"                        title was accepted, press <b>Check in POD portal</b>:\n"
+"                        Repositórios, the title's detail, last tab."
+msgstr ""
+"A Meta Brasil não devolve arquivo de retorno. Para ver se cada título foi "
+"aceito, clique em <b>Conferir no portal POD</b>: Repositórios, detalhe do "
+"título, última aba."
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.menu_action_metabrasil_cancel
+msgid "Meta Brasil: cancel"
+msgstr "Meta Brasil: cancelar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.action_metabrasil_autofill_files
+msgid "Meta Brasil: fill cover and body (no doubt only)"
+msgstr "Meta Brasil: preencher capa e miolo (só sem dúvida)"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.menu_action_metabrasil_unavailable
+msgid "Meta Brasil: make unavailable"
+msgstr "Meta Brasil: indisponibilizar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.menu_action_metabrasil_reactivate
+msgid "Meta Brasil: reactivate"
+msgstr "Meta Brasil: reativar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.menu_action_metabrasil_files
+msgid "Meta Brasil: send files"
+msgstr "Meta Brasil: enviar arquivos"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.menu_action_metabrasil_metadata
+msgid "Meta Brasil: send metadata"
+msgstr "Meta Brasil: enviar metadados"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.server,name:liber_metabrasil_onix.ir_cron_metabrasil_send_queue_ir_actions_server
+msgid "Meta Brasil: send queue"
+msgstr "Meta Brasil: fila de envios"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_onix_wizard__operation__metadata
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__kind__metadata
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Metadata"
+msgstr "Metadados"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+msgid "Metadata and files (SFTP)"
+msgstr "Metadados e arquivos (SFTP)"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_files_state__missing
+msgid "Missing"
+msgstr "Faltando"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__remote_name
+msgid "Name at Meta Brasil"
+msgstr "Nome na Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "New"
+msgstr "Novo"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_files_wizard.py:0
+msgid "No book is ready to send. The reason for each one is in the list."
+msgstr ""
+"Nenhum livro está pronto para enviar. O motivo de cada um está na lista."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_onix_wizard.py:0
+msgid "No book is ready. The reason for each one is in the list."
+msgstr "Nenhum livro está pronto. O motivo de cada um está na lista."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.actions.act_window,help:liber_metabrasil_onix.action_metabrasil_books
+msgid "No printed book yet"
+msgstr "Nenhum livro impresso ainda"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Not yet uploaded"
+msgstr "Ainda não enviados"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__note
+msgid "Note"
+msgstr "Observação"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Notes..."
+msgstr "Observações..."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid ""
+"Nothing was marked as sent. Fix the cause and press\n"
+"                        <b>Try again</b>."
+msgstr "Nada foi marcado como enviado. Corrija a causa e clique em <b>Tentar de novo</b>."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__offset_120
+msgid "Offset 120g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__offset_150
+msgid "Offset 150g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__offset_63
+msgid "Offset 63g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__offset_75
+msgid "Offset 75g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__offset_90
+msgid "Offset 90g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Only a generated send can be marked as sent."
+msgstr "Só um envio gerado pode ser marcado como enviado."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Only a generated send can be sent."
+msgstr "Só um envio gerado pode ser enviado."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Only a send in error can be tried again."
+msgstr "Só um envio com erro pode ser tentado de novo."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Only a send not yet sent can be cancelled."
+msgstr "Só um envio ainda não enviado pode ser cancelado."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Only file sends go through the queue."
+msgstr "Só envios de arquivos passam pela fila."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__operation
+msgid "Operation"
+msgstr "Operação"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__source_name
+msgid "Original Name"
+msgstr "Nome original"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__attachment_id
+msgid "Package"
+msgstr "Pacote"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__part
+msgid "Part"
+msgstr "Parte"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__parts
+msgid "Parts"
+msgstr "Partes"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__source_path
+msgid "Path"
+msgstr "Caminho"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_paper__polen_80
+msgid "Polen 80g"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_files_wizard_form
+msgid "Prepare send"
+msgstr "Preparar envio"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_product_template
+msgid "Product"
+msgstr "Produto"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__state__queued
+msgid "Queued"
+msgstr "Na fila"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Queued to go by SFTP."
+msgstr "Na fila para ir por SFTP."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_files_wizard.py:0
+msgid ""
+"Queued: %(files)s file(s) of %(books)s book(s), %(how)s. %(skipped)s book(s)"
+" left out."
+msgstr "Na fila: %(files)s arquivo(s) de %(books)s livro(s), %(how)s. %(skipped)s livro(s) deixado(s) de fora."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_onix_reactivate
+msgid "Reactivate at Meta Brasil"
+msgstr "Reativar na Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__ready_count
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard__ready_count
+msgid "Ready Count"
+msgstr "Prontos"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send_line__part__record
+msgid "Record"
+msgstr "Registro"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__name
+msgid "Reference"
+msgstr "Referência"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__state__replaced
+msgid "Replaced"
+msgstr "Substituído"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__source_rev
+msgid "Revision"
+msgstr "Revisão"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+msgid "SFTP Access"
+msgstr "Acesso SFTP"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__metabrasil_sftp_password
+msgid "SFTP Password"
+msgstr "Senha SFTP"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__metabrasil_sftp_port
+msgid "SFTP Port"
+msgstr "Porta SFTP"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__metabrasil_sftp_host
+msgid "SFTP Server"
+msgstr "Servidor SFTP"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__metabrasil_sftp_user
+msgid "SFTP User"
+msgstr "Usuário SFTP"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/res_config_settings.py:0
+msgid "SFTP to Meta Brasil"
+msgstr "SFTP da Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid ""
+"SFTP to Meta Brasil is not configured or not switched on. Download the file "
+"and upload it in the portal."
+msgstr ""
+"O SFTP da Meta Brasil não está configurado ou não está ligado. Baixe o "
+"arquivo e envie pelo portal."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__parts
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__send_id
+msgid "Send"
+msgstr "Enviar"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_res_config_settings__metabrasil_sftp_enabled
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Send by SFTP"
+msgstr "Enviar por SFTP"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__sftp_after
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__sftp_after
+msgid "Send by SFTP when ready"
+msgstr "Enviar por SFTP quando pronto"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_files_wizard
+#: model:ir.model,name:liber_metabrasil_onix.model_metabrasil_files_wizard
+msgid "Send files to Meta Brasil"
+msgstr "Enviar arquivos à Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model,name:liber_metabrasil_onix.model_metabrasil_files_wizard_line
+msgid "Send files to Meta Brasil: book"
+msgstr "Enviar arquivos à Meta Brasil: livro"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_onix_metadata
+msgid "Send metadata to Meta Brasil"
+msgstr "Enviar metadados à Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid ""
+"Send this file to Meta Brasil now, by SFTP? It goes straight to the printer."
+msgstr ""
+"Enviar este arquivo à Meta Brasil agora, por SFTP? Ele vai direto para a "
+"gráfica."
+
+#. module: liber_metabrasil_onix
+#: model:ir.ui.menu,name:liber_metabrasil_onix.menu_metabrasil_send
+msgid "Sends"
+msgstr "Envios"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__state__sent
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__sent_by
+msgid "Sent By"
+msgstr "Enviado por"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__sent_on
+msgid "Sent On"
+msgstr "Enviado em"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Sent by SFTP to %(host)s: %(files)s"
+msgstr "Enviado por SFTP a %(host)s: %(files)s"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "Sent to Meta Brasil (%(ref)s): %(files)s"
+msgstr "Enviado à Meta Brasil (%(ref)s): %(files)s"
+
+#. module: liber_metabrasil_onix
+#: model:ir.actions.act_window,name:liber_metabrasil_onix.action_metabrasil_settings
+#: model:ir.ui.menu,name:liber_metabrasil_onix.menu_metabrasil_settings
+msgid "Settings"
+msgstr "Configurações"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard__sftp_ready
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__sftp_ready
+msgid "Sftp Ready"
+msgstr "SFTP pronto"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+msgid ""
+"Shows the Send by SFTP button on each generated send. Off, files are "
+"downloaded and uploaded by hand."
+msgstr ""
+"Mostra o botão Enviar por SFTP em cada envio gerado. Desligado, os arquivos "
+"são baixados e enviados à mão."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_res_config_settings__metabrasil_sftp_enabled
+msgid ""
+"Shows the Send by SFTP button on each generated send. Off, files are "
+"downloaded and uploaded by hand. A copy of production (dev, staging) should "
+"keep it off."
+msgstr ""
+"Mostra o botão Enviar por SFTP em cada envio gerado. Desligado, os arquivos "
+"são baixados e enviados à mão. Uma cópia da produção (dev, staging) deve "
+"deixá-lo desligado."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__state
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_product__metabrasil_state
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_product_template__metabrasil_state
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.product_template_search_metabrasil_files
+msgid "Situation at Meta Brasil"
+msgstr "Situação na Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__size
+msgid "Size (bytes)"
+msgstr "Tamanho (bytes)"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__state
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send_line__state
+msgid "State"
+msgstr "Situação"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+msgid "Test SFTP"
+msgstr "Testar SFTP"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "The Meta Brasil %(kind)s must be a PDF; %(file)s is not."
+msgstr "O %(kind)s da Meta Brasil precisa ser um PDF; %(file)s não é."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid ""
+"The Meta Brasil %(kind)s of %(book)s must be one of this book's own files; "
+"%(file)s belongs to %(other)s."
+msgstr ""
+"O %(kind)s da Meta Brasil de %(book)s precisa ser um dos arquivos do próprio"
+" livro; %(file)s pertence a %(other)s."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid ""
+"The Python library paramiko is not installed on this server, so SFTP cannot "
+"be used. Download the file and upload it in the portal."
+msgstr ""
+"A biblioteca Python paramiko não está instalada neste servidor, então o SFTP"
+" não pode ser usado. Baixe o arquivo e envie pelo portal."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "The SFTP send failed: %s"
+msgstr "O envio por SFTP falhou: %s"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+msgid ""
+"The account Meta Brasil gave for metadata and PDFs. Files go to its root."
+msgstr ""
+"A conta que a Meta Brasil deu para metadados e PDFs. Os arquivos vão para a "
+"raiz dela."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_body_file_id
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_body_file_id
+msgid ""
+"The body PDF Meta Brasil prints, chosen among this book's files (the Files "
+"button). It goes out as ISBN_MIOLO.pdf."
+msgstr ""
+"O PDF de miolo que a Meta Brasil imprime, escolhido entre os arquivos deste "
+"livro (botão Arquivos). Sai como ISBN_MIOLO.pdf."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_paper
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_paper
+msgid ""
+"The body paper in Meta Brasil's closed list. Filled from the Body Paper of "
+"the print quote when it matches exactly one entry (\"Pólen Soft 80\" is "
+"Polen 80g); otherwise choose it."
+msgstr ""
+"O papel do miolo na lista fechada da Meta Brasil. Preenchido a partir do "
+"Papel do miolo do orçamento de impressão quando corresponde a exatamente um "
+"item (\"Pólen Soft 80\" é Polen 80g); senão, escolha."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_cover_file_id
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_cover_file_id
+msgid ""
+"The cover PDF Meta Brasil prints, chosen among this book's files (the Files "
+"button). It goes out as ISBN_CAPA.pdf."
+msgstr ""
+"O PDF de capa que a Meta Brasil imprime, escolhido entre os arquivos deste "
+"livro (botão Arquivos). Sai como ISBN_CAPA.pdf."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_files_wizard_form
+msgid ""
+"The files are downloaded and checked in the background:\n"
+"                    you can leave the screen, and a note arrives in your Odoo\n"
+"                    inbox when the send is ready."
+msgstr "Os arquivos são baixados e conferidos em segundo plano: você pode sair da tela, e um aviso chega na sua caixa de entrada do Odoo quando o envio estiver pronto."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_onix_wizard_form
+msgid ""
+"The metadata goes in the day's ONIX file. A book that is\n"
+"                    unavailable or cancelled at Meta Brasil comes back with it.\n"
+"                    The Meta Brasil box at the top of each book decides the\n"
+"                    marketplaces: checked S, unchecked N."
+msgstr ""
+"Os metadados vão no arquivo ONIX do dia. Um livro indisponível ou cancelado "
+"na Meta Brasil volta com ele. A caixa Meta Brasil no topo de cada livro "
+"decide os marketplaces: marcada S, desmarcada N."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.actions.act_window,help:liber_metabrasil_onix.action_metabrasil_books
+msgid ""
+"The printed books (Metabooks type pbook): the ones Meta Brasil\n"
+"               can print, with their situation there."
+msgstr "Os livros impressos (tipo Metabooks pbook): os que a Meta Brasil pode imprimir, com a situação deles lá."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__sftp_after
+msgid ""
+"The queue uploads the files straight to the SFTP instead of preparing a "
+".zip."
+msgstr "A fila envia os arquivos direto para o SFTP em vez de preparar um .zip."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid ""
+"This file of the day also carries the books of %s: a second %s would "
+"overwrite the first at Meta Brasil."
+msgstr ""
+"Este arquivo do dia também leva os livros de %s: um segundo %s "
+"sobrescreveria o primeiro na Meta Brasil."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/metabrasil_send.py:0
+msgid "This send has no package."
+msgstr "Este envio não tem pacote."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_form
+msgid "Try again"
+msgstr "Tentar de novo"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_onix_wizard__operation__unavailable
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__metabrasil_send__kind__unavailable
+#: model:ir.model.fields.selection,name:liber_metabrasil_onix.selection__product_template__metabrasil_state__unavailable
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "Unavailable"
+msgstr "Indisponível"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_send__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_send__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__state
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_state
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_state
+msgid ""
+"What Meta Brasil was last told about this book: set when a metadata, "
+"unavailable or cancel send is marked as sent. Empty: nothing was ever sent "
+"from Odoo. A change made in Meta Brasil's own portal does not come back "
+"here."
+msgstr ""
+"O que a Meta Brasil soube por último sobre este livro: muda quando um envio "
+"de metadados, indisponibilidade ou cancelamento é marcado como enviado. "
+"Vazio: nada foi enviado pelo Odoo. Mudança feita no próprio portal da Meta "
+"Brasil não volta para cá."
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_product__metabrasil_files_state
+#: model:ir.model.fields,help:liber_metabrasil_onix.field_product_template__metabrasil_files_state
+msgid ""
+"Whether cover and body for Meta Brasil are both chosen. A file that was "
+"archived (gone from the storage) or moved to another product no longer "
+"counts. Only printed books (Metabooks type pbook) have a state: e-books and "
+"services never go to print."
+msgstr ""
+"Se capa e miolo para a Meta Brasil estão os dois escolhidos. Arquivo "
+"arquivado (sumiu do repositório) ou ligado a outro produto deixa de contar. "
+"Serviço não tem situação."
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_send_search
+msgid "With error"
+msgstr "Com erro"
+
+#. module: liber_metabrasil_onix
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_files_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:liber_metabrasil_onix.field_metabrasil_onix_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "body"
+msgstr "miolo"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_files_wizard_form
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.view_metabrasil_onix_wizard_form
+msgid "book(s) blocked will be left out. The reason is on each line."
+msgstr "livro(s) barrado(s) ficarão de fora. O motivo está em cada linha."
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "cover"
+msgstr "arquivo de capa"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "cover and body not both chosen"
+msgstr "capa e miolo não escolhidos os dois"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "height"
+msgstr "altura"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_files_wizard.py:0
+msgid "in a .zip to download"
+msgstr "num .zip para baixar"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "line_ids.product_tmpl_id"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "list_price"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "metabooks_height"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "metabooks_page_count"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "metabooks_thickness"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "metabooks_weight"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "metabooks_width"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "metabrasil_paper"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "missing %s"
+msgstr "falta %s"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "no product"
+msgstr "nenhum produto"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "no valid ISBN-13"
+msgstr "sem ISBN-13 válido"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "not a printed book (pbook)"
+msgstr "não é livro impresso (pbook)"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/res_config_settings.py:0
+msgid "nothing"
+msgstr "nada"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "pages"
+msgstr "páginas"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "paper in Meta Brasil's list"
+msgstr "papel da lista da Meta Brasil"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "price"
+msgstr "preço"
+
+#. module: liber_metabrasil_onix
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_onix.res_config_settings_view_form_metabrasil_sftp
+msgid "sftp.example.com"
+msgstr ""
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "spine"
+msgstr "lombada"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/wizards/metabrasil_files_wizard.py:0
+msgid "straight to SFTP"
+msgstr "direto para o SFTP"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "title"
+msgstr "título"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "weight"
+msgstr "peso"
+
+#. module: liber_metabrasil_onix
+#. odoo-python
+#: code:addons/liber_metabrasil_onix/models/product_template.py:0
+msgid "width"
+msgstr "largura"
+

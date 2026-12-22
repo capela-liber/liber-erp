@@ -55,7 +55,7 @@ class TestStatementLanguage(TestRoyaltyStatement):
         eur = self.env.ref("base.EUR")
         eur.rate_ids.unlink()
         self.author.edlab_beneficiary_currency_id = eur
-        st = self.author._edlab_royalty_statement()
+        st = self.author._edlab_royalty_statement_print()
         self.assertEqual(st["currency"], self.env.company.currency_id)
         self.assertIn("no exchange rate", st["fx_note"])
         self.assertIn("no exchange rate", self._html())
@@ -71,7 +71,7 @@ class TestStatementLanguage(TestRoyaltyStatement):
             "company_id": self.env.company.id})
         before = self.author._edlab_royalty_statement()
         self.author.edlab_beneficiary_currency_id = eur
-        st = self.author._edlab_royalty_statement()
+        st = self.author._edlab_royalty_statement_print()
         self.assertEqual(st["currency"], eur)
         self.assertAlmostEqual(st["accrued"], eur.round(before["accrued"] * 0.2), places=2)
         self.assertAlmostEqual(st["rows"][0]["amount"],
@@ -81,3 +81,22 @@ class TestStatementLanguage(TestRoyaltyStatement):
         self.assertIn("1 %s = 0.2000 EUR" % company_currency.name, st["fx_note"])
         html = self._html()
         self.assertIn("converted from", html)
+
+    def test_letterhead_is_the_active_company_not_the_contacts(self):
+        """A contact bound to another company still gets the statement of
+        the company it is printed for, under THAT letterhead: the layout fell
+        back to the contact's company_id."""
+        other = self.env["res.company"].search(
+            [("id", "!=", self.env.company.id)], limit=1)
+        self.assertTrue(other)
+        self.author.company_id = other
+        html = self.env["ir.actions.report"].with_context(
+            allowed_company_ids=[self.env.company.id],
+        )._render_qweb_html(
+            "liber_copyright_contracts_reports.report_royalty_statement",
+            self.author.ids)[0].decode()
+        self.assertIn(self.env.company.name, html)
+        self.assertNotIn(other.name, html)
+        # The letterhead travels with the statement, as the footer does.
+        st = self.author._edlab_royalty_statement_print()
+        self.assertEqual(st["header"]["company"], self.env.company)

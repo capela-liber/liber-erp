@@ -17,6 +17,7 @@ var DOCS = [
     { slug: "liber_copyright_contracts_taxes", title: "IRRF sobre direitos", desc: "Retenção pela tabela progressiva e o redutor da Lei 15.270/2025." },
     { slug: "liber_copyright_contracts_cloud", title: "Documentos do contrato", desc: "O contrato ligado aos seus PDFs no Dropbox, Google Drive ou GitHub." },
     { slug: "liber_copyright_contracts_support", title: "Atendimento a autores", desc: "Missões que escrevem aos autores de um conjunto de contratos e abrem um chamado por autor." },
+    { slug: "liber_sign", title: "Assinatura eletrônica", desc: "O autor assina por um link, e volta um PDF só: o documento e o certificado." },
     { slug: "liber_copyright_contracts_legacy", title: "Vendas anteriores ao sistema", desc: "Anos de vendas dos sistemas antigos entram nas faixas e nos royalties, corrigidos pelo IPCA." },
     { slug: "liber_copyright_contracts_intercompany", title: "Cessão de uso entre empresas", desc: "A empresa que vende reembolsa a que detém os contratos, com fatura e espelho." },
     { slug: "liber_copyright_contracts_licensing", title: "Licenciamento de direitos", desc: "A licença de reprodução faturada pelo contrato; a parte do autor vira royalty." },
@@ -37,12 +38,16 @@ var DOCS = [
   { area: "Canais de venda", desc: "Os pedidos que chegam de fora — cada canal com o seu jeito de pedir.", items: [
     { slug: "liber_amazon_vendor", title: "Amazon Vendor Central", desc: "Pedidos da Amazon lidos, conferidos contra o cadastro e transformados em cotação." },
     { slug: "liber_olist", title: "Marketplaces via Olist", desc: "A venda do Mercado Livre desce com canal e nota; o estoque da prateleira sobe. O razão continua sendo o seu." },
+    { slug: "liber_olist_monitor", title: "Acompanhamento dos pedidos do Olist", desc: "Onde cada pedido está pelas provas — nota, saída, entrega —, a gravidade em cores e o que passou do prazo." },
+    { slug: "liber_olist_sac", title: "SAC do Olist", desc: "O quadro colorido do atendimento, o e-mail do cliente no pedido certo e a resposta por modelo, com a previsão em dias úteis." },
   ]},
   { area: "Editorial", desc: "O livro em produção: o card do título anda pelas colunas e cada coluna sabe o que pedir, a quem e para quando.", items: [
     { slug: "liber_project_stage_jobs", title: "Jobs por coluna", desc: "Para a produção editorial: o card entra na coluna e os jobs dela viram atividades, com responsável, roteiro e data contada do Prazo final." },
   ]},
   { area: "Produção", desc: "O livro impresso quando alguém compra — tiragem, frete e entrega.", items: [
-    { slug: "liber_metabrasil", title: "Impressão sob demanda (Metabrasil)", desc: "Preço por tiragem, cotação de frete, dropship e acompanhamento da gráfica." },
+    { slug: "liber_metabrasil", title: "Impressão sob demanda (Meta Brasil)", desc: "Preço por tiragem, cotação de frete, dropship e acompanhamento da gráfica." },
+    { slug: "liber_metabrasil_onix", title: "Meta Brasil: metadados e arquivos", desc: "Capa e miolo escolhidos à mão, envio de arquivos e metadados (ONIX), marketplace, indisponibilizar, cancelar e reativar, com registro de cada envio." },
+    { slug: "liber_metabrasil_shortage", title: "A falta do depósito que vira dropship", desc: "O que não está na prateleira volta ao comercial como pedido novo, impresso e entregue pela gráfica." },
     { slug: "liber_print_quote", title: "Cotação de impressão", desc: "A ficha técnica do livro viaja no pedido de cotação — a gráfica orça sem precisar perguntar." },
   ]},
   { area: "Eventos", desc: "A feira: o estoque que sai da editora, vende num balcão que não é o ERP, e volta incompleto.", items: [
@@ -73,6 +78,7 @@ var DOCS = [
   { area: "Comercial", desc: "Como a editora classifica quem compra, e o que essa classificação decide.", items: [
     { slug: "liber_partner_commercial", title: "Canal de vendas do cliente", desc: "A classificação comercial na ficha, herdada pelos documentos — e o desconto que não se dilui no preço." },
     { slug: "liber_partner_group", title: "Grupo econômico do cliente", desc: "A rede acima da filial: uma linha para o comercial, oito CNPJs para o fisco." },
+    { slug: "liber_sale_cancel_alert", title: "Entrega cancelada à mão", desc: "A venda mostra, em vermelho, quem cancelou a saída e o que não vai mais sair." },
   ]},
   { area: "Atendimento", desc: "A conversa com o cliente dentro do sistema — quem escreveu, quem responde, e em quanto tempo.", items: [
     { slug: "liber_support", title: "Atendimento ao cliente", desc: "O e-mail da caixa comercial vira chamado, a triagem vira quadro e o prazo vira relógio em horas úteis." },
@@ -82,6 +88,7 @@ var DOCS = [
     { slug: "liber_budget", title: "Orçamento", desc: "Orçado × realizado sobre a contabilidade analítica." },
     { slug: "liber_in_payment", title: "Estado Em pagamento", desc: "A fatura fica pendente até o extrato confirmar que o dinheiro entrou." },
     { slug: "liber_accounting_close", title: "Fechamento mensal", desc: "O mês que vai para o contador: conferido, empacotado e enviado, com prova do que foi enviado." },
+    { slug: "liber_currency_ptax", title: "Câmbio pela PTAX do Banco Central", desc: "A cotação oficial entra sozinha no Odoo todo fim de semana." },
     { slug: "liber_sales_dashboard", title: "Painel de Vendas", desc: "Os dois relógios da venda — o pedido e a nota fiscal — um debaixo do outro, com o número que o gerente de vendas pergunta." },
     { slug: "liber_geo_brasil", title: "O mapa do Brasil no dashboard", desc: "Vendas por UF no lugar do mapa-múndi, e exemplares no lugar de pedidos." },
     { slug: "liber_aged_receivable", title: "Contas a receber por idade", desc: "O saldo aberto de cada cliente por faixa de atraso, com o caminho até a conciliação." },

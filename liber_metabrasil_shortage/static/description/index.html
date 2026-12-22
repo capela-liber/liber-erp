@@ -1,0 +1,51 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_metabrasil_shortage.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">A falta do depósito que vira dropship</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">O pedido chegou ao depósito e parte dos livros não está na prateleira. O que existe sai agora; o que falta volta ao comercial como um pedido novo, impresso e entregue pela Meta Brasil direto ao cliente.</p>
+
+      <h2 id="visao-geral" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Visão geral</h2>
+      <p style="margin:0 0 12px;">Sem este módulo há dois caminhos ruins: segurar a entrega inteira ou desmontar o pedido à mão. Aqui cada um decide o que é seu. O <b>depósito</b> diz o que falta; o <b>comercial</b> decide se manda pela gráfica ou cancela. O depósito nunca escolhe rota, frete nem faturamento.</p>
+      <p style="margin:0 0 12px;">O ponto de partida é a <b>backorder do próprio Odoo</b>, o saldo que ele cria quando uma saída é validada com menos do que o pedido. Sem backorder, nada acontece.</p>
+
+      <h2 id="deposito" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">No depósito</h2>
+      <ol class="steps" style="margin:0 0 16px 22px;padding:0;">
+        <li style="margin:0 0 7px;">Valide a saída com o que há. O Odoo cria a backorder com o resto.</li>
+        <li style="margin:0 0 7px;">Na backorder, clique em <b>Dropship</b>, o botão vermelho no topo.</li>
+        <li style="margin:0 0 7px;">Confira a quantidade de cada título. Diminua quando parte da falta chega logo: essa parte fica na saída.</li>
+        <li style="margin:0 0 7px;">Escolha o motivo (sem estoque, avaria, reposição demorada) e clique em <b>Mandar ao comercial como dropship</b>.</li>
+      </ol>
+      <p style="margin:0 0 12px;">Quando um caso não pode seguir por ali, o assistente diz por quê:</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">a Meta Brasil não imprime o título para esta empresa;</li>
+        <li style="margin:0 0 7px;">o endereço de entrega está sem CEP;</li>
+        <li style="margin:0 0 7px;">a saída é da Amazon, que exige agendamento por pedido de compra;</li>
+        <li style="margin:0 0 7px;">não falta nada: tudo está reservado.</li>
+      </ul>
+
+      <h2 id="comercial" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">No comercial</h2>
+      <p style="margin:0 0 12px;">Nasce um pedido de venda novo, a <b>SO anexa</b>, ligado ao original por um botão nos dois lados. Ele já vem com o frete da Meta Brasil cotado e travado na rota de dropship.</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><b>Confirmar</b> manda: o pedido de impressão nasce e vai à gráfica na mesma hora. Se ela recusa, a confirmação volta atrás e o motivo aparece na tela.</li>
+        <li style="margin:0 0 7px;"><b>Cancelar</b> desiste: os livros ficam como não atendidos, e o reembolso, se já houve nota, é com o financeiro.</li>
+        <li style="margin:0 0 7px;"><b>O que não muda</b>: cliente, endereço, empresa, produtos e rota. A quantidade só pode diminuir.</li>
+      </ul>
+      <div class="callout note" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;background:#f1eaf6;padding:14px 18px;margin:0 0 16px;"><span class="title" style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 4px;color:#6e2f91;">O frete é da casa</span>
+        <p style="margin:0 0 12px;">O cliente não paga frete pela nossa falta. O que a Meta Brasil cobra fica registrado como <span class="field" style="font-weight:600;color:#251d2b;">Frete absorvido</span>, e <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Vendas<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Relatórios<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Dropship de falta</span> soma quanto a rota de emergência custou, por mês e por equipe.</p>
+      </div>
+
+      <h2 id="olist" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Quando o pedido veio do Olist</h2>
+      <p style="margin:0 0 12px;">O pedido do marketplace chega já faturado. Por isso a nota fica <b>intacta</b>: a SO anexa só entrega, não fatura de novo, e a entrega da gráfica conta no pedido original. A ponte com o Olist instala-se sozinha quando os dois módulos existem.</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">A ficha do pedido no Olist ganha o bloco <b>Dropship</b>: a situação na gráfica, o rastreio, o prazo e o frete absorvido.</li>
+        <li style="margin:0 0 7px;">O filtro <b>Com dropship</b> reúne esses pedidos.</li>
+        <li style="margin:0 0 7px;">O <a href="/liber_site/static/docs/liber_olist_sac.html" target="_blank" rel="noopener" style="color:#6e2f91;">SAC</a> ganha um modelo de resposta que avisa o cliente: o pedido vai em dois pacotes, com outro remetente e outro rastreio.</li>
+      </ul>
+
+      <div class="seealso" style="border:1px solid #e5dbee;border-radius:12px;background:#f1eaf6;padding:16px 20px;margin:32px 0 0;">
+        <strong style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#5d5266;">Ver também</strong>
+        <ul style="margin:0 0 14px 22px;padding:0;">
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_metabrasil.html" target="_blank" rel="noopener" style="color:#6e2f91;">Impressão sob demanda (Meta Brasil)</a>: a rota de dropship, o frete e o acompanhamento da gráfica.</li>
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_sale_cancel_alert.html" target="_blank" rel="noopener" style="color:#6e2f91;">Entrega cancelada à mão</a>: o aviso quando alguém desiste da backorder em vez de mandá-la.</li>
+        </ul>
+      </div><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_metabrasil_shortage.html" target="_blank" rel="noopener" style="color:#6e2f91;">A falta do depósito que vira dropship</a>.</p></div>

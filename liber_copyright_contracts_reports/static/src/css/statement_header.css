@@ -1,0 +1,14 @@
+/* The royalty statement's letterhead, printed on paper.
+ *
+ * The printer cannot reach the top few millimetres of the sheet: the logo
+ * and the house address, set at the very top by the company layout, came
+ * out cut. Only this report's header moves down. wkhtmltopdf renders the
+ * header as its own page, whose <body> names the report (data-report-id),
+ * so invoices and the other documents keep their letterhead as it is.
+ * The layout's background shapes (svg, absolutely placed) stay where they are.
+ */
+body[data-report-id="liber_copyright_contracts_reports.action_report_royalty_statement"] .header > :not(svg) {
+    /* Not margin-top: in the zero-height header it collapses and moves nothing. */
+    position: relative;
+    top: 9mm;
+}

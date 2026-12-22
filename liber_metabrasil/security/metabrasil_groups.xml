@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- QUEM MANDA IMPRIMIR (18/12/2026). Confirmar um pedido de compra da
+         Meta Brasil é mandar imprimir: o confirmar POSTa o pedido para a
+         gráfica. Até aqui bastava "Compras: Usuário", que a casa dá a meio
+         mundo (Logística, Editorial, Jurídico, Marketing...). A régua da
+         direção: o PO é do Compras — o Financeiro/Assistente —, e o
+         Comercial/Gerente confirma o de DROPSHIP, que nasce da venda e vai
+         direto ao cliente. O PoD que repõe o depósito continua só do Compras.
+
+         Quem recebe o quê mora em models/res_groups.py (a ponte com o
+         liber_roles, se ele estiver instalado). -->
+    <record id="group_metabrasil_print_dropship" model="res.groups">
+        <field name="name">Meta Brasil: confirm dropship print orders</field>
+        <field name="comment">Grupo técnico: confirma o pedido de impressão da Meta Brasil que vai direto ao cliente (dropship), inclusive pelo botão do pedido de venda, sem precisar do app Compras. Concedido por função (liber_roles), não à mão.</field>
+    </record>
+
+    <record id="group_metabrasil_print" model="res.groups">
+        <field name="name">Meta Brasil: confirm every print order</field>
+        <field name="implied_ids" eval="[(4, ref('group_metabrasil_print_dropship'))]"/>
+        <field name="comment">Grupo técnico: tudo do anterior + confirma o PoD que repõe o depósito. É o Compras. Concedido por função (liber_roles), não à mão.</field>
+    </record>
+</odoo>

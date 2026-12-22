@@ -3,7 +3,7 @@
 
 Até esta versão o pedido de venda nascia com o preço bruto e desconto zero --
 ou com o desconto da lista de preços do parceiro, que o Olist não deu. O
-Painel lia o pedido e mostrava a venda do site sem o desconto (a Vivi achou
+Painel lia o pedido e mostrava a venda do site sem o desconto (o comercial achou
 no S67320: 286,06 no Painel, 230,66 de mercadoria na nota). No `dev` de
 29/10/2026: 58 pedidos sem o desconto do Olist e 18 com desconto de lista.
 

@@ -54,7 +54,7 @@ class TestDinheiroDoCaixa(TestCaixaDaFeira):
         dia.action_fill()
         dia.line_ids.qty_counted = 10
         dia.action_close()
-        self._despachar_de_volta(fair.action_return())
+        self._despachar_de_volta(fair.with_context(fair_early_closing=True).action_return())
 
     def test_every_register_open_at_once_gets_its_own_drawer(self):
         """O segundo caixa da empresa também tem Dinheiro -- e não cria conta."""
@@ -263,7 +263,7 @@ class TestDinheiroDoCaixa(TestCaixaDaFeira):
         dia.action_close()
         sessao.cash_register_balance_end_real = \
             sessao.cash_register_balance_end
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(sessao.state, 'closed')
         receita = sessao.move_id.line_ids.filtered(
             lambda l: l.account_id == self.company.fair_income_account_id)
@@ -333,7 +333,7 @@ class TestDinheiroDoCaixa(TestCaixaDaFeira):
         dia.action_close()
         sessao.cash_register_balance_end_real = \
             sessao.cash_register_balance_end
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(sessao.state, 'closed')
         no_gateway = self.env['account.move.line'].search([
             ('account_id', '=', conta.id), ('parent_state', '=', 'posted')])

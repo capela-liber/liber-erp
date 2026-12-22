@@ -128,74 +128,40 @@ class EventFairLine(models.Model):
                  'fair_id.picking_ids.move_ids.location_dest_id',
                  'fair_id.picking_ids.move_ids.location_id')
     def _compute_moved(self):
+        # UMA PASSADA POR FEIRA, e não uma por título (27/11/2026).
+        #
+        # Este cálculo varria todos os movimentos da feira PARA CADA linha da
+        # grade, e cada venda do balcão o dispara (a transferência da venda
+        # entra em `fair_id.picking_ids`). Na Feira da USP de 2026, com 381
+        # títulos e 2.513 movimentos, isso dava perto de um milhão de voltas
+        # em Python por venda: o caixa levava de 4 a 27 segundos para gravar
+        # um pedido, piorava a cada venda, e o servidor inteiro ficava lento
+        # junto. Somando por produto uma vez só, o custo é o dos movimentos.
+        por_feira = {}
         for line in self:
-            done = line.fair_id.picking_ids.filtered(
-                lambda p: p.state == 'done')
-            totals = {'receipt': 0.0, 'return': 0.0, 'return_dispatch': 0.0,
-                      'sale': 0.0, 'loss': 0.0}
-            mesa = line.fair_id.stock_location_id
-            # A MESA SE CONTA POR LOCALIZAÇÃO, não por nome de operação.
-            #
-            # O que está na mesa é o que ENTROU nela menos o que SAIU dela, e
-            # isso vale em qualquer desenho. Contando por nome de operação, a
-            # conta quebra sempre que o desenho muda: as feiras do começo do
-            # protótipo mandavam a carga direto para a mesa, sem trânsito nem
-            # conferência, e por isso apareciam com "enviado 0" e mesa
-            # NEGATIVA -- vendiam livro que o sistema dizia nunca ter
-            # chegado. Por localização, elas voltam a fechar.
-            chegou_na_mesa = saiu_da_mesa = 0.0
-            for picking in done:
-                # Varre TODO movimento concluído da feira. Filtrar por nome
-                # de operação antes de olhar a localização foi o que produziu
-                # mesa negativa nas feiras de uma perna só: a remessa delas
-                # se chama `shipment`, ia direto para a mesa, e era descartada
-                # aqui -- a feira ficava com chegada zero e venda três.
-                operacao = picking.fair_operation
-                for move in picking.move_ids:
-                    if move.product_id != line.product_id \
-                            or move.state != 'done':
-                        continue
-                    if mesa and move.location_dest_id == mesa:
-                        chegou_na_mesa += move.quantity
-                    elif mesa and move.location_id == mesa:
-                        saiu_da_mesa += move.quantity
-                    if operacao not in totals:
-                        continue
-                    # Venda que ENTRA na mesa é devolução de balcão: o
-                    # cliente desistiu e o exemplar voltou para a pilha.
-                    # Contá-la como venda diria que a feira vendeu duas vezes
-                    # e faria a mesa sumir com livro que está ali na frente.
-                    sinal = -1.0 if (operacao == 'sale' and mesa
-                                     and move.location_dest_id == mesa) else 1.0
-                    totals[operacao] += sinal * move.quantity
-            # ENVIADO = o que CHEGOU na mesa, e não o que o depósito soltou.
-            # A ida tem duas pernas, e quem garante a chegada é quem está na
-            # praça, conferindo a FEIRA/REC. Lido pela localização de destino,
-            # o número também está certo nas feiras de uma perna só.
-            totals['shipment'] = chegou_na_mesa
-            # A CAMINHO = a segunda perna ainda não conferida. O Odoo põe a
-            # entrada em "aguardando" enquanto a saída não sai, e em "pronto"
-            # quando a carga já está no trânsito: é essa diferença que separa
-            # "ainda no armazém" de "na estrada".
-            a_caminho = pedido = 0.0
-            for picking in line.fair_id.picking_ids.filtered(
-                    lambda p: p.fair_operation == 'receipt'
-                    and p.state not in ('done', 'cancel')):
-                for move in picking.move_ids:
-                    if move.product_id != line.product_id:
-                        continue
-                    pedido += move.product_uom_qty
-                    if picking.state != 'waiting':
-                        a_caminho += move.product_uom_qty
-            line.qty_in_transit = a_caminho
-            line.qty_requested = pedido
-            line.qty_sent = totals['shipment']
-            line.qty_returned = totals['return']
-            line.qty_sold = totals['sale']
-            line.qty_lost = totals['loss']
-            # Entrou menos saiu. O que ficou no TRÂNSITO não aparece aqui, e
-            # é o ponto: descontando pela chegada no armazém, uma feira que
-            # voltou curta fechava dizendo "na mesa 2" de uma mesa que já
-            # não existe -- e aqueles 2 nunca saíam dali. Eles são perda, e
-            # vivem em Perdas até alguém dizer o que houve.
-            line.qty_on_shelf = chegou_na_mesa - saiu_da_mesa
+            por_feira.setdefault(line.fair_id, self.browse())
+            por_feira[line.fair_id] |= line
+        for fair, lines in por_feira.items():
+            somas = fair._fair_moved_by_product() if fair else {}
+            for line in lines:
+                soma = somas.get(line.product_id.id, {})
+                chegou_na_mesa = soma.get('chegou', 0.0)
+                saiu_da_mesa = soma.get('saiu', 0.0)
+                line.qty_in_transit = soma.get('a_caminho', 0.0)
+                line.qty_requested = soma.get('pedido', 0.0)
+                # ENVIADO = o que CHEGOU na mesa, e não o que o depósito
+                # soltou. A ida tem duas pernas, e quem garante a chegada é
+                # quem está na praça, conferindo a FEIRA/REC. Lido pela
+                # localização de destino, o número também está certo nas
+                # feiras de uma perna só.
+                line.qty_sent = chegou_na_mesa
+                line.qty_returned = soma.get('return', 0.0)
+                line.qty_sold = soma.get('sale', 0.0)
+                line.qty_lost = soma.get('loss', 0.0)
+                # Entrou menos saiu. O que ficou no TRÂNSITO não aparece
+                # aqui, e é o ponto: descontando pela chegada no armazém, uma
+                # feira que voltou curta fechava dizendo "na mesa 2" de uma
+                # mesa que já não existe -- e aqueles 2 nunca saíam dali.
+                # Eles são perda, e vivem em Perdas até alguém dizer o que
+                # houve.
+                line.qty_on_shelf = chegou_na_mesa - saiu_da_mesa

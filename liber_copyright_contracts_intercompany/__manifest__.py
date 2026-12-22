@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Copyright Contracts - Intercompany Royalties',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
     'summary': 'Charge sister companies for royalties accrued on their sales',
     'description': """
 Intercompany layer for copyright contracts.

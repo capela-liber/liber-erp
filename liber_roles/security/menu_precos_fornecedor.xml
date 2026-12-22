@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================================================================
+         COMPRAS MANTÉM O PREÇO DE FORNECEDOR (04/12/2026).
+
+         "O perfil de compras está sem acesso à lista de preço
+         de fornecedor." Quem compra no Liber é o Financeiro > Assistente, e
+         ele tinha só a leitura que todo usuário interno tem: no core, a
+         escrita em `product.supplierinfo` é do `purchase.group_purchase_manager`
+         e do `product.group_product_manager`, nenhum dos dois dele.
+
+         Duas peças, porque uma sem a outra não resolve:
+
+         * o ACL (ir.model.access.csv, 1,1,1,1) é a parede: cria, corrige e
+           apaga a linha de preço. É o mesmo direito do gerente de compras,
+           e sobre um modelo só: não traz junto a Configuração de Compras;
+         * a porta é o PRÓPRIO menu do core, "Listas de preços de
+           fornecedores", que sai de Compras > Configuração (do gerente) para
+           Compras > Produtos.
+
+         Mover, e não criar um segundo menu. A primeira versão (mesmo dia)
+         pôs uma entrada nova, "Preços de fornecedor", em Produtos, e deixou
+         a do core onde estava: o gerente via duas portas para a mesma lista
+         e o assistente procurava a que todo mundo nomeia, em Configuração,
+         sem achar. Uma lista, um nome, um lugar.
+
+         O menu do core não tem grupo (quem alcançava Configuração via). Ao
+         sair de lá ele ganha grupo, senão abriria para todo papel que chega
+         em Compras só para ler (Editorial, gerentes de Jurídico, Logística e
+         Marketing, Visitante). `(4, ...)`: soma o gerente de compras, que
+         já o via, e o assistente, que passa a ver.
+         ================================================================== -->
+
+    <record id="purchase.menu_product_pricelist_action2_purchase" model="ir.ui.menu">
+        <field name="parent_id" ref="purchase.menu_purchase_products"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[
+            (4, ref('purchase.group_purchase_manager')),
+            (4, ref('liber_roles.group_financeiro_assistente')),
+        ]"/>
+    </record>
+
+</odoo>

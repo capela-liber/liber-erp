@@ -46,7 +46,7 @@ class TestTourPerdas(HttpCase):
         dia.action_close()
         # O clique em Retorno já esvazia a mesa; a falta que sobra para
         # explicar na tela é a da ESTRADA -- o armazém conta três a menos.
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         chegada = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return' and p.state != 'done')
         chegada.action_assign()

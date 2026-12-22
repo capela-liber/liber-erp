@@ -21,7 +21,7 @@ registry.category("web_tour.tours").add("fair_operator_tour", {
             // Venda"). Nem o Eventos, nem o app aberto da casa. Positivo e
             // negativo no mesmo gatilho, para o "não" não passar com a home
             // ainda vazia.
-            trigger: "body:has(.o_app[data-menu-xmlid='point_of_sale.menu_point_root']):not(:has(.o_app[data-menu-xmlid='liber_fairs.menu_fairs_root'])):not(:has(.o_app:contains('App da casa')))",
+            trigger: "body:has(.o_app[data-menu-xmlid='point_of_sale.menu_point_root']):not(:has(.o_app[data-menu-xmlid='liber_fairs.menu_fairs_root'])):not(:has(.o-app-menu-item__name[title='App da casa']))",
             content: "Na home da atendente, o Ponto de Venda e mais nada da feira",
         },
         {
@@ -49,7 +49,7 @@ registry.category("web_tour.tours").add("fair_lead_tour", {
             // interno, criado pelo teste, não aparece para quem só trabalha
             // a feira. Positivo e negativo no mesmo gatilho, para o "não"
             // não passar com a home ainda vazia.
-            trigger: "body:has(.o_app[data-menu-xmlid='liber_fairs.menu_fairs_root']):not(:has(.o_app:contains('App da casa')))",
+            trigger: "body:has(.o_app[data-menu-xmlid='liber_fairs.menu_fairs_root']):not(:has(.o-app-menu-item__name[title='App da casa']))",
             content: "Na home, só os aplicativos da praça",
         },
         {
@@ -58,11 +58,23 @@ registry.category("web_tour.tours").add("fair_lead_tour", {
             run: "click",
         },
         {
-            trigger: ".o_menu_sections a:contains('Perdas')",
+            // Perdas e Recebimentos moram na ficha do evento desde 27/11/2026:
+            // ele chega a eles pela feira em que está escalado.
+            trigger: ".o_menu_sections a:contains('Eventos')",
+            content: "Abrir os eventos dele",
+            run: "click",
+        },
+        {
+            trigger: ".o_data_row .o_data_cell:contains('Feira dos Dois Perfis')",
+            content: "O evento em que ele está escalado",
+            run: "click",
+        },
+        {
+            trigger: ".o_form_view button[name='action_view_losses']",
             content: "Ele vê as perdas: é ele que sabe o que sumiu da mesa",
         },
         {
-            trigger: ".o_menu_sections a:contains('Recebimentos')",
+            trigger: ".o_form_view button[name='action_view_receipts']",
             content: "A carga chegou: conferir é dele",
             run: "click",
         },
@@ -139,11 +151,16 @@ registry.category("web_tour.tours").add("fair_lead_tour", {
             content: "A aba de comissões não existe para ele",
         },
         {
-            trigger: "button[name='action_return']",
-            content: "O que ele faz é mandar a mercadoria de volta quando acaba",
+            // O botão se chama Fechamento desde 29/11/2026. A feira do tour
+            // vai até amanhã, então o que aparece é o que abre a janela de
+            // confirmação, e não o que fecha direto.
+            trigger: "button[name='action_ask_early_closing'].btn-danger",
+            content: "O que ele faz é fechar a feira quando acaba",
         },
         {
-            trigger: ".o_menu_sections a:contains('Fechamentos diários')",
+            // Fechamentos diários saiu do menu em 27/11/2026: o dia se fecha
+            // pela ficha do evento, no botão Dias.
+            trigger: ".o_form_view button[name='action_view_days']",
             content: "E fechar o dia, que é trabalho de praça",
             run: "click",
         },

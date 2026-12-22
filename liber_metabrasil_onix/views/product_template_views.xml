@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Na aba Compras, logo abaixo das tiragens da gráfica: é ali que se
+         fala com a Meta Brasil. Só livro impresso (pbook) tem situação, e a
+         seção aparece só para ele: e-book e serviço não vão à gráfica. -->
+    <record id="product_template_form_metabrasil_files" model="ir.ui.view">
+        <field name="name">product.template.form.metabrasil.files</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- A caixa de marketplace mora no topo, ao lado de Vendas e
+                 Compras: é decisão sobre onde o livro se vende. -->
+            <div name="options" position="inside">
+                <span class="d-inline-flex" invisible="not metabrasil_files_state">
+                    <field name="metabrasil_marketplace"/>
+                    <label for="metabrasil_marketplace"/>
+                </span>
+            </div>
+            <xpath expr="//group[@name='purchase']" position="before">
+                <group name="metabrasil_files" string="Files for Meta Brasil"
+                       invisible="not metabrasil_files_state"
+                       groups="liber_metabrasil_onix.group_metabrasil_files">
+                    <group>
+                        <field name="metabrasil_cover_file_id"
+                               options="{'no_create': True, 'no_quick_create': True}"
+                               context="{'active_test': True}"/>
+                        <field name="metabrasil_body_file_id"
+                               options="{'no_create': True, 'no_quick_create': True}"
+                               context="{'active_test': True}"/>
+                        <field name="metabrasil_paper"/>
+                        <field name="metabrasil_color_pages"/>
+                    </group>
+                    <group>
+                        <field name="metabrasil_files_state"
+                               decoration-success="metabrasil_files_state == 'complete'"
+                               decoration-warning="metabrasil_files_state == 'partial'"
+                               decoration-danger="metabrasil_files_state == 'missing'"
+                               widget="badge"/>
+                        <field name="metabrasil_state" widget="badge"
+                               decoration-success="metabrasil_state == 'active'"
+                               decoration-warning="metabrasil_state == 'unavailable'"
+                               decoration-danger="metabrasil_state == 'cancelled'"/>
+                        <button name="action_open_metabrasil_pod" type="object"
+                                string="Check in POD portal" icon="fa-external-link"
+                                class="btn-link px-0" colspan="2"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_search_metabrasil_files" model="ir.ui.view">
+        <field name="name">product.template.search.metabrasil.files</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="liber_metabrasil.product_template_search_inherit_metabrasil"/>
+        <field name="arch" type="xml">
+            <!-- Dentro do bloco da Meta Brasil, sem separador próprio: é dela
+                 que se fala. Vale para todo livro impresso: a etiqueta PoD
+                 não serve de critério, porque a gráfica só cota o que já
+                 recebeu, e livro novo nunca apareceria. -->
+            <!-- Imprimível = a gráfica cotou (PoD) E não mandamos cancelar lá
+                 (18/12/2026): o cancelado na Meta não volta a ser impresso. -->
+            <xpath expr="//filter[@name='metabrasil_pod']" position="attributes">
+                <attribute name="domain">[('product_tag_ids.name', '=', 'PoD'), ('metabrasil_state', '!=', 'cancelled')]</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='metabrasil_dropship']" position="after">
+                <filter string="Files complete"
+                        name="metabrasil_files_complete"
+                        domain="[('metabrasil_files_state', '=', 'complete')]"/>
+                <filter string="Files incomplete"
+                        name="metabrasil_files_incomplete"
+                        domain="[('metabrasil_files_state', 'in', ('partial', 'missing'))]"/>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter string="Meta Brasil Files" name="groupby_metabrasil_files"
+                        context="{'group_by': 'metabrasil_files_state'}"/>
+                <filter string="Situation at Meta Brasil" name="groupby_metabrasil_state"
+                        context="{'group_by': 'metabrasil_state'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_list_metabrasil_files" model="ir.ui.view">
+        <field name="name">product.template.list.metabrasil.files</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="metabrasil_files_state" optional="hide"
+                       widget="badge"
+                       decoration-success="metabrasil_files_state == 'complete'"
+                       decoration-warning="metabrasil_files_state == 'partial'"
+                       decoration-danger="metabrasil_files_state == 'missing'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Na lista (Ação): encaixa só o que não tem dúvida e diz o que sobrou.
+         Nunca troca uma escolha feita. -->
+    <record id="action_metabrasil_autofill_files" model="ir.actions.server">
+        <field name="name">Meta Brasil: fill cover and body (no doubt only)</field>
+        <field name="sequence">106</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_metabrasil_onix.group_metabrasil_files'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_metabrasil_autofill_files()</field>
+    </record>
+</odoo>

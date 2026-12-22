@@ -20,6 +20,10 @@
                              help="Who answers for the fairs team. Every new event starts with this person, and each event may change it.">
                         <field name="fair_manager_id"/>
                     </setting>
+                    <setting string="Sales channel for events"
+                             help="The sales channel every new event starts with, and each event may change it. Left empty, the event looks for a channel named after fairs or events.">
+                        <field name="fair_team_id"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

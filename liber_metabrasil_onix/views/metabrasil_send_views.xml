@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- O registro de envios: um por pacote, uma linha por PDF. -->
+    <record id="view_metabrasil_send_list" model="ir.ui.view">
+        <field name="name">metabrasil.send.list</field>
+        <field name="model">metabrasil.send</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('cancel', 'replaced')"
+                  decoration-success="state == 'sent'"
+                  decoration-danger="state == 'error'"
+                  decoration-info="state == 'queued'">
+                <field name="name"/>
+                <field name="create_date" string="Date"/>
+                <field name="user_id"/>
+                <field name="kind"/>
+                <field name="filename" optional="show"/>
+                <field name="parts" optional="hide"/>
+                <field name="book_count" string="Books"/>
+                <field name="file_count" string="Files"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'generated'"
+                       decoration-success="state == 'sent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_metabrasil_send_form" model="ir.ui.view">
+        <field name="name">metabrasil.send.form</field>
+        <field name="model">metabrasil.send</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_download" type="object"
+                            string="Download" class="btn-primary"
+                            invisible="not attachment_id"/>
+                    <button name="action_send_sftp" type="object"
+                            string="Send by SFTP" class="btn-primary"
+                            invisible="state != 'generated' or not sftp_ready"
+                            confirm="Send this file to Meta Brasil now, by SFTP? It goes straight to the printer."/>
+                    <button name="action_mark_sent" type="object"
+                            string="Mark as sent" invisible="state != 'generated'"
+                            confirm="Confirm that this package was uploaded to the Meta Brasil portal (Configurações › Importar Onix)."/>
+                    <button name="action_open_pod" type="object"
+                            string="Check in POD portal" icon="fa-external-link"
+                            class="btn-secondary"/>
+                    <button name="action_retry" type="object"
+                            string="Try again" class="btn-primary"
+                            invisible="state != 'error'"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel"
+                            invisible="state not in ('generated', 'queued', 'error')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="queued,generated,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-info" role="status"
+                         invisible="state != 'generated'">
+                        Download the file and upload it in the Meta Brasil
+                        portal, <b>Configurações › Importar Onix</b>, or press
+                        <b>Send by SFTP</b> when it is switched on. Then
+                        press <b>Mark as sent</b>.
+                    </div>
+                    <div class="alert alert-info" role="status"
+                         invisible="state != 'queued'">
+                        Being prepared in the background: the files are
+                        downloaded and checked<span invisible="not sftp_after">,
+                        then sent by SFTP</span>. You get a note in your Odoo
+                        inbox when it is done; you can leave this screen.
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="state != 'error'">
+                        <field name="error_message" readonly="1"/>
+                        Nothing was marked as sent. Fix the cause and press
+                        <b>Try again</b>.
+                    </div>
+                    <div class="alert alert-light" role="status"
+                         invisible="state != 'sent'">
+                        Meta Brasil sends no return file. To see whether each
+                        title was accepted, press <b>Check in POD portal</b>:
+                        Repositórios, the title's detail, last tab.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="parts" invisible="kind != 'files'"/>
+                            <field name="user_id"/>
+                            <field name="create_date" string="Generated on"/>
+                        </group>
+                        <group>
+                            <field name="filename"/>
+                            <field name="attachment_id" invisible="1"/>
+                            <field name="sent_by" invisible="not sent_by"/>
+                            <field name="sent_on" invisible="not sent_on"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="sftp_ready" invisible="1"/>
+                            <field name="sftp_after" invisible="kind != 'files'"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="product_tmpl_id"/>
+                            <field name="isbn" optional="show"/>
+                            <field name="part"/>
+                            <field name="remote_name"/>
+                            <field name="source_name" optional="show"/>
+                            <field name="source_rev" optional="hide"/>
+                            <field name="size" optional="hide"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_metabrasil_send_search" model="ir.ui.view">
+        <field name="name">metabrasil.send.search</field>
+        <field name="model">metabrasil.send</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="line_ids" string="Book"
+                       filter_domain="[('line_ids.product_tmpl_id', 'ilike', self)]"/>
+                <field name="line_ids" string="ISBN"
+                       filter_domain="[('line_ids.isbn', 'ilike', self)]"/>
+                <filter name="queued" string="In the queue"
+                        domain="[('state', '=', 'queued')]"/>
+                <filter name="error" string="With error"
+                        domain="[('state', '=', 'error')]"/>
+                <filter name="generated" string="Not yet uploaded"
+                        domain="[('state', '=', 'generated')]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <separator/>
+                <filter name="kind_files" string="Files" domain="[('kind', '=', 'files')]"/>
+                <filter name="kind_metadata" string="Metadata" domain="[('kind', '=', 'metadata')]"/>
+                <filter name="kind_unavailable" string="Unavailable" domain="[('kind', '=', 'unavailable')]"/>
+                <filter name="kind_cancel" string="Cancellation" domain="[('kind', '=', 'cancel')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_metabrasil_send" model="ir.actions.act_window">
+        <field name="name">Meta Brasil Sends</field>
+        <field name="res_model">metabrasil.send</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- O app Meta Brasil (Jorge, 16/12/2026): entrada própria no menu
+         principal, porque vêm outras telas. Os envios, os livros impressos e
+         a configuração (a seção Meta Brasil de Configurações). -->
+    <menuitem id="menu_metabrasil_root"
+              name="Meta Brasil"
+              web_icon="liber_metabrasil_onix,static/description/icon.png"
+              groups="liber_metabrasil_onix.group_metabrasil_metadata"
+              sequence="74"/>
+
+    <menuitem id="menu_metabrasil_send"
+              name="Sends"
+              parent="menu_metabrasil_root"
+              action="action_metabrasil_send"
+              groups="liber_metabrasil_onix.group_metabrasil_metadata"
+              sequence="10"/>
+
+    <record id="action_metabrasil_books" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('metabooks_product_type.name', '=', 'pbook')]</field>
+        <field name="context">{'search_default_groupby_metabrasil_state': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No printed book yet</p>
+            <p>The printed books (Metabooks type pbook): the ones Meta Brasil
+               can print, with their situation there.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_metabrasil_books"
+              name="Books"
+              parent="menu_metabrasil_root"
+              action="action_metabrasil_books"
+              sequence="20"/>
+
+    <record id="action_metabrasil_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'liber_metabrasil', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_metabrasil_config"
+              name="Configuration"
+              parent="menu_metabrasil_root"
+              groups="base.group_system"
+              sequence="90"/>
+
+    <menuitem id="menu_metabrasil_settings"
+              name="Settings"
+              parent="menu_metabrasil_config"
+              action="action_metabrasil_settings"
+              groups="base.group_system"
+              sequence="10"/>
+
+    <!-- A janela de conferência. -->
+    <record id="view_metabrasil_files_wizard_form" model="ir.ui.view">
+        <field name="name">metabrasil.files.wizard.form</field>
+        <field name="model">metabrasil.files.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="parts" widget="radio" options="{'horizontal': true}"/>
+                    <field name="sftp_ready" invisible="1"/>
+                    <field name="sftp_after" invisible="not sftp_ready"/>
+                </group>
+                <div class="text-muted small mb-2">
+                    The files are downloaded and checked in the background:
+                    you can leave the screen, and a note arrives in your Odoo
+                    inbox when the send is ready.
+                </div>
+                <div class="alert alert-warning" role="status"
+                     invisible="not blocked_count">
+                    <field name="blocked_count" class="oe_inline" readonly="1"/>
+                    book(s) blocked will be left out. The reason is on each line.
+                </div>
+                <field name="line_ids">
+                    <list create="false" delete="false"
+                          decoration-danger="problem">
+                        <field name="product_tmpl_id" force_save="1"/>
+                        <field name="isbn"/>
+                        <field name="cover_name"/>
+                        <field name="body_name"/>
+                        <field name="problem"/>
+                    </list>
+                </field>
+                <field name="ready_count" invisible="1"/>
+                <footer>
+                    <button name="action_generate" type="object"
+                            string="Prepare send" class="btn-primary"
+                            invisible="not ready_count"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_metabrasil_files_wizard" model="ir.actions.act_window">
+        <field name="name">Send files to Meta Brasil</field>
+        <field name="res_model">metabrasil.files.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <!-- Metadados, reativar, indisponibilizar, cancelar: uma janela, quatro
+         entradas no menu ⚙ (a operação vem do contexto). -->
+    <record id="view_metabrasil_onix_wizard_form" model="ir.ui.view">
+        <field name="name">metabrasil.onix.wizard.form</field>
+        <field name="model">metabrasil.onix.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="operation"/>
+                </group>
+                <div class="alert alert-info" role="status"
+                     invisible="operation != 'metadata'">
+                    The metadata goes in the day's ONIX file. A book that is
+                    unavailable or cancelled at Meta Brasil comes back with it.
+                    The Meta Brasil box at the top of each book decides the
+                    marketplaces: checked S, unchecked N.
+                </div>
+                <div class="alert alert-warning" role="status"
+                     invisible="operation != 'cancel'">
+                    Cancelled books stop being printed and sold by Meta Brasil,
+                    and leave the marketplaces. Sending the metadata again
+                    brings them back.
+                </div>
+                <div class="alert alert-warning" role="status"
+                     invisible="not blocked_count">
+                    <field name="blocked_count" class="oe_inline" readonly="1"/>
+                    book(s) blocked will be left out. The reason is on each line.
+                </div>
+                <field name="line_ids">
+                    <list create="false" delete="false"
+                          decoration-danger="problem">
+                        <field name="product_tmpl_id" force_save="1"/>
+                        <field name="isbn"/>
+                        <field name="state"/>
+                        <field name="marketplace"/>
+                        <field name="problem"/>
+                    </list>
+                </field>
+                <field name="ready_count" invisible="1"/>
+                <footer>
+                    <button name="action_generate" type="object"
+                            string="Generate file" class="btn-primary"
+                            invisible="not ready_count"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_metabrasil_onix_metadata" model="ir.actions.act_window">
+        <field name="name">Send metadata to Meta Brasil</field>
+        <field name="res_model">metabrasil.onix.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_operation': 'metadata'}</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+    <record id="action_metabrasil_onix_reactivate" model="ir.actions.act_window">
+        <field name="name">Reactivate at Meta Brasil</field>
+        <field name="res_model">metabrasil.onix.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_operation': 'metadata'}</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+    <record id="action_metabrasil_onix_unavailable" model="ir.actions.act_window">
+        <field name="name">Make unavailable at Meta Brasil</field>
+        <field name="res_model">metabrasil.onix.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_operation': 'unavailable'}</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+    <record id="action_metabrasil_onix_cancel" model="ir.actions.act_window">
+        <field name="name">Cancel at Meta Brasil</field>
+        <field name="res_model">metabrasil.onix.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_operation': 'cancel'}</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+
+    <!-- Um bloco só no menu ⚙ (Jorge, 16/12/2026): ações de servidor com
+         "Meta Brasil:" no nome e sequence 101-107, para ficarem juntas no fim,
+         nesta ordem. As janelas acima não aparecem no menu sozinhas: ação de
+         janela não tem sequence, e o Odoo a punha no começo, misturada. -->
+    <record id="menu_action_metabrasil_files" model="ir.actions.server">
+        <field name="name">Meta Brasil: send files</field>
+        <field name="sequence">101</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_metabrasil_onix.group_metabrasil_files'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records._metabrasil_wizard_action('liber_metabrasil_onix.action_metabrasil_files_wizard')</field>
+    </record>
+    <record id="menu_action_metabrasil_metadata" model="ir.actions.server">
+        <field name="name">Meta Brasil: send metadata</field>
+        <field name="sequence">102</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_metabrasil_onix.group_metabrasil_metadata'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records._metabrasil_wizard_action('liber_metabrasil_onix.action_metabrasil_onix_metadata', 'metadata')</field>
+    </record>
+    <record id="menu_action_metabrasil_reactivate" model="ir.actions.server">
+        <field name="name">Meta Brasil: reactivate</field>
+        <field name="sequence">103</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_metabrasil_onix.group_metabrasil_metadata'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records._metabrasil_wizard_action('liber_metabrasil_onix.action_metabrasil_onix_reactivate', 'metadata')</field>
+    </record>
+    <record id="menu_action_metabrasil_unavailable" model="ir.actions.server">
+        <field name="name">Meta Brasil: make unavailable</field>
+        <field name="sequence">104</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_metabrasil_onix.group_metabrasil_metadata'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records._metabrasil_wizard_action('liber_metabrasil_onix.action_metabrasil_onix_unavailable', 'unavailable')</field>
+    </record>
+    <record id="menu_action_metabrasil_cancel" model="ir.actions.server">
+        <field name="name">Meta Brasil: cancel</field>
+        <field name="sequence">105</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('liber_metabrasil_onix.group_metabrasil_metadata'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records._metabrasil_wizard_action('liber_metabrasil_onix.action_metabrasil_onix_cancel', 'cancel')</field>
+    </record>
+    <!-- O Preço Dropship é do liber_metabrasil: entra no bloco só pela ordem. -->
+    <record id="liber_metabrasil.action_metabrasil_refresh_prices" model="ir.actions.server">
+        <field name="sequence">107</field>
+    </record>
+
+    <!-- Na ficha: o histórico de envios do livro. -->
+    <record id="product_template_form_metabrasil_sends" model="ir.ui.view">
+        <field name="name">product.template.form.metabrasil.sends</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_metabrasil_sends" type="object"
+                        class="oe_stat_button" icon="fa-paper-plane"
+                        invisible="not metabrasil_send_count"
+                        groups="liber_metabrasil_onix.group_metabrasil_metadata">
+                    <field name="metabrasil_send_count" widget="statinfo"
+                           string="Meta Brasil Sends"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """The 'metabrasil' delivery type: freight quoted by the printer itself.
 
-Metabrasil's /fretes/{cep}/rates/isbn returns every carrier they work with,
+Meta Brasil's /fretes/{cep}/rates/isbn returns every carrier they work with,
 each with services priced with lead times. Two ways to land on one of them:
 
 * automatic -- the carrier's own 'Pick By' rule (cheapest or fastest) takes
@@ -28,12 +28,12 @@ class DeliveryCarrier(models.Model):
     _inherit = 'delivery.carrier'
 
     delivery_type = fields.Selection(
-        selection_add=[('metabrasil', 'Metabrasil')],
+        selection_add=[('metabrasil', 'Meta Brasil')],
         ondelete={'metabrasil': 'set default'})
     metabrasil_service_choice = fields.Selection(
         [('cheap', 'Cheapest'), ('fast', 'Fastest')],
         string='Pick By', default='cheap',
-        help="Which of the services Metabrasil offers is preselected in the "
+        help="Which of the services Meta Brasil offers is preselected in the "
              "quote: the lowest price or the shortest lead time. The "
              "salesperson can still pick another transporter by hand.")
     metabrasil_excluded_carriers = fields.Char(
@@ -43,7 +43,7 @@ class DeliveryCarrier(models.Model):
              "them all.")
 
     def _metabrasil_services(self, carriers_payload):
-        """Flatten Metabrasil's shippingCarrier[].shippingServices[] into a
+        """Flatten Meta Brasil's shippingCarrier[].shippingServices[] into a
         sorted list of dicts; first element wins."""
         self.ensure_one()
         excluded = {name.strip().lower()
@@ -64,7 +64,7 @@ class DeliveryCarrier(models.Model):
                         'days': int(float(service.get('days') or 0)),
                     })
                 except (TypeError, ValueError):
-                    _logger.warning("Metabrasil rate entry skipped: %s / %s",
+                    _logger.warning("Meta Brasil rate entry skipped: %s / %s",
                                     carrier, service)
         key = ((lambda s: s['price']) if self.metabrasil_service_choice == 'cheap'
                else (lambda s: (s['days'], s['price'])))
@@ -110,7 +110,7 @@ class DeliveryCarrier(models.Model):
     def metabrasil_rate_shipment(self, order):
         self.ensure_one()
         # 'Add shipping' has already quoted and the salesperson has picked a
-        # transporter: honour it instead of asking Metabrasil again -- a
+        # transporter: honour it instead of asking Meta Brasil again -- a
         # second call can come back with different prices mid-decision.
         chosen = self.env['metabrasil.freight.option'].browse(
             self.env.context.get('metabrasil_option_id') or []).exists()
@@ -126,7 +126,7 @@ class DeliveryCarrier(models.Model):
         if not services:
             return {'success': False, 'price': 0.0, 'warning_message': False,
                     'error_message': self.env._(
-                        "Metabrasil offers no freight service for this "
+                        "Meta Brasil offers no freight service for this "
                         "destination (%s).",
                         data.get('error') or order.partner_shipping_id.zip)}
         best = services[0]

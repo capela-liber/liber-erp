@@ -433,17 +433,25 @@ class PosOrder(models.Model):
 
         Falha no download não desfaz a autorização -- a nota existe na SEFAZ
         de qualquer jeito, e o XML se baixa de novo pela consulta.
+
+        O mesmo XML segue para o painel de notas (`_nfce_registrar_no_painel`):
+        anexo no pedido é arquivo, e é no painel que a casa conta o que
+        faturou.
         """
         caminhos = [('caminho_xml_nota_fiscal', 'NFCe-%s.xml'),
                     ('caminho_xml_cancelamento', 'NFCe-%s-cancelamento.xml')]
         Anexo = self.env['ir.attachment'].sudo()
+        xmls = {}
         for campo, molde in caminhos:
             caminho = resposta.get(campo)
             if not caminho:
                 continue
             nome = molde % (self.nfce_chave or self.nfce_ref)
-            if Anexo.search_count([('res_model', '=', 'pos.order'),
-                                   ('res_id', '=', self.id), ('name', '=', nome)]):
+            anexo = Anexo.search([('res_model', '=', 'pos.order'),
+                                  ('res_id', '=', self.id), ('name', '=', nome)],
+                                 limit=1)
+            if anexo:
+                xmls[campo] = anexo.raw
                 continue
             try:
                 conteudo = self._nfce_client(self.nfce_ambiente).baixar(caminho)
@@ -456,6 +464,73 @@ class PosOrder(models.Model):
                     'datas': base64.b64encode(conteudo),
                     'mimetype': 'application/xml',
                 })
+                xmls[campo] = conteudo
+        self._nfce_registrar_no_painel(
+            xmls.get('caminho_xml_nota_fiscal'),
+            xmls.get('caminho_xml_cancelamento'))
+
+    def _nfce_registrar_no_painel(self, xml_nota=None, xml_cancelamento=None):
+        """Entrega a NFC-e ao painel de notas, como a NF-e já faz.
+
+        A feira que vende pelo caixa com cupom fiscal tem de aparecer no
+        faturamento da casa: o painel de Vendas soma nota pelo painel de XML,
+        e o cupom ficava só anexado ao pedido.
+
+        Três decisões:
+          - só PRODUÇÃO. Cupom de homologação não é venda, e no cupom não há
+            o nome de destinatário imposto pela SEFAZ por onde o painel
+            reconhece a nota de teste;
+          - a linha nasce `imported`: quem lê itens, CFOP e valores é o cron
+            do painel. O balcão não espera por isso;
+          - falha aqui NÃO derruba a venda nem a autorização. O cupom existe
+            na SEFAZ; o painel se completa na próxima consulta.
+        """
+        self.ensure_one()
+        chave = self.nfce_chave
+        if not chave or self.nfce_ambiente != 'producao':
+            return self.env['nfe.xml.panel']
+        Painel = self.env['nfe.xml.panel'].sudo()
+        painel = Painel.search([('key', '=', chave)], limit=1)
+        try:
+            with self.env.cr.savepoint():
+                if xml_nota:
+                    valores = {
+                        'file': base64.b64encode(xml_nota),
+                        'file_name': '%s-nfce.xml' % chave,
+                        'company_id': self.company_id.id,
+                        'pos_order_id': self.id,
+                        'team_id': self._nfce_canal_de_vendas().id,
+                        # Os três campos que dizem que a nota é da casa -- ver
+                        # `_focus_registrar_no_painel`, em liber_nfe_focus.
+                        'source': 'focus',
+                        'system_generated': True,
+                        'xml_type': 'internal',
+                    }
+                    if painel:
+                        painel.write(valores)
+                    else:
+                        painel = Painel.create(
+                            dict(valores, key=chave, status='imported'))
+                if xml_cancelamento:
+                    Painel.register_cancellation_event(
+                        xml_cancelamento,
+                        file_name='%s-cancelamento.xml' % chave,
+                        company_id=self.company_id.id)
+        except Exception:  # noqa: BLE001 -- o painel nunca derruba o balcão
+            _logger.exception(
+                "NFC-e %s (%s) não entrou no painel de notas", chave, self.name)
+        return painel
+
+    def _nfce_canal_de_vendas(self):
+        """O canal de vendas da venda, se o caixa tiver um.
+
+        O campo é do `pos_sale` (núcleo), que este módulo não exige: sem ele,
+        a nota entra no painel sem canal, como qualquer nota sem canal.
+        """
+        self.ensure_one()
+        if 'crm_team_id' in self._fields:
+            return self.crm_team_id
+        return self.env['crm.team']
 
     # ------------------------------------------------------------------
     @api.model

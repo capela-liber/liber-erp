@@ -1,0 +1,1056 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_accounting_close
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-11 18:05+0000\n"
+"PO-Revision-Date: 2026-09-11 18:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "   of which settling customer invoices: %(total)s"
+msgstr "   dos quais liquidando notas de cliente: %(total)s"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "%(journal)s, missing between %(low)s and %(high)s"
+msgstr "%(journal)s, falta entre %(low)s e %(high)s"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "%(name)s has no e-mail address. Fill it on the contact before sending."
+msgstr "%(name)s não tem endereço de e-mail. Preencha na ficha do contato antes de enviar."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "%(period)s (version %(version)s)"
+msgstr "%(period)s (versão %(version)s)"
+
+#. module: liber_accounting_close
+#: model:mail.template,body_html:liber_accounting_close.mail_template_accounting_close
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 13px;\">\n"
+"                <p>\n"
+"                    Prezados<t t-if=\"object.company_id.accountant_id.name\">,\n"
+"                    <t t-out=\"object.company_id.accountant_id.name\">Escritorio Contabil</t></t><t t-else=\"\">,</t>\n"
+"                </p>\n"
+"                <p>\n"
+"                    Seguem os documentos de\n"
+"                    <strong t-out=\"object.date_from.strftime('%m/%Y')\">07/2026</strong>\n"
+"                    da <strong t-out=\"object.company_id.name\">Empresa</strong>.\n"
+"                </p>\n"
+"                <p>O pacote em anexo contem:</p>\n"
+"                <ul>\n"
+"                    <li>os arquivos XML das notas do periodo, e os eventos de cancelamento e carta de correcao;</li>\n"
+"                    <li>01_RECEBIMENTOS, 02_CONTAS-A-PAGAR e 03_FATURAMENTO;</li>\n"
+"                    <li>00_CONFERENCIA, com os totais e o que amarra as notas aos XMLs.</li>\n"
+"                </ul>\n"
+"                <p><strong>Numeros do periodo:</strong></p>\n"
+"                <pre style=\"font-family: Consolas, monospace; font-size: 12px; background: #f6f6f6; padding: 10px; border-left: 3px solid #ccc;\" t-out=\"object.summary\">...</pre>\n"
+"                <p>\n"
+"                    Se algum numero acima nao corresponder ao que o arquivo\n"
+"                    traz, por favor nos avise: o resumo e gerado do sistema e\n"
+"                    a divergencia indica problema no envio.\n"
+"                </p>\n"
+"                <p>\n"
+"                    Atenciosamente,<br/>\n"
+"                    <t t-out=\"object.sent_by_id.name or user.name\">Financeiro</t><br/>\n"
+"                    <t t-out=\"object.company_id.name\">Empresa</t>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid ""
+"<span>The month does not close yet: what is listed below as blocking has to "
+"be settled first. Sending is still possible — but now you know.</span>"
+msgstr "<span>O mês ainda não fecha: o que está listado abaixo como Impede precisa ser resolvido antes. Enviar continua possível — mas agora você sabe.</span>"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__version
+msgid ""
+"A corrected package sent again is version 2, so nobody has to guess which "
+"one the accountant is holding."
+msgstr "Um pacote corrigido e reenviado é a versão 2, para ninguém ter de adivinhar qual está na mão do contador."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"A note was issued and the books never saw it. This is the half that a "
+"spreadsheet alone cannot catch."
+msgstr "Uma nota foi emitida e a contabilidade nunca a viu. É a metade que planilha nenhuma pega sozinha."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"A number that exists on neither side: not posted, not cancelled. Usually a "
+"document deleted while still a draft."
+msgstr "Número que não existe de nenhum lado: nem postado, nem cancelado. Em geral é documento apagado ainda em rascunho."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Account"
+msgstr "Conta"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_company__accountant_id
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_config_settings__accountant_id
+msgid "Accountant"
+msgstr "Contador"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_company__accountant_email
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_config_settings__accountant_email
+msgid "Accountant's e-mail"
+msgstr "E-mail do contador"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_needaction
+msgid "Action Needed"
+msgstr "Requer ação"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_ids
+msgid "Activities"
+msgstr "Atividades"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoração de exceção da atividade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_state
+msgid "Activity State"
+msgstr "Estado da atividade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ícone do tipo de atividade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__sent_to
+msgid "Address used"
+msgstr "Endereço usado"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Amount"
+msgstr "Valor"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_attachment_count
+msgid "Attachment Count"
+msgstr "Total de anexos"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Bank accounts with no statement"
+msgstr "Contas bancárias sem extrato"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Bank lines not reconciled"
+msgstr "Linhas de banco não conciliadas"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Bill date"
+msgstr "Data da Fatura/Conta"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Bills amount"
+msgstr "Valor das contas"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Bills received"
+msgstr "Contas recebidas"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Bills received: %(count)s, totalling %(total)s"
+msgstr "Contas recebidas: %(count)s, somando %(total)s"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields.selection,name:liber_accounting_close.selection__liber_accounting_close_check__level__block
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_list
+msgid "Blocking"
+msgstr "Impede"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__blocking_count
+msgid "Blocking Count"
+msgstr "Pendências que impedem"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Build the package"
+msgstr "Montar o pacote"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__name
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__check_id
+msgid "Check"
+msgstr "Conferência"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Check the month"
+msgstr "Conferir o mês"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields.selection,name:liber_accounting_close.selection__liber_accounting_close__state__checked
+msgid "Checked"
+msgstr "Conferido"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__checked_on
+msgid "Checked On"
+msgstr "Conferido em"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Checked: %(blocking)s blocking, %(warning)s to look at."
+msgstr "Conferido: %(blocking)s que impedem, %(warning)s para olhar."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__check_ids
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Checks"
+msgstr "Conferências"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"Checks: %(blocking)s blocking, %(warning)s to look at — see "
+"00_CONFERENCIA.xlsx"
+msgstr "Conferências: %(blocking)s que impedem, %(warning)s para olhar — ver 00_CONFERENCIA.xlsx"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields.selection,name:liber_accounting_close.selection__liber_accounting_close_check__level__ok
+msgid "Clean"
+msgstr "Limpo"
+
+#. module: liber_accounting_close
+#: model_terms:ir.actions.act_window,help:liber_accounting_close.action_accounting_close
+msgid "Close a month"
+msgstr "Fechar um mês"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__code
+msgid "Code"
+msgstr "Código"
+
+#. module: liber_accounting_close
+#: model:ir.model,name:liber_accounting_close.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__company_id
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_search
+msgid "Company"
+msgstr "Empresa"
+
+#. module: liber_accounting_close
+#: model:ir.model,name:liber_accounting_close.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__create_uid
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__create_uid
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__create_date
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__create_date
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Customer invoice"
+msgstr "Nota fiscal"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"Debit and credit do not match. These refuse reconciliation and distort every"
+" total in the package."
+msgstr "Débito e crédito não batem. Estes recusam conciliação e distorcem todos os totais do pacote."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Description"
+msgstr "Descrição"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__detail
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__detail
+msgid "Detail"
+msgstr "Detalhe"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__display_name
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__display_name
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__display_name
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_company__display_name
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Download the package"
+msgstr "Baixar o pacote"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__document
+msgid "Document"
+msgstr "Documento"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Due date"
+msgstr "Vencimento"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Entries still in draft"
+msgstr "Lançamentos ainda em rascunho"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.res_config_settings_view_form
+msgid "Escritório contábil"
+msgstr "Escritório contábil"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Figures for the period"
+msgstr "Números do período"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__item_ids
+msgid "Findings"
+msgstr "Pendências"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Fiscal position"
+msgstr "Posição Fiscal"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (parceiros)"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__date_from
+msgid "From"
+msgstr "De"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Gaps in the numbering"
+msgstr "Buracos na numeração"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Generated on"
+msgstr "Gerado em"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__has_message
+msgid "Has Message"
+msgstr "Tem uma mensagem"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__id
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__id
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__id
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_company__id
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_exception_icon
+msgid "Icon"
+msgstr "Ícone"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__message_has_error
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"Import the statement before closing: without it the bank side of the month "
+"is unverified."
+msgstr "Importe o extrato antes de fechar: sem ele o lado bancário do mês fica sem conferência."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_company__close_include_attachments
+#: model:ir.model.fields,field_description:liber_accounting_close.field_res_config_settings__close_include_attachments
+msgid "Include the bills' documents"
+msgstr "Incluir os documentos das contas"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Income account"
+msgstr "Receita"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Invoice no."
+msgstr "NF"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Invoiced amount"
+msgstr "Valor faturado"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Invoices cancelled"
+msgstr "Notas canceladas"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Invoices cancelled: %(count)s"
+msgstr "Notas canceladas: %(count)s"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Invoices issued"
+msgstr "Notas emitidas"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Invoices issued: %(count)s, totalling %(total)s"
+msgstr "Notas emitidas: %(count)s, somando %(total)s"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_is_follower
+msgid "Is Follower"
+msgstr "É um seguidor"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Issued on"
+msgstr "Emissão"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__count
+msgid "Items"
+msgstr "Itens"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Kind"
+msgstr "Natureza"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__write_uid
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__write_uid
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__write_date
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__write_date
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check_item__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__level
+msgid "Level"
+msgstr "Gravidade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields.selection,name:liber_accounting_close.selection__liber_accounting_close_check__level__warn
+msgid "Look at it"
+msgstr "Olhar"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_has_error
+msgid "Message Delivery error"
+msgstr "Erro na entrega da mensagem"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_ids
+msgid "Messages"
+msgstr "Mensagens"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Money received"
+msgstr "Dinheiro recebido"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Money received: %(count)s entries, totalling %(total)s"
+msgstr "Dinheiro recebido: %(count)s movimentos, somando %(total)s"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Money that moved with no entry behind it."
+msgstr "Dinheiro que se moveu sem lançamento atrás."
+
+#. module: liber_accounting_close
+#: model:ir.model,name:liber_accounting_close.model_liber_accounting_close
+msgid "Monthly Accounting Package"
+msgstr "Fechamento Mensal"
+
+#. module: liber_accounting_close
+#: model:ir.actions.act_window,name:liber_accounting_close.action_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close_check__close_id
+#: model:ir.ui.menu,name:liber_accounting_close.menu_accounting_close
+msgid "Monthly Package"
+msgstr "Fechamento Mensal"
+
+#. module: liber_accounting_close
+#: model:ir.model,name:liber_accounting_close.model_liber_accounting_close_check
+msgid "Monthly Package Check"
+msgstr "Conferência do Fechamento"
+
+#. module: liber_accounting_close
+#: model:ir.model,name:liber_accounting_close.model_liber_accounting_close_check_item
+msgid "Monthly Package Finding"
+msgstr "Pendência do Fechamento"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Monthly accounting package"
+msgstr "Pacote mensal para a contabilidade"
+
+#. module: liber_accounting_close
+#: model:mail.template,name:liber_accounting_close.mail_template_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.res_config_settings_view_form
+msgid "Monthly package for the accountant"
+msgstr "Pacote mensal para a contabilidade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Prazo da minha atividade"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "New package"
+msgstr "Novo pacote"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "New version"
+msgstr "Nova versão"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Evento no calendário para a próxima atividade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Prazo da próxima atividade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumo da próxima atividade"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo da Próxima Atividade"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"No accountant set for %(company)s. Pick the contact in Settings, under "
+"Accounting."
+msgstr "Sem contador definido para %(company)s. Escolha o contato em Definições, na Contabilidade."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "No number"
+msgstr "S/N"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "(+%s invoices)"
+msgstr "(+%s notas)"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_search
+msgid "Not sent yet"
+msgstr "Ainda não enviados"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Nothing found: the period is clean."
+msgstr "Nada encontrado: o período está limpo."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de ações"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de erros"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: liber_accounting_close
+#: model_terms:ir.actions.act_window,help:liber_accounting_close.action_accounting_close
+msgid ""
+"One package per company and month: the checks, the XML files, the "
+"spreadsheets the accountant is used to, and the proof of what was sent."
+msgstr "Um pacote por empresa e por mês: as conferências, os arquivos XML, as planilhas que o contador já conhece, e a prova do que foi enviado."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__company_id
+msgid "One package per company: each one has its own bookkeeping."
+msgstr "Um pacote por empresa: cada uma tem a sua escrituração."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Only a package already sent gets a new version."
+msgstr "Só um pacote já enviado ganha nova versão."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields.selection,name:liber_accounting_close.selection__liber_accounting_close__state__draft
+msgid "Open"
+msgstr "Aberto"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Other"
+msgstr "Outros"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__package
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Package"
+msgstr "Pacote"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__package_name
+msgid "Package Name"
+msgstr "Nome do pacote"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Package version %(version)s sent to %(to)s (%(address)s)."
+msgstr "Pacote versão %(version)s enviado para %(to)s (%(address)s)."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Payables"
+msgstr "Contas a Pagar"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Payment"
+msgstr "Status"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Payment reference"
+msgstr "Referência de Pagamento"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Period"
+msgstr "Período"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"Post or delete them: a draft entry means the month is not closed, and it "
+"travels in no spreadsheet."
+msgstr "Lance ou apague: rascunho é mês não fechado, e ele não viaja em planilha nenhuma."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Posted entries that do not balance"
+msgstr "Lançamentos postados que não fecham"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "Posted invoices with no XML"
+msgstr "Notas postadas sem XML"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_res_company__close_include_attachments
+#: model:ir.model.fields,help:liber_accounting_close.field_res_config_settings__close_include_attachments
+msgid ""
+"Put every file attached to the month's bills inside the package -- invoice, "
+"slip and payment receipt. Off by default: an accountant who only checks the "
+"figures does not need them, and they take the package from one megabyte to "
+"thirty, which is more than e-mail carries."
+msgstr "Põe no pacote todo arquivo anexado às contas do mês -- nota, boleto e comprovante. Desligado por padrão: um contador que só confere os números não precisa deles, e eles levam o pacote de um megabyte para trinta, que é mais do que o e-mail carrega."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__rating_ids
+msgid "Ratings"
+msgstr "Avaliações"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Receipts"
+msgstr "Recebimentos"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Received on"
+msgstr "Recebimento"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__activity_user_id
+msgid "Responsible User"
+msgstr "Usuário responsável"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Revenue"
+msgstr "Faturamento"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erro de entrega de SMS"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Send this package to the accountant?"
+msgstr "Enviar este pacote ao contador?"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Send to the accountant"
+msgstr "Enviar ao contador"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields.selection,name:liber_accounting_close.selection__liber_accounting_close__state__sent
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_form
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__sent_on
+msgid "Sent On"
+msgstr "Enviado em"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__sent_by_id
+msgid "Sent by"
+msgstr "Enviado por"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__sent_to_id
+msgid "Sent to"
+msgstr "Enviado para"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Severity"
+msgstr "Gravidade"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__state
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_search
+msgid "Status"
+msgstr "Situação"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__summary
+msgid "Summary"
+msgstr "Resumo"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "The end of the period comes before its start."
+msgstr "O fim do período vem antes do começo."
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"The invoice is in the spreadsheet and its XML is not in the package. Either "
+"the note was never issued, or the key was never written back."
+msgstr "A nota está na planilha e o XML dela não está no pacote. Ou a nota nunca foi emitida, ou a chave nunca voltou para o sistema."
+
+#. module: liber_accounting_close
+#: model:ir.model.constraint,message:liber_accounting_close.constraint_liber_accounting_close_period_company_uniq
+msgid ""
+"This company already has a package for this period. Open it and send a new "
+"version instead of creating a second one."
+msgstr "Esta empresa já tem um pacote deste período. Abra o que existe e envie uma nova versão, em vez de criar um segundo."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__date_to
+msgid "To"
+msgstr "Até"
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_list
+msgid "To look at"
+msgstr "Para olhar"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Total"
+msgstr "Total"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/close_workbook.py:0
+msgid "Vendor"
+msgstr "Fornecedor"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__version
+msgid "Version"
+msgstr "Versão"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid ""
+"Version %(version)s opened: the one on the accountant's side is now out of "
+"date."
+msgstr "Versão %(version)s aberta: a que está com o contador ficou desatualizada."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__warning_count
+msgid "Warning Count"
+msgstr "Pendências para olhar"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,field_description:liber_accounting_close.field_liber_accounting_close__website_message_ids
+msgid "Website Messages"
+msgstr "Mensagens do site"
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_liber_accounting_close__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.res_config_settings_view_form
+msgid "Who receives the month's package, and how much goes in it."
+msgstr "Quem recebe o pacote do mês, e quanta coisa entra nele."
+
+#. module: liber_accounting_close
+#: model:ir.model.fields,help:liber_accounting_close.field_res_company__accountant_id
+#: model:ir.model.fields,help:liber_accounting_close.field_res_config_settings__accountant_id
+msgid ""
+"Who receives the monthly package. A contact, and not just an address: the "
+"accounting office has a name, a tax number and a history of what was sent to"
+" it, and a package that goes to a loose string leaves none of that behind. "
+"One per company -- each has its own bookkeeping, and often its own "
+"accountant."
+msgstr "Quem recebe o pacote mensal. Um contato, e não só um endereço: o escritório de contabilidade tem nome, documento e histórico do que lhe foi mandado, e um pacote que vai para uma string solta não deixa nada disso para trás. Um por empresa — cada uma tem a sua escrituração, e muitas vezes o seu contador."
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.view_accounting_close_search
+msgid "With blocking findings"
+msgstr "Com pendência que impede"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "XML files in the package"
+msgstr "XMLs no pacote"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "XML files with no invoice"
+msgstr "XMLs sem nota no sistema"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "XML files: %(count)s"
+msgstr "XMLs: %(count)s"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "close_id"
+msgstr ""
+
+#. module: liber_accounting_close
+#: model_terms:ir.ui.view,arch_db:liber_accounting_close.res_config_settings_view_form
+msgid "este contato não tem e-mail"
+msgstr "este contato não tem e-mail"
+
+#. module: liber_accounting_close
+#. odoo-python
+#: code:addons/liber_accounting_close/models/accounting_close.py:0
+msgid "no statement line in the period"
+msgstr "nenhuma linha de extrato no período"
+
+#. module: liber_accounting_close
+#: model:mail.template,subject:liber_accounting_close.mail_template_accounting_close
+msgid ""
+"{{ object.company_id.name }} - documentos de {{ "
+"object.date_from.strftime('%m/%Y') }}{{ ' (versao %s)' % object.version if "
+"object.version > 1 else '' }}"
+msgstr ""

@@ -861,6 +861,7 @@ msgstr "A receber"
 
 #. module: liber_fairs_pos
 #: model:ir.model.fields,field_description:liber_fairs_pos.field_event_fair_cashier__pos_config_id
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_search_fair
 msgid "Register"
 msgstr "Caixa"
 
@@ -1337,3 +1338,44 @@ msgstr "fair_id"
 #: code:addons/liber_fairs_pos/models/res_config_settings.py:0
 msgid "id"
 msgstr "id"
+
+#. module: liber_fairs_pos
+#. odoo-python
+#: code:addons/liber_fairs_pos/models/event_fair.py:0
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_pivot_fair
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_graph_fair
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_list_fair
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_search_fair
+msgid "Sales by day and title"
+msgstr "Vendas por dia e título"
+
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_search_fair
+msgid "Book"
+msgstr "Livro"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_search_fair
+msgid "Day"
+msgstr "Dia"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_search_fair
+msgid "Payment method"
+msgstr "Forma de pagamento"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_list_fair
+msgid "Copies"
+msgstr "Exemplares"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_report_pos_order_list_fair
+msgid "Total"
+msgstr "Total"
+
+#. module: liber_fairs_pos
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos.view_event_fair_list_pos
+msgid "Total sold"
+msgstr "Total vendido"

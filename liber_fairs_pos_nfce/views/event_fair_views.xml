@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_event_fair_form_nfce" model="ir.ui.view">
+        <field name="name">event.fair.form.nfce</field>
+        <field name="model">event.fair</field>
+        <field name="inherit_id" ref="liber_fairs_pos.view_event_fair_form_pos"/>
+        <field name="arch" type="xml">
+            <field name="discount_pc" position="after">
+                <field name="nfce_enabled"/>
+            </field>
+        </field>
+    </record>
+</odoo>

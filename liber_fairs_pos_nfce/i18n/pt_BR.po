@@ -1,0 +1,78 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_fairs_pos_nfce
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_fairs_pos_nfce
+#: model:ir.model.fields,field_description:liber_fairs_pos_nfce.field_res_company__fair_nfce_enabled
+#: model:ir.model.fields,field_description:liber_fairs_pos_nfce.field_res_config_settings__fair_nfce_enabled
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos_nfce.res_config_settings_view_form_fair_nfce
+msgid "Fair registers issue NFC-e"
+msgstr "Caixa de feira emite NFC-e"
+
+#. module: liber_fairs_pos_nfce
+#: model:ir.model.fields,help:liber_fairs_pos_nfce.field_res_company__fair_nfce_enabled
+#: model:ir.model.fields,help:liber_fairs_pos_nfce.field_res_config_settings__fair_nfce_enabled
+msgid ""
+"Every new fair starts issuing the fiscal coupon (NFC-e) at its registers. "
+"Needs the company's CSC registered at Focus. Each fair may turn it off."
+msgstr ""
+"Toda feira nova começa emitindo o cupom fiscal (NFC-e) nos caixas dela. "
+"Exige o CSC da empresa cadastrado na Focus. Cada feira pode desligar."
+
+#. module: liber_fairs_pos_nfce
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos_nfce.res_config_settings_view_form_fair_nfce
+msgid ""
+"Every new fair starts issuing the fiscal coupon at its registers, and each "
+"fair may turn it off. Needs the company's CSC registered at Focus."
+msgstr ""
+"Toda feira nova começa emitindo o cupom fiscal nos caixas dela, e cada "
+"feira pode desligar. Exige o CSC da empresa cadastrado na Focus."
+
+#. module: liber_fairs_pos_nfce
+#: model:ir.model.fields,field_description:liber_fairs_pos_nfce.field_res_company__fair_nfce_operacao_id
+#: model:ir.model.fields,field_description:liber_fairs_pos_nfce.field_res_config_settings__fair_nfce_operacao_id
+msgid "NFC-e operation at fairs"
+msgstr "Operação da NFC-e nas feiras"
+
+#. module: liber_fairs_pos_nfce
+#: model_terms:ir.ui.view,arch_db:liber_fairs_pos_nfce.res_config_settings_view_form_fair_nfce
+msgid "Operation"
+msgstr "Operação"
+
+#. module: liber_fairs_pos_nfce
+#: model:ir.model.fields,help:liber_fairs_pos_nfce.field_res_company__fair_nfce_operacao_id
+#: model:ir.model.fields,help:liber_fairs_pos_nfce.field_res_config_settings__fair_nfce_operacao_id
+msgid ""
+"Decides CFOP, CST and the nature of the operation on the coupon of a fair "
+"register. Outside the establishment it is the 104 (CFOP 5104). Left empty, "
+"the 104 is used if it exists."
+msgstr ""
+"Decide CFOP, CST e natureza da operação no cupom do caixa de feira. Fora do "
+"estabelecimento é a 104 (CFOP 5104). Vazio, usa-se a 104 se ela existir."
+
+#. module: liber_fairs_pos_nfce
+#: model:ir.model.fields,field_description:liber_fairs_pos_nfce.field_event_fair__nfce_enabled
+msgid "Issues NFC-e"
+msgstr "Emite NFC-e"
+
+#. module: liber_fairs_pos_nfce
+#: model:ir.model.fields,help:liber_fairs_pos_nfce.field_event_fair__nfce_enabled
+msgid ""
+"Every sale paid at the registers of this fair leaves with a fiscal coupon "
+"(NFC-e). Turn it off for a fair in another state, where the rule may ask "
+"for an NF-e instead."
+msgstr ""
+"Toda venda paga nos caixas desta feira sai com cupom fiscal (NFC-e). "
+"Desligue numa feira em outro estado, onde a regra pode pedir NF-e no lugar."

@@ -234,10 +234,10 @@
     </record>
 
     <menuitem id="menu_olist_stock"
-              name="Estoque"
-              parent="menu_olist_root"
+              name="Olist × Odoo"
+              parent="menu_olist_estoque"
               action="action_olist_product"
-              sequence="20"/>
+              sequence="30"/>
 
     <!-- A ação sobre SELECIONADOS, que é como esta escrita deve começar:
          três livros que a pessoa escolheu e sabe conferir. -->

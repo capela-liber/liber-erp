@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_olist_order_form_dropship" model="ir.ui.view">
+        <field name="name">olist.order.form.dropship</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_sac.view_olist_order_form_sac"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="status"
+                     invisible="not tem_dropship">
+                    <i class="fa fa-truck"/> Parte deste pedido segue em dropship (Meta Brasil), em outro pacote, com outro remetente e outro rastreio.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='sac_falta_enviar']" position="after">
+                <field name="dropship_falta_enviar" column_invisible="1"/>
+                <button name="action_dropship_resumo" type="object"
+                        icon="fa-truck" class="o_dropship_falta_enviar"
+                        title="Segue em dropship (Meta Brasil)"
+                        invisible="not dropship_falta_enviar"/>
+            </xpath>
+            <xpath expr="//group[@name='sac']" position="after">
+                <group string="Dropship" name="dropship" invisible="not tem_dropship">
+                    <group>
+                        <field name="tem_dropship" invisible="1"/>
+                        <field name="dropship_resumo" nolabel="1" colspan="2"/>
+                    </group>
+                    <group>
+                        <field name="dropship_rastreio_codigo"
+                               invisible="not dropship_rastreio_codigo"/>
+                        <field name="dropship_rastreio_url" widget="url"
+                               invisible="not dropship_rastreio_url"/>
+                        <field name="dropship_prazo_dias"
+                               invisible="not dropship_prazo_dias"/>
+                        <field name="dropship_frete_absorvido"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_olist_order_search_dropship" model="ir.ui.view">
+        <field name="name">olist.order.search.dropship</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_sac.view_olist_order_search_sac"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Com dropship" name="tem_dropship"
+                        domain="[('tem_dropship', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

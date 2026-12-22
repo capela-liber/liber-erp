@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="liber_shortage_refuse_view_form" model="ir.ui.view">
+        <field name="name">liber.shortage.refuse.form</field>
+        <field name="model">liber.shortage.refuse</field>
+        <field name="arch" type="xml">
+            <form string="Dropship the shortage">
+                <div class="alert alert-danger" role="alert" invisible="not block_reason">
+                    <field name="block_reason" nolabel="1"/>
+                </div>
+                <p class="text-muted" invisible="block_reason">The delivery keeps what is reserved and ships. The refused books go back to sales as a new order, locked to Meta Brasil dropship.</p>
+                <group invisible="block_reason">
+                    <field name="picking_id" readonly="1"/>
+                    <field name="reason"/>
+                    <field name="note" placeholder="Optional: what happened on the shelf"/>
+                </group>
+                <field name="line_ids" invisible="block_reason">
+                    <list editable="bottom" create="false" delete="false"
+                          decoration-muted="ineligible_reason">
+                        <field name="move_id" column_invisible="1"/>
+                        <field name="product_id"/>
+                        <field name="qty_missing"/>
+                        <field name="qty_refuse" readonly="ineligible_reason"/>
+                        <field name="product_uom"/>
+                        <field name="ineligible_reason"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm" type="object"
+                            string="Send to sales as dropship" class="btn-primary"
+                            invisible="block_reason" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

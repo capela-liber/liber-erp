@@ -10,3 +10,5 @@ from . import test_home_da_equipe
 from . import test_supervisor_na_praca
 from . import test_venda_diaria
 from . import test_vendas_da_equipe
+from . import test_equipe_por_empresa
+from . import test_gente_da_casa_na_equipe

@@ -38,6 +38,10 @@ class MetabooksImportJob(models.Model):
     _rec_name = "mvb_id"
 
     mvb_id = fields.Char("Vendor / MVB ID", required=True)
+    publisher_name = fields.Char(
+        "Publisher", compute="_compute_publisher_name", store=True,
+        help="Name of the publisher registered under this MVB ID (its "
+             "partner, or the brand when no partner is linked).")
     job_type = fields.Selection(
         [("catalog", "Catalogue import"),
          ("technical", "Technical sheet (one call per ISBN)")],
@@ -82,6 +86,16 @@ class MetabooksImportJob(models.Model):
     message = fields.Text("Message", readonly=True)
     product_ids = fields.Many2many(
         "product.template", string="Imported Products", readonly=True)
+
+    @api.depends("mvb_id")
+    def _compute_publisher_name(self):
+        Vendor = self.env["vendor.metabooks.ids"].sudo()
+        for job in self:
+            vendor = Vendor.search(
+                [("metabooks_editor_id", "=", (job.mvb_id or "").strip())],
+                limit=1) if job.mvb_id else Vendor
+            job.publisher_name = (
+                vendor.partner_id.name or vendor.brand or False)
 
     @api.depends("total", "imported")
     def _compute_progress(self):

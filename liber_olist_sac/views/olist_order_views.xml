@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- O cartão do quadro ganha o que é do SAC: o envelope de quem escreveu
+         e não teve resposta, e a data prometida da próxima remessa. -->
+    <record id="view_olist_order_kanban_sac" model="ir.ui.view">
+        <field name="name">olist.order.kanban.sac</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_monitor.view_olist_order_kanban_monitor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='monitor_cor']" position="after">
+                <field name="sac_pendente"/>
+                <field name="sac_entrada_em"/>
+            </xpath>
+            <xpath expr="//div[@name='monitor_card_badges']" position="inside">
+                <field name="activity_ids" widget="kanban_activity"/>
+            </xpath>
+            <xpath expr="//div[@name='monitor_card_extra']" position="inside">
+                <div t-if="record.sac_pendente.raw_value"
+                     class="small fw-bold text-danger" name="sac_card_pendente">
+                    <i class="fa fa-envelope" title="Cliente aguarda resposta"/>
+                    Cliente escreveu em <field name="sac_entrada_em"/>
+                </div>
+                <div class="small text-muted" invisible="not sac_previsao_data">
+                    <i class="fa fa-calendar-check-o" title="Próxima remessa prometida"/>
+                    Próxima remessa: <field name="sac_previsao_data"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_olist_order_list_sac" model="ir.ui.view">
+        <field name="name">olist.order.list.sac</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_monitor.view_olist_order_list_monitor"/>
+        <field name="arch" type="xml">
+            <!-- Sem coluna de aviso (dono, 15/12/2026): como no Atendimento,
+                 quem espera resposta se acha pelo filtro "Cliente aguarda
+                 resposta". As datas do SAC ficam como colunas opcionais. -->
+            <xpath expr="//field[@name='monitor_desde']" position="after">
+                <field name="sac_entrada_em" optional="hide"/>
+                <field name="sac_respondido_em" optional="hide"/>
+                <field name="sac_previsao_data" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_olist_order_search_sac" model="ir.ui.view">
+        <field name="name">olist.order.search.sac</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_monitor.view_olist_order_search_monitor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='f_andamento']" position="before">
+                <filter name="f_sac_pendente" string="Cliente aguarda resposta"
+                        domain="[('sac_pendente', '=', True)]"/>
+                <filter name="f_sac_previsao" string="Com remessa prometida"
+                        domain="[('sac_previsao_data', '!=', False), ('monitor_em_andamento', '=', True)]"/>
+                <separator/>
+                <filter name="f_minhas_atividades" string="Minhas atividades"
+                        domain="[('activity_user_id', '=', uid)]"/>
+                <filter name="f_atividades_atrasadas" string="Atividades atrasadas"
+                        domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Na ficha: os dois botões do SAC no cabeçalho, o aviso de quem espera
+         resposta e o que foi prometido. -->
+    <record id="view_olist_order_form_sac" model="ir.ui.view">
+        <field name="name">olist.order.form.sac</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist.view_olist_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_sac_responder" type="object"
+                        string="Responder com modelo" class="btn-primary"
+                        invisible="not sac_pendente"/>
+                <button name="action_sac_responder" type="object"
+                        string="Responder com modelo"
+                        invisible="sac_pendente"/>
+                <button name="action_sac_respondido" type="object"
+                        string="Respondido por fora"
+                        invisible="not sac_pendente"
+                        help="Tira o envelope sem mandar e-mail: a resposta foi por telefone, WhatsApp ou pelo marketplace."/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger mb-0" role="status"
+                     invisible="not sac_pendente">
+                    <i class="fa fa-envelope"/> O cliente escreveu em
+                    <field name="sac_entrada_em" readonly="1" class="oe_inline"/>
+                    e aguarda resposta. A conversa está no histórico, ao lado.
+                </div>
+            </xpath>
+            <!-- O que falta enviar, livro a livro, na aba Itens: o ícone de
+                 gráfico do depósito, vermelho no que ainda não saiu. -->
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="after">
+                <field name="sac_falta_enviar" column_invisible="1"/>
+                <button name="action_sac_previsao_estoque" type="object"
+                        icon="fa-area-chart" class="o_sac_falta_enviar"
+                        title="Ainda não saiu do depósito: ver a previsão do estoque"
+                        invisible="not product_id or not sac_falta_enviar"/>
+                <button name="action_sac_previsao_estoque" type="object"
+                        icon="fa-area-chart" class="text-muted opacity-50"
+                        title="Ver a previsão do estoque"
+                        invisible="not product_id or sac_falta_enviar"/>
+            </xpath>
+            <xpath expr="//group[@name='monitor']" position="after">
+                <group string="SAC" name="sac"
+                       invisible="not sac_previsao_data and not sac_respondido_em">
+                    <group>
+                        <field name="sac_pendente" invisible="1"/>
+                        <field name="sac_previsao_dias"
+                               invisible="not sac_previsao_data"/>
+                        <field name="sac_previsao_data"
+                               invisible="not sac_previsao_data"/>
+                        <field name="sac_respondido_em"
+                               invisible="not sac_respondido_em"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

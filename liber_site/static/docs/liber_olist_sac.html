@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão -- e o índice monta a lista a partir dele. Foi
+   assim que a emissão de NF-e e o manual da Amazon ficaram invisíveis: o
+   catálogo em cache era anterior aos dois. A rota /liber/docs/ serve o mesmo
+   arquivo sem cache e com ?v=<mtime> nos assets. Quem chegar pelo caminho
+   antigo (favorito, link velho, resultado de busca) vai para lá antes de a
+   página montar qualquer coisa. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAC do Olist — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Canais de venda<span class="sep">›</span>SAC do Olist</div>
+      <h1>SAC do Olist</h1>
+      <p class="lead">O atendimento de quem comprou no marketplace, feito dentro do Liber. Um quadro
+      com um cartão por pedido, pintado pela urgência; o e-mail do cliente caindo no histórico do
+      pedido certo; e a resposta saindo de um modelo que já sabe o número, o rastreio e a data
+      prometida.</p>
+
+      <h2 id="quadro">O quadro</h2>
+      <p>O quadro é uma das visões de <span class="menupath">Olist<i>‣</i>SAC<i>‣</i>Acompanhamento</span>,
+      ao lado da lista, do pivô e do gráfico (o botão com as colunas, no canto direito). As
+      <strong>colunas são da equipe</strong>, como num projeto: o sistema não traz nenhuma. Clique em
+      <span class="field">+</span> no fim do quadro e crie as que fizerem sentido para quem atende —
+      "A responder", "Esperando livro", "Falar com a transportadora", "Resolvido" — e arraste os
+      cartões entre elas. Pedido novo entra em <span class="field">Sem coluna</span>.</p>
+      <p>A coluna não muda a etapa nem a gravidade: essas vêm das provas (nota emitida, saída
+      validada, entrega confirmada). A coluna diz o que a equipe está <em>fazendo</em> com o pedido;
+      a etapa, escrita no cartão, diz onde ele <em>está</em>. Renomear, reordenar, dobrar e arquivar
+      colunas também se faz em <span class="menupath">Olist<i>‣</i>Configurações<i>‣</i>Colunas do
+      quadro</span>.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-quadro.png"
+             alt="Quadro do SAC com cartões coloridos pela gravidade">
+        <figcaption>A cor da borda é a gravidade; a barra no topo de cada coluna mostra a mistura
+        de gravidades dela. O envelope vermelho diz que a cliente escreveu e ninguém
+        respondeu.</figcaption>
+      </figure>
+      <div class="tablewrap"><table>
+        <tr><th>Cor</th><th>Gravidade</th><th>Quando</th></tr>
+        <tr><td>Vermelho</td><td><span class="field">Crítico</span></td>
+            <td>Pagou há muitos dias e o pacote não saiu (o limite fica na conta), ou o pacote
+                voltou.</td></tr>
+        <tr><td>Laranja</td><td><span class="field">Alerta</span></td>
+            <td>Passou do prazo da etapa, ou é pedido especial ainda na casa.</td></tr>
+        <tr><td>Verde</td><td><span class="field">No prazo</span></td>
+            <td>Andando, dentro do prazo.</td></tr>
+        <tr><td>Azul</td><td><span class="field">Aguardando o cliente</span></td>
+            <td>Ainda não pagou.</td></tr>
+        <tr><td>Sem cor</td><td>Fechado</td>
+            <td>Saiu da casa, foi entregue ou teve baixa manual: trabalho da casa terminado.</td></tr>
+      </table></div>
+      <p>No cartão: a estrela do pedido especial, número, data, valor, cliente, o motivo em uma
+      linha, os dias de espera desde a compra e o caminhão quando já há código de rastreio. Quando
+      alguma remessa foi prometida, a data aparece ali também.</p>
+
+      <h2 id="email">O e-mail do SAC</h2>
+      <p>Cada conta Olist tem um endereço de SAC — por padrão, <strong>sac@</strong> do domínio de
+      e-mail da empresa (<code>sac@suaeditora.com.br</code>, por exemplo). O endereço é criado sozinho na
+      instalação e fica na ficha da conta, em
+      <span class="menupath">Olist<i>‣</i>Configurações<i>‣</i>Contas</span>.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-conta.png"
+             alt="Seção SAC da ficha da conta Olist com o endereço de SAC da empresa">
+        <figcaption>O endereço, quem é avisado quando chega e-mail e a previsão padrão das
+        respostas.</figcaption>
+      </figure>
+      <p>O e-mail que chega não abre chamado: ele vai para o <strong>histórico do pedido</strong> de
+      que fala. O sistema procura, nesta ordem:</p>
+      <ol class="steps">
+        <li><strong>O número do pedido</strong> — no assunto, qualquer número de três dígitos ou
+            mais ("Pedido 901 não chegou"); no texto, só o que vem anunciado ("pedido nº 901",
+            "#901"), para não confundir com CEP ou telefone. Vale o número do Olist e o do
+            marketplace, desde que aponte <em>um</em> pedido só.</li>
+        <li><strong>O e-mail do comprador</strong> — sem número, vale quem escreveu. Se a pessoa tem
+            vários pedidos, ganha o mais recente ainda em andamento.</li>
+      </ol>
+      <p>Achado o pedido, o cartão ganha o envelope, a ficha mostra o aviso vermelho e, se a conta
+      tem um <span class="field">Responsável do SAC</span>, ele passa a seguir o pedido e recebe o
+      aviso na caixa de entrada do Liber.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-cliente-escreveu.png"
+             alt="Ficha do pedido 901 com o aviso de que a cliente aguarda resposta e o e-mail dela no histórico">
+        <figcaption>A mensagem da cliente está no histórico, ao lado da situação do pedido. Tudo o
+        que se precisa para responder está na mesma tela.</figcaption>
+      </figure>
+      <h3 id="receber">Fazer o e-mail chegar</h3>
+      <p>O endereço do SAC precisa receber de verdade. O jeito mais simples: criar
+      <code>sac@</code> no provedor de e-mail da casa (Gmail, Workspace) e
+      <strong>encaminhar</strong> tudo para a caixa que o Liber já lê — a de
+      <span class="menupath">Configurações<i>‣</i>Técnico<i>‣</i>E-mail<i>‣</i>Servidores de
+      entrada</span> (modo desenvolvedor). O encaminhamento mantém o destinatário
+      <code>sac@…</code>, e é por ele que o Liber manda a mensagem ao SAC. Quem prefere uma caixa
+      própria cadastra mais um servidor de entrada para ela, com o campo
+      <span class="field">Criar novo registro</span> vazio.</p>
+      <div class="callout">As caixas que a casa já usa (Gmail, webmail) continuam onde estão: basta
+      encaminhá-las para o endereço do SAC. A resposta sai com o endereço do SAC como
+      <em>responder para</em>, então a conversa volta sozinha para o mesmo pedido.</div>
+
+      <h3 id="sem-pedido">E-mails sem pedido</h3>
+      <p>O que o sistema não consegue ligar a pedido nenhum — "comprei pelo Mercado Livre e não sei o
+      número" — vai para <span class="menupath">SAC<i>‣</i>E-mails sem pedido</span>. Lá se lê a
+      conversa, escolhe o pedido e clica em <span class="field">Vincular ao pedido</span>: a conversa
+      inteira, anexos incluídos, muda para o histórico dele. Spam e engano se
+      <span class="field">Descartam</span> sem apagar.</p>
+      <p>Nem todo e-mail precisa de pedido: "vocês entregam em Manaus?" se responde e pronto.
+      Responda pelo <span class="field">Enviar mensagem</span> da própria ficha — a resposta já
+      <strong>dá baixa</strong> — ou clique em <span class="field">Dar baixa</span>, que também
+      funciona na lista, marcando vários de uma vez. O baixado sai da fila
+      <span class="field">Por vincular</span> com o nome de quem deu a baixa; se o cliente
+      escrever de novo, volta para a fila sozinho.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-email-sem-pedido.png"
+             alt="Ficha de e-mail sem pedido com o campo Pedido e o botão Vincular ao pedido">
+        <figcaption>A sala de espera: escolher o pedido e vincular.</figcaption>
+      </figure>
+
+      <h2 id="responder">Responder com modelo</h2>
+      <p>Na ficha do pedido, <span class="field">Responder com modelo</span> abre um assistente que
+      já sugere o texto pela etapa: pedido que saiu parcial abre no modelo de backorder; pedido que
+      não saiu, no de atraso; pedido que saiu e não teve entrega confirmada, no de confirmação.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-assistente-backorder.png"
+             alt="Assistente Responder com modelo com o modelo de backorder, previsão de 2 dias úteis e o livro que falta">
+        <figcaption>O pedido 905 saiu parcial: o assistente propõe o modelo de backorder, a
+        previsão de 2 dias úteis (o padrão da conta), calcula a data e mostra o livro que vai na segunda
+        remessa.</figcaption>
+      </figure>
+      <p><span class="field">Montar o e-mail</span> abre o e-mail pronto, com o cliente como
+      destinatário — para ler, mexer e enviar. Nada sai sem alguém apertar
+      <span class="field">Enviar</span>.</p>
+      <p>Também dá para partir do e-mail comum: no histórico do pedido,
+      <span class="field">Enviar mensagem</span> e o botão de tela cheia. No topo do e-mail aparece
+      o campo <span class="field">Modelo de resposta</span>, só com os modelos do SAC. Por esse
+      caminho, o modelo que promete prazo usa a previsão padrão da conta (2 dias úteis, se ninguém mudou), e
+      ela fica gravada no pedido quando o e-mail sai. Para outro prazo, use o assistente.</p>
+      <div class="tablewrap"><table>
+        <tr><th>Modelo</th><th>Para quê</th><th>Pede previsão?</th></tr>
+        <tr><td><span class="field">Pedido desmembrado (backorder)</span></td>
+            <td>Parte saiu, parte espera o livro chegar: diz o rastreio da primeira remessa, lista
+                o que vai na segunda e promete a saída em alguns dias úteis.</td><td>Sim</td></tr>
+        <tr><td><span class="field">Atraso na saída</span></td>
+            <td>Pedido pago que ainda não saiu: pede desculpas e promete a saída em alguns dias úteis.</td>
+            <td>Sim</td></tr>
+        <tr><td><span class="field">Código de rastreio</span></td>
+            <td>O pacote saiu: rastreio, transportadora, link e previsão de entrega.</td>
+            <td>Não</td></tr>
+        <tr><td><span class="field">Confirmar a entrega</span></td>
+            <td>Saiu e ninguém confirmou que chegou: pergunta ao cliente.</td><td>Não</td></tr>
+      </table></div>
+
+      <h3 id="previsao">A previsão em dias úteis</h3>
+      <p>A previsão conta <strong>dias úteis</strong> depois da resposta — sábado e domingo não
+      contam, porque nada sai da casa no fim de semana. Escolha <span class="field">1 dia útil</span>,
+      <span class="field">2 dias úteis</span> ou <span class="field">Outro prazo</span> (e digite os dias); a
+      data é calculada e pode ser trocada à mão num feriado. O padrão vem da conta, em
+      <span class="field">Previsão padrão da próxima remessa</span>.</p>
+      <p>A previsão fica gravada <strong>no pedido</strong>, não só no e-mail: quem abrir o pedido
+      amanhã vê o que foi prometido, e o cartão do quadro mostra a data. O filtro
+      <span class="field">Com remessa prometida</span> junta todos os pedidos com promessa em
+      aberto.</p>
+      <p>O que ainda não saiu se vê livro a livro na aba <span class="field">Itens</span> do pedido,
+      no padrão do depósito: o <strong>ícone de gráfico vermelho</strong> marca o item que ficou para
+      depois, e o clique abre a previsão do estoque daquele livro — quando entra, quanto está
+      reservado para outros pedidos. É ali que se olha antes de prometer uma data.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-resposta-no-historico.png"
+             alt="Ficha do pedido 905 com a resposta de backorder no histórico e a previsão gravada">
+        <figcaption>A resposta enviada fica no histórico; a previsão prometida fica na seção SAC da
+        ficha.</figcaption>
+      </figure>
+
+      <h3 id="modelos">Mudar o texto dos modelos</h3>
+      <p>Os modelos são da casa: em <span class="menupath">Olist<i>‣</i>Configurações<i>‣</i>Modelos de resposta do
+      SAC</span> se edita o texto sem programar, e a edição sobrevive às atualizações do sistema. Dentro do texto,
+      os campos do pedido entram como parâmetros:</p>
+      <div class="tablewrap"><table>
+        <tr><th>Parâmetro</th><th>O que traz</th></tr>
+        <tr><td><code>object.numero</code>, <code>object.cliente_nome</code></td><td>O pedido e o
+            cliente.</td></tr>
+        <tr><td><code>object.codigo_rastreamento</code>, <code>object.url_rastreamento</code>,
+            <code>object.transportadora</code></td><td>A entrega.</td></tr>
+        <tr><td><code>object.sac_previsao_texto</code></td><td>O prazo por extenso, como o cliente
+            lê: "de 2 dias úteis", "de 1 dia útil", "para hoje". É o prometido ou, se ninguém
+            prometeu ainda, o padrão da conta.</td></tr>
+        <tr><td><code>object.sac_previsao_efetiva_dias</code></td><td>O mesmo prazo em número de
+            dias úteis.</td></tr>
+        <tr><td><code>object.sac_previsao_efetiva_data</code></td><td>A data que ele dá, em dias
+            úteis a partir de hoje.</td></tr>
+        <tr><td><code>object.sac_itens_pendentes</code></td><td>O que ainda não saiu, uma linha por
+            livro.</td></tr>
+      </table></div>
+      <p>Um modelo novo aparece no assistente quando tem a caixa
+      <span class="field">Modelo do SAC do Olist</span> marcada; marque também
+      <span class="field">Pede a previsão (dias úteis)</span> se o texto promete prazo.</p>
+
+      <h3 id="comercial">Quem escreve ao comercial@</h3>
+      <p>Muito comprador escreve ao endereço de sempre, o do Atendimento. Com o Atendimento
+      instalado, o e-mail novo de um <strong>comprador do Olist</strong> — o e-mail dele é o de um
+      pedido em andamento, ou feito nos últimos 180 dias — vai direto ao histórico do pedido, como
+      se tivesse chegado ao SAC, e não abre chamado. Com mais de um pedido, o número citado no
+      assunto (o do Olist ou o da loja, "#2534") desempata. Os endereços da casa nunca contam:
+      uma compra de teste com o e-mail da equipe não desvia o e-mail dela.</p>
+      <p>O chamado que já existe continua no Atendimento, e a resposta a ele fica nele. Se quem
+      escreveu é comprador, o chamado avisa e mostra o botão <span class="field">Levar ao
+      pedido</span>: a conversa vai inteira para o pedido e o chamado fecha com uma nota.</p>
+
+      <h3 id="atividades">Atividades</h3>
+      <p>O pedido e o e-mail sem pedido têm atividades, como o resto do Liber: ligar para o
+      cliente, cobrar a gráfica, conferir a segunda remessa. O relógio aparece no cartão do quadro,
+      e os filtros <span class="field">Minhas atividades</span> e <span class="field">Atividades
+      atrasadas</span> juntam o que é de cada um.</p>
+
+      <h2 id="envelope">O envelope</h2>
+      <p>O envelope liga quando chega e-mail do cliente e desliga com a primeira resposta
+      <strong>enviada</strong> pela casa — <span class="field">Enviar mensagem</span> ou modelo. A nota
+      interna não conta: o cliente não a vê. Respondeu por telefone, WhatsApp ou pelo próprio
+      marketplace? <span class="field">Respondido por fora</span> tira o envelope e deixa uma nota no
+      histórico dizendo quem fez isso. O filtro <span class="field">Cliente aguarda resposta</span>
+      mostra a fila de quem espera.</p>
+
+      <h2 id="nao-fazer">O que não fazer</h2>
+      <ul>
+        <li><strong>Não prometa data sem olhar a compra do livro.</strong> A previsão vira texto para
+            o cliente e fica gravada no pedido; prometer 1 dia útil para um livro que nem foi pedido à
+            gráfica é o próximo e-mail irritado.</li>
+        <li><strong>Não responda pelo Gmail o que chegou ao SAC.</strong> A resposta fica fora do
+            pedido, o envelope não apaga, e o colega que pegar o caso amanhã não vê a
+            conversa.</li>
+        <li><strong>Não deixe e-mail sem pedido envelhecer.</strong> Ele não aparece no quadro: a fila
+            dele é a de <span class="menupath">SAC<i>‣</i>E-mails sem pedido</span>.</li>
+      </ul>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

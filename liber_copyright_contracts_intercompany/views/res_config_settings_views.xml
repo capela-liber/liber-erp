@@ -27,6 +27,10 @@
                         <field name="contract_interco_source_company_ids"
                                widget="many2many_tags"/>
                     </setting>
+                    <setting string="Charge sales from"
+                             help="Only royalties on sales dated on or after this day are charged to the selling companies. Older ones still count for the author, they are just never invoiced to the seller. Empty = every accrual not charged yet, however old.">
+                        <field name="contract_interco_charge_from"/>
+                    </setting>
                     <setting string="Intercompany royalties product"
                              help="Product of the intercompany royalty invoice lines. Leave empty to use the 'Royalties entre Empresas' product shipped with this module.">
                         <field name="contract_interco_product_id"/>

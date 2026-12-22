@@ -28,18 +28,9 @@
               sequence="20"
               groups="liber_fairs.group_fair_user"/>
 
-    <menuitem id="menu_fairs_receipts"
-              name="Receipts"
-              parent="menu_fairs_root"
-              action="action_fair_receipt"
-              sequence="33"/>
-
-    <menuitem id="menu_fairs_losses"
-              name="Losses"
-              parent="menu_fairs_root"
-              action="action_event_fair_loss"
-              sequence="35"
-              groups="liber_fairs.group_fair_user"/>
+    <!-- Recebimentos e Perdas saíram do menu em 27/11/2026: são botões na
+         ficha de cada feira, com o que espera conferência ou explicação
+         DAQUELA feira. As ações continuam (os botões as reaproveitam). -->
 
     <menuitem id="menu_fairs_templates"
               name="Grid Templates"
@@ -48,10 +39,8 @@
               sequence="40"
               groups="liber_fairs.group_fair_user"/>
 
-    <menuitem id="menu_fairs_days"
-              name="Daily Closings"
-              parent="menu_fairs_root"
-              action="action_event_fair_day"
-              sequence="30"
-              groups="liber_fairs.group_fair_user"/>
+    <!-- Fechamentos diários NÃO é item de menu (27/11/2026, o dono: "isso é
+         só a partir de cada evento"). Fecha-se o dia DE UMA feira: a porta é
+         o botão Dias e a aba Fechamentos diários, na ficha dela. Perdas e
+         Recebimentos saíram pelo mesmo motivo. -->
 </odoo>

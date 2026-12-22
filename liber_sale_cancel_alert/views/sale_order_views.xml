@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_inherit_cancel_alert" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.liber.cancel.alert</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <field name="delivery_cancel_pending" invisible="1"/>
+                <div class="alert alert-danger w-100 o_delivery_cancel_alert" role="alert"
+                     invisible="not delivery_cancel_pending">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <strong><i class="fa fa-exclamation-triangle"/> A delivery of this order was cancelled by hand: these books will not ship. Sales must decide (ship again, dropship or refund).</strong>
+                            <field name="delivery_cancel_text" class="d-block mt-1"/>
+                        </div>
+                        <button name="action_dismiss_delivery_cancel" type="object"
+                                string="Dismiss" class="btn btn-sm btn-outline-danger"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_search_inherit_cancel_alert" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.liber.cancel.alert</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <filter string="Delivery cancelled" name="delivery_cancel_pending"
+                        domain="[('delivery_cancel_pending', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

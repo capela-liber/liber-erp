@@ -1,0 +1,40 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_currency_ptax.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">Câmbio pela PTAX do Banco Central</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">Todo fim de semana o Liber busca a cotação oficial do Banco Central e a grava como câmbio do Odoo. Quem paga autor, agência ou gráfica no exterior trabalha com a taxa certa sem digitar nada.</p>
+
+      <h2 id="visao-geral" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Visão geral</h2>
+      <p style="margin:0 0 12px;">O Odoo Community não atualiza o câmbio sozinho. Este módulo faz isso com a <b>PTAX</b>, a cotação de referência que o Banco Central publica todo dia útil. Ele grava a taxa de <b>venda</b> do boletim de <b>fechamento</b>; quando o dia não tem fechamento, vale o último boletim do dia.</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><b>Que moedas.</b> Todas as ativas no Odoo que o Banco Central cota: dólar, euro, libra, franco suíço, iene, dólar canadense, dólar australiano e as coroas dinamarquesa, norueguesa e sueca.</li>
+        <li style="margin:0 0 7px;"><b>Uma taxa para todas as empresas.</b> A PTAX é a mesma para todo o grupo, então a taxa é gravada sem empresa.</li>
+        <li style="margin:0 0 7px;"><b>A taxa digitada à mão vence.</b> O que já está lançado num dia nunca é sobrescrito.</li>
+      </ul>
+
+      <h2 id="calendario" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Quando ele busca</h2>
+      <div class="tablewrap" style="overflow-x:auto;margin:0 0 16px;"><table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <thead><tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Dia</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">O que acontece</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><b>Sábado</b></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Busca as cotações da semana que passou. Se falhar, avisa na hora.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><b>Domingo</b></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Tenta de novo, só se o sábado não gravou.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><b>Segunda</b></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Se o fim de semana não gravou, avisa no canal dos administradores.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><b>Outros dias</b></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Nada.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="a-mao" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Buscar agora</h2>
+      <p style="margin:0 0 12px;">Para não esperar o sábado, abra <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Faturamento<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Configuração<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Moedas</span> e clique em <b>Buscar PTAX</b>. O aviso na tela diz quantas taxas gravou em cada moeda e quais o Banco Central não cota. O botão aparece para o administrador do Faturamento.</p>
+      <div class="callout warn" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;padding:14px 18px;margin:0 0 16px;border-left-color:#b3831a;background:#faf3e3;border-color:#eddfba;"><span class="title" style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 4px;color:#7a5a12;">Atenção</span>
+        <p style="margin:0 0 12px;">O <b>real</b> tem de ser a moeda base. Se ele tiver uma taxa global diferente de 1, o módulo recusa a busca e diz o dia da taxa errada, em vez de misturar duas bases.</p>
+      </div>
+
+      <h2 id="onde-usa" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Onde essa taxa aparece</h2>
+      <p style="margin:0 0 12px;">Na <a href="/liber_site/static/docs/liber_copyright_contracts_reports.html" target="_blank" rel="noopener" style="color:#6e2f91;">prestação de contas</a> de quem recebe em outra moeda: o cálculo é feito na moeda da empresa, e a conversão entra só na impressão, com a taxa escrita na nota do extrato. Vale também para qualquer fatura em moeda estrangeira do Odoo.</p>
+
+      <div class="seealso" style="border:1px solid #e5dbee;border-radius:12px;background:#f1eaf6;padding:16px 20px;margin:32px 0 0;">
+        <strong style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#5d5266;">Ver também</strong>
+        <ul style="margin:0 0 14px 22px;padding:0;">
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_copyright_contracts_reports.html" target="_blank" rel="noopener" style="color:#6e2f91;">Prestação de contas</a>: o extrato na moeda do favorecido.</li>
+        </ul>
+      </div><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_currency_ptax.html" target="_blank" rel="noopener" style="color:#6e2f91;">Câmbio pela PTAX do Banco Central</a>.</p></div>

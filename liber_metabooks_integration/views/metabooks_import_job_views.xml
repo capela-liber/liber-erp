@@ -33,6 +33,7 @@
                     <group>
                         <group>
                             <field name="mvb_id"/>
+                            <field name="publisher_name"/>
                             <field name="job_type"/>
                             <field name="with_covers" invisible="job_type == 'technical'"/>
                             <field name="with_technical" invisible="job_type == 'technical'"/>
@@ -62,6 +63,7 @@
             <list string="Catalogue Imports">
                 <field name="create_date"/>
                 <field name="mvb_id"/>
+                <field name="publisher_name"/>
                 <field name="job_type"/>
                 <field name="total"/>
                 <field name="imported"/>

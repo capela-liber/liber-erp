@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- O painel de movimentações traduz "Back Orders" como "Pedidos
+         pendentes", que não cabe na coluna do cartão e passa por cima do
+         número (captura do dono, 12/12/2026). "Pendentes" cabe. O texto vai
+         em português na fonte: trocar a tradução no banco não sobreviveria à
+         próxima atualização do stock. -->
+    <record id="stock_picking_type_kanban_pendentes" model="ir.ui.view">
+        <field name="name">stock.picking.type.kanban.pendentes</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.stock_picking_type_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='picking_type_backorder_count']//span"
+                   position="replace">
+                <span class="col-6">Pendentes</span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

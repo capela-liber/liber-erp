@@ -15,3 +15,5 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.edlab_envelope_window_height", readonly=False)
     edlab_statement_header_height = fields.Float(
         related="company_id.edlab_statement_header_height", readonly=False)
+    edlab_statement_email = fields.Char(
+        related="company_id.edlab_statement_email", readonly=False)

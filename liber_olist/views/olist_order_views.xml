@@ -368,7 +368,9 @@
      graph e pivô sobre a LINHA do pedido, que é quem sabe produto e
      quantidade (o pedido só sabe o total, com frete). As medidas separam o
      que o comercial precisa ver: Quantidade, Valor bruto, Desconto e Valor
-     líquido — mercadoria, sem frete; cancelado não é venda e o domínio da
+     líquido — mercadoria, sem frete. O Frete (19/12/2026) é medida à parte,
+     fora do pivô de abertura: rateado como o desconto. O Total pago (idem)
+     é líquido + frete, o que o comprador pagou. Cancelado não é venda e o domínio da
      ação o exclui. Pedido sem detalhe lido não tem linha e não
      aparece — o número é um piso enquanto a cobertura não fecha. -->
     <record id="view_olist_order_line_graph" model="ir.ui.view">
@@ -390,7 +392,10 @@
         <field name="name">olist.order.line.pivot</field>
         <field name="model">olist.order.line</field>
         <field name="arch" type="xml">
-            <pivot string="Vendas do Olist" sample="1">
+            <!-- js_class: a contagem se chama "Nº de itens", não "Total"
+                 (ver static/src/js/relatorio_graph.js). -->
+            <pivot string="Vendas do Olist" sample="1"
+                   js_class="olist_relatorio_pivot">
                 <field name="order_data" interval="day" type="row"/>
                 <field name="canal" type="col"/>
                 <field name="quantidade" type="measure"/>
@@ -430,6 +435,8 @@
                 <field name="valor_total" sum="Bruto" optional="hide"/>
                 <field name="valor_desconto" sum="Desconto" optional="hide"/>
                 <field name="valor_liquido" sum="Líquido"/>
+                <field name="valor_frete" sum="Frete" optional="hide"/>
+                <field name="valor_pago" sum="Total pago" optional="hide"/>
             </list>
         </field>
     </record>
@@ -478,7 +485,10 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Ainda sem vendas para mostrar</p>
             <p>O Relatório soma as linhas dos pedidos do Olist por data, canal
-               e livro: quantidade, valor bruto, desconto e valor líquido.
+               e livro: quantidade, valor bruto, desconto e valor líquido;
+               em Medidas ficam também o frete pago pelo comprador e o Total
+               pago (líquido + frete), que é o total do pedido no Olist, e o
+               % de desconto, que em cada grupo é o desconto sobre o bruto.
                Clique numa barra para ver os livros daquele dia, por cliente. Ele
                enche conforme as leituras trazem o detalhe dos pedidos;
                cancelados ficam de fora.</p>

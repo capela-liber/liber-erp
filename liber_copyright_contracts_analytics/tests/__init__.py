@@ -6,3 +6,4 @@ from . import test_reset_analytics
 from . import test_tour_links
 from . import test_tour_reset
 from . import test_remessa_exclusion
+from . import test_special_sales

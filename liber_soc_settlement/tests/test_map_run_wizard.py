@@ -16,6 +16,9 @@ class TestMapRunWizard(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions read English messages: do not inherit the language
+        # of whoever runs the suite.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.product = cls.env['product.product'].create({
             'name': 'Grande Sertão: Veredas', 'type': 'consu',

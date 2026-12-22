@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- E-mail de cliente de uma editora não aparece para quem está em outra:
+         mesma regra de empresa do pedido do Olist. -->
+    <record id="rule_olist_sac_avulso_company" model="ir.rule">
+        <field name="name">E-mails do SAC sem pedido: multiempresa</field>
+        <field name="model_id" ref="model_olist_sac_avulso"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,38 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_sale_cancel_alert.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">Entrega cancelada à mão</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">Alguém cancela uma saída, ou a valida dizendo que não haverá saldo, e os livros param de sair sem que o comercial saiba. Este módulo avisa na própria venda, em vermelho, até alguém do comercial decidir.</p>
+
+      <h2 id="quando" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Quando o aviso aparece</h2>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">A saída de uma venda confirmada é <b>cancelada</b> no estoque.</li>
+        <li style="margin:0 0 7px;">A saída é validada com menos do que o pedido e a opção <b>sem backorder</b>: o resto deixa de existir.</li>
+      </ul>
+      <p style="margin:0 0 12px;">A venda mostra uma faixa vermelha com <b>quem</b> cancelou, <b>quando</b>, em <b>qual saída</b> e <b>o que não vai sair</b>, livro a livro.</p>
+
+      <h2 id="quando-nao" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Quando ele não aparece</h2>
+      <p style="margin:0 0 12px;">Só há aviso para o cancelamento sem dono. Não avisa quando a decisão já foi do comercial:</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">a venda inteira foi cancelada;</li>
+        <li style="margin:0 0 7px;">o comercial diminuiu a quantidade do pedido;</li>
+        <li style="margin:0 0 7px;">a falta seguiu pela gráfica, no <a href="/liber_site/static/docs/liber_metabrasil_shortage.html" target="_blank" rel="noopener" style="color:#6e2f91;">dropship de falta</a>.</li>
+      </ul>
+
+      <h2 id="dispensar" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Decidir e dispensar</h2>
+      <ol class="steps" style="margin:0 0 16px 22px;padding:0;">
+        <li style="margin:0 0 7px;">Em <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Vendas<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Pedidos</span>, o filtro <b>Envio cancelado</b> reúne as vendas com aviso aberto.</li>
+        <li style="margin:0 0 7px;">Decida: enviar de novo, mandar pela gráfica ou reembolsar.</li>
+        <li style="margin:0 0 7px;">Clique em <b>Dispensar</b>. O histórico da venda guarda quem dispensou e o que era.</li>
+      </ol>
+
+      <h2 id="olist" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Nos pedidos do Olist</h2>
+      <p style="margin:0 0 12px;">Com o <a href="/liber_site/static/docs/liber_olist_sac.html" target="_blank" rel="noopener" style="color:#6e2f91;">SAC do Olist</a> instalado, o pedido do Olist mostra a mesma faixa a quem fala com o cliente, e também ganha o filtro <b>Envio cancelado</b>. São duas dispensas separadas: o comercial dispensar na venda não apaga o aviso do SAC, porque o cliente ainda precisa ser avisado.</p>
+
+      <div class="seealso" style="border:1px solid #e5dbee;border-radius:12px;background:#f1eaf6;padding:16px 20px;margin:32px 0 0;">
+        <strong style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#5d5266;">Ver também</strong>
+        <ul style="margin:0 0 14px 22px;padding:0;">
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_metabrasil_shortage.html" target="_blank" rel="noopener" style="color:#6e2f91;">A falta do depósito que vira dropship</a>: a saída para o livro que não está na prateleira.</li>
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_olist_monitor.html" target="_blank" rel="noopener" style="color:#6e2f91;">Acompanhamento dos pedidos do Olist</a>: onde cada pedido está.</li>
+        </ul>
+      </div><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_sale_cancel_alert.html" target="_blank" rel="noopener" style="color:#6e2f91;">Entrega cancelada à mão</a>.</p></div>

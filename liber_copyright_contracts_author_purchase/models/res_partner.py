@@ -8,6 +8,11 @@ IN_FORCE = ("valid", "renewed")
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
+    def _edlab_statement_money_keys(self):
+        keys, lists, dicts = super()._edlab_statement_money_keys()
+        return keys | {"book_purchases_pending", "book_purchases_offset",
+                       "net_after_purchases", "book_purchases_carried", "pending"}, lists | {"book_purchases"}, dicts
+
     # ------------------------------------------------------------------
     # Who is an author "in force"
     # ------------------------------------------------------------------
@@ -67,6 +72,17 @@ class ResPartner(models.Model):
     # ------------------------------------------------------------------
     # The statement
     # ------------------------------------------------------------------
+    def _edlab_statement_net(self, res, currency):
+        super()._edlab_statement_net(res, currency)
+        if "book_purchases_pending" in res:
+            pending = res["book_purchases_pending"]
+            offset = currency.round(min(pending, max(res["net"], 0.0)))
+            res.update({
+                "book_purchases_offset": offset,
+                "net_after_purchases": currency.round(res["net"] - offset),
+                "book_purchases_carried": currency.round(pending - offset),
+            })
+
     def _edlab_royalty_statement(self, date_to=None):
         """Declare the book purchases and what they take off the payable.
 

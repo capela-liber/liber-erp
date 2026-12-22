@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- O endereço do SAC mora na conta, como os prazos do acompanhamento:
+         cada empresa tem a sua conta Olist e o seu domínio de e-mail. -->
+    <record id="view_olist_account_form_sac" model="ir.ui.view">
+        <field name="name">olist.account.form.sac</field>
+        <field name="model">olist.account</field>
+        <field name="inherit_id" ref="liber_olist.view_olist_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="SAC" name="sac">
+                    <group>
+                        <label for="alias_name" string="E-mail do SAC"/>
+                        <!-- Endereço numa peça só, como o Odoo faz nas equipes
+                             de vendas: o_row esticava cada parte e jogava o
+                             "@ domínio" para a outra ponta da linha. -->
+                        <div name="sac_alias" class="d-inline-flex align-items-baseline" dir="ltr">
+                            <field name="alias_name" class="oe_inline"
+                                   placeholder="sac"/>
+                            <span class="px-1">@</span>
+                            <field name="alias_domain_id" class="oe_inline"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   placeholder="domínio da empresa"/>
+                        </div>
+                        <field name="sac_responsavel_id"
+                               options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="sac_previsao_dias"/>
+                    </group>
+                    <div class="text-muted small" colspan="2">
+                        O e-mail que chega neste endereço entra no histórico do
+                        pedido que ele cita — pelo número no assunto ou, sem
+                        número, pelo e-mail do comprador. O que não se acha vai
+                        para SAC ‣ E-mails sem pedido. Para que as caixas da casa
+                        (Gmail, webmail) cheguem aqui, encaminhe-as para este
+                        endereço.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

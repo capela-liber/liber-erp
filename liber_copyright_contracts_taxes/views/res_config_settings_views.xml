@@ -20,6 +20,10 @@
                              help="'IRRF to pay': the liability is born when the tax is withheld from the author and cleared when it is paid to the government.">
                         <field name="contract_tax_account_id"/>
                     </setting>
+                    <setting string="IRRF product"
+                             help="Product shown on the IRRF lines (author's bill and tax bill). The account above still rules the entry.">
+                        <field name="contract_tax_product_id"/>
+                    </setting>
                     <setting string="Tax bill journal"
                              help="Purchase journal of the IRRF bill. Leave empty to use the company's default purchase journal.">
                         <field name="contract_tax_journal_id"/>

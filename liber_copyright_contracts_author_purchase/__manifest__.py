@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Copyright Contracts - Author Book Purchases',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.6.3',
     'summary': 'Authors buy books at the author price list and pay with '
                'their royalties (offset on the author bill)',
     'description': """

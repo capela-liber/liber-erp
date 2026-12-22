@@ -11,8 +11,18 @@
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='goods']" position="after">
                 <separator/>
-                <filter string="Printable at Metabrasil" name="metabrasil_pod"
+                <filter string="Printable at Meta Brasil" name="metabrasil_pod"
                         domain="[('product_tag_ids.name', '=', 'PoD')]"/>
+                <!-- O avesso do filtro acima, e não a sua negação ingênua:
+                     só entra quem a varredura JÁ consultou e voltou sem
+                     preço. Um livro nunca perguntado não está "fora da
+                     Meta Brasil", está sem resposta; misturar os dois
+                     mandaria subir à gráfica títulos que ela talvez já
+                     tenha. E só livro de papel (pbook): e-book e audiobook
+                     não vão à gráfica. A regra mora em metabrasil_pod_state,
+                     a mesma da faixa da ficha. -->
+                <filter string="Not at Meta Brasil" name="metabrasil_not_pod"
+                        domain="[('metabrasil_pod_state', '=', 'out')]"/>
                 <filter string="Has Print Price" name="metabrasil_priced"
                         domain="[('metabrasil_price_date', '!=', False)]"/>
                 <!-- Quem está em dropship é decisão nossa, título a título, e
@@ -20,6 +30,38 @@
                      decisão só existe dentro de cada ficha, uma por uma. -->
                 <filter string="Dropship" name="metabrasil_dropship"
                         domain="[('route_ids', '=', %(stock_dropshipping.route_drop_shipping)d)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- A faixa no topo da ficha: o livro diz, sem abrir aba nenhuma, se a
+         gráfica o tem. Verde quando cotou, cinza quando foi perguntada e não
+         cotou; o livro nunca consultado não ganha faixa, porque não há
+         resposta a dar. A data é a da última consulta, para que um "fora"
+         antigo se leia como "talvez já tenha mudado". -->
+    <record id="product_template_form_inherit_metabrasil" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.liber.metabrasil</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet[@name='product_form']/*[1]" position="before">
+                <field name="metabrasil_pod_state" invisible="1"/>
+                <div class="alert alert-success mb-3" role="status"
+                     invisible="metabrasil_pod_state != 'in'">
+                    <strong>At Meta Brasil</strong>:
+                    quoted on
+                    <field name="metabrasil_price_check_date" widget="date"
+                           readonly="1" class="oe_inline"/>.
+                    The print prices are in the Purchase tab.
+                </div>
+                <div class="alert alert-secondary mb-3" role="status"
+                     invisible="metabrasil_pod_state != 'out'">
+                    <strong>Not at Meta Brasil</strong>:
+                    checked on
+                    <field name="metabrasil_price_check_date" widget="date"
+                           readonly="1" class="oe_inline"/>,
+                    the printer returned no price for this ISBN.
+                </div>
             </xpath>
         </field>
     </record>

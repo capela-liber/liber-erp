@@ -8,6 +8,7 @@ from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 from .common import AuthorPurchaseCommon
+from odoo.addons.liber_copyright_contracts_reports.tests.test_statement_layout import styled_tables
 
 
 @tagged("post_install", "-at_install", "copyright_author_purchase")
@@ -194,6 +195,8 @@ class TestAuthorPurchase(AuthorPurchaseCommon, TransactionCase):
         # The invoice number, not the heading: a Brazilian beneficiary reads
         # the statement in Portuguese whatever the user's language.
         self.assertIn(invoice.name, html.decode())
+        # The section's table escapes the company layout's table style.
+        self.assertEqual(styled_tables(html.decode()), [])
 
     def test_smart_button_lists_author_purchase_invoices_only(self):
         """Consulta: o botão do contrato lista as faturas de compra de autor

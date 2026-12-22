@@ -12,8 +12,15 @@ class SaleOrder(models.Model):
 
     @api.depends('support_ticket_ids')
     def _compute_support_ticket_count(self):
+        """Counted with sudo: this field is read when ANY order opens, and
+        with the user's own rights a salesperson without Support access got
+        an Access Error on every sales order. Nothing leaks: the button stays
+        behind the Support group (see the view)."""
+        counts = dict(self.env['liber.support.ticket'].sudo()._read_group(
+            [('sale_order_id', 'in', self.ids)],
+            ['sale_order_id'], ['__count']))
         for order in self:
-            order.support_ticket_count = len(order.support_ticket_ids)
+            order.support_ticket_count = counts.get(order.sudo(), 0)
 
     def action_view_support_tickets(self):
         self.ensure_one()

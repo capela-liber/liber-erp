@@ -186,7 +186,12 @@ class StockPicking(models.Model):
             movimento = picking.sudo()
             movimento.action_assign()
             contado = quantidades or {}
-            for move in movimento.move_ids:
+            # SÓ O QUE ESTÁ VIVO (24/11/2026). Título que o armazém não
+            # despachou tem a linha CANCELADA aqui (_ajustar_a_perna_seguinte),
+            # e gravar quantidade nela é recusado pelo núcleo -- no prod,
+            # FEIRA/REC/2026/00004, de 167 títulos, não conferia.
+            for move in movimento.move_ids.filtered(
+                    lambda m: m.state not in ('done', 'cancel')):
                 move.quantity = contado.get(move.id, move.product_uom_qty)
                 move.picked = True
             movimento.button_validate()

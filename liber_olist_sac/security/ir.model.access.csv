@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_olist_sac_avulso_user,olist.sac.avulso.user,model_olist_sac_avulso,base.group_user,1,0,0,0
+access_olist_sac_avulso_operador,olist.sac.avulso.operador,model_olist_sac_avulso,liber_olist.group_olist_operador,1,1,1,0
+access_olist_sac_avulso_manager,olist.sac.avulso.manager,model_olist_sac_avulso,base.group_system,1,1,1,1
+access_olist_sac_responder_operador,olist.sac.responder.operador,model_olist_sac_responder,liber_olist.group_olist_operador,1,1,1,1
+access_olist_sac_responder_manager,olist.sac.responder.manager,model_olist_sac_responder,base.group_system,1,1,1,1

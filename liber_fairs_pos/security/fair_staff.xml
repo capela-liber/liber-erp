@@ -6,9 +6,17 @@
          a regra que a prende ao evento dela, e o Comercial da casa (que não
          está neste grupo) continua enxergando tudo.
 
-         Odoo soma as regras dos grupos de cada pessoa com OU. Quem está SÓ
-         aqui vê o evento em que trabalha; quem também é do Comercial vê o
-         resto por causa do outro grupo. -->
+         Quem está SÓ aqui vê o evento em que trabalha. Quem também é da casa
+         NÃO PERDE o que já tinha (27/11/2026): cada regra abaixo pergunta ao
+         `user` se ele teria aquele direito sem os papéis da praça, e só
+         prende quem não teria. Contar com o OU entre grupos não basta: o
+         Comercial vê tudo justamente por NÃO ter regra nesses modelos, e OU
+         com nada deixava a regra da praça valendo para a pessoa inteira. A
+         gerente comercial se escalou numa feira e passou a ver 2
+         transferências de 12 mil. Ver models/res_users.py.
+
+         AS REGRAS SÃO noupdate: mudar o `domain_force` aqui só chega a um
+         banco já instalado com migração (ver migrations/19.0.15.20.0). -->
     <!-- O ATENDENTE VEM ANTES DO SUPERVISOR neste arquivo: o supervisor o cita em
          `implied_ids`, e o XML se lê de cima para baixo. Com a ordem
          trocada o upgrade passa (o id já existe da versão anterior) e a
@@ -81,28 +89,28 @@
         <record id="rule_fair_cashier_own_fair" model="ir.rule">
             <field name="name">Fair attendant: only their own events</field>
             <field name="model_id" ref="liber_fairs.model_event_fair"/>
-            <field name="domain_force">[('cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('liber_fairs.group_fair_user') else [('cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
         <record id="rule_fair_cashier_own_picking" model="ir.rule">
             <field name="name">Fair attendant: arrivals of their own events</field>
             <field name="model_id" ref="stock.model_stock_picking"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if not user.fair_crew_only() else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
         <record id="rule_fair_cashier_own_register" model="ir.rule">
             <field name="name">Fair attendant: only their own register</field>
             <field name="model_id" ref="point_of_sale.model_pos_config"/>
-            <field name="domain_force">[('fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
         <record id="rule_fair_cashier_own_session" model="ir.rule">
             <field name="name">Fair attendant: only sessions of their register</field>
             <field name="model_id" ref="point_of_sale.model_pos_session"/>
-            <field name="domain_force">[('config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
@@ -114,14 +122,14 @@
         <record id="rule_fair_lead_team_registers" model="ir.rule">
             <field name="name">Fair supervisor: every register of their events</field>
             <field name="model_id" ref="point_of_sale.model_pos_config"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_lead_team_sessions" model="ir.rule">
             <field name="name">Fair supervisor: every session of their events</field>
             <field name="model_id" ref="point_of_sale.model_pos_session"/>
-            <field name="domain_force">[('config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
@@ -134,77 +142,77 @@
         <record id="rule_fair_cashier_own_order" model="ir.rule">
             <field name="name">Fair attendant: pos.order of their register</field>
             <field name="model_id" ref="point_of_sale.model_pos_order"/>
-            <field name="domain_force">[('session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
         <record id="rule_fair_lead_team_order" model="ir.rule">
             <field name="name">Fair supervisor: pos.order of their events</field>
             <field name="model_id" ref="point_of_sale.model_pos_order"/>
-            <field name="domain_force">[('session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_cashier_own_order_line" model="ir.rule">
             <field name="name">Fair attendant: pos.order.line of their register</field>
             <field name="model_id" ref="point_of_sale.model_pos_order_line"/>
-            <field name="domain_force">[('order_id.session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('order_id.session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
         <record id="rule_fair_lead_team_order_line" model="ir.rule">
             <field name="name">Fair supervisor: pos.order.line of their events</field>
             <field name="model_id" ref="point_of_sale.model_pos_order_line"/>
-            <field name="domain_force">[('order_id.session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('order_id.session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_cashier_own_payment" model="ir.rule">
             <field name="name">Fair attendant: pos.payment of their register</field>
             <field name="model_id" ref="point_of_sale.model_pos_payment"/>
-            <field name="domain_force">[('session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('session_id.config_id.fair_cashier_id.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_cashier'))]"/>
         </record>
 
         <record id="rule_fair_lead_team_payment" model="ir.rule">
             <field name="name">Fair supervisor: pos.payment of their events</field>
             <field name="model_id" ref="point_of_sale.model_pos_payment"/>
-            <field name="domain_force">[('session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('point_of_sale.group_pos_user') else [('session_id.config_id.fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_staff_own_event" model="ir.rule">
             <field name="name">Fair supervisor: only their own events</field>
             <field name="model_id" ref="liber_fairs.model_event_fair"/>
-            <field name="domain_force">[('cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('liber_fairs.group_fair_user') else [('cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_staff_own_day" model="ir.rule">
             <field name="name">Fair supervisor: closings of their own events</field>
             <field name="model_id" ref="liber_fairs.model_event_fair_day"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('liber_fairs.group_fair_user') else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_staff_own_line" model="ir.rule">
             <field name="name">Fair supervisor: grid of their own events</field>
             <field name="model_id" ref="liber_fairs.model_event_fair_line"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('liber_fairs.group_fair_user') else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_staff_own_loss" model="ir.rule">
             <field name="name">Fair supervisor: losses of their own events</field>
             <field name="model_id" ref="liber_fairs.model_event_fair_loss"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('liber_fairs.group_fair_user') else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
         <record id="rule_fair_staff_own_cashier" model="ir.rule">
             <field name="name">Fair supervisor: the team of their own events</field>
             <field name="model_id" ref="model_event_fair_cashier"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if user.fair_has_outside_group('liber_fairs.group_fair_user') else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
@@ -213,7 +221,7 @@
         <record id="rule_fair_staff_own_picking" model="ir.rule">
             <field name="name">Fair supervisor: transfers of their own events</field>
             <field name="model_id" ref="stock.model_stock_picking"/>
-            <field name="domain_force">[('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
+            <field name="domain_force">[(1, '=', 1)] if not user.fair_crew_only() else [('fair_id.cashier_ids.partner_id.user_ids', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('group_fair_field'))]"/>
         </record>
 
@@ -233,7 +241,17 @@
             <field name="name">Event costs: not for the people on site</field>
             <field name="model_id" ref="account.model_account_move"/>
             <field name="global" eval="True"/>
-            <field name="domain_force">[('fair_id', '=', False)] if (user.has_group('liber_fairs_pos.group_fair_cashier') and not user.has_group('liber_fairs.group_fair_user')) else [(1, '=', 1)]</field>
+            <field name="domain_force">[('fair_id', '=', False)] if (user.has_group('liber_fairs_pos.group_fair_cashier') and not user.fair_has_outside_group('liber_fairs.group_fair_user') and not user.fair_has_outside_group('account.group_account_invoice')) else [(1, '=', 1)]</field>
+        </record>
+
+        <!-- A EQUIPE SEGUE A FEIRA (27/11/2026), como as perdas: sem regra de
+             empresa, a equipe de uma feira de uma empresa aparecia com só
+             outra ativada, e o nome da feira em cada linha dava Erro de acesso. -->
+        <record id="event_fair_cashier_company_rule" model="ir.rule">
+            <field name="name">Fair team: multi-company</field>
+            <field name="model_id" ref="model_event_fair_cashier"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
         </record>
     </data>
 </odoo>

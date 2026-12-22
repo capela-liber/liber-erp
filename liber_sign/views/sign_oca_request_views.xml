@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Botão para gerar o arquivo final (assinado + certificado) nos pedidos
+         assinados antes do liber_sign 19.0.1.1.0. Os novos o ganham sozinhos. -->
+    <record id="sign_oca_request_form_certificate" model="ir.ui.view">
+        <field name="name">sign.oca.request.form (liber_sign: arquivo final)</field>
+        <field name="model">sign.oca.request</field>
+        <field name="inherit_id" ref="sign_oca.sign_oca_request_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <field name="liber_final_document_id" invisible="1"/>
+                <button string="Generate final file" type="object"
+                        name="action_liber_final_document" icon="fa-paperclip"
+                        invisible="state != '2_signed' or liber_final_document_id"
+                        groups="sign_oca.sign_oca_group_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

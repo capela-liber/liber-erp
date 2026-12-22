@@ -38,8 +38,15 @@ class EdlabContractRoyaltyLine(models.Model):
                 lambda a: not a.edlab_interco_move_line_id
                 or a.edlab_interco_move_line_id.move_id.state == "draft")
             for source in accruals.edlab_source_company_id:
-                invoice = (
-                    Move._edlab_get_draft_interco_invoice(company, source)
-                    or Move._edlab_create_interco_invoice(company, source)
-                )
+                invoice = Move._edlab_get_draft_interco_invoice(company, source)
+                if not invoice:
+                    # Born only when there is something to charge: an
+                    # unconfigured source or a pre-"Charge Sales From" history
+                    # must not leave an empty accumulator behind.
+                    chargeable = accruals.filtered_domain(
+                        [("edlab_source_company_id", "=", source.id)]
+                        + company._edlab_interco_chargeable_domain(source))
+                    if not chargeable:
+                        continue
+                    invoice = Move._edlab_create_interco_invoice(company, source)
                 invoice._edlab_sync_interco_lines(company_lines)

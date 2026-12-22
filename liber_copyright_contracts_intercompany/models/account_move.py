@@ -121,13 +121,19 @@ class AccountMove(models.Model):
         ]
         charged = []
         for royalty in targets.filtered("analytic_account_id"):
-            accruals = AnalyticLine.search([
+            base = [
                 ("account_id", "=", royalty.analytic_account_id.id),
                 ("edlab_source_company_id", "=", source.id),
                 "|",
                 ("edlab_interco_move_line_id", "=", False),
                 ("edlab_interco_move_line_id.move_id", "=", self.id),
-            ])
+            ]
+            # Accruals this draft holds but may no longer charge (source taken
+            # off the list, or "Charge Sales From" moved forward) are released.
+            accruals = AnalyticLine.search(
+                base + company._edlab_interco_chargeable_domain(source))
+            (AnalyticLine.search(base) - accruals).write(
+                {"edlab_interco_move_line_id": False})
             # Accrual amounts are negative (royalty owed), so the charge is
             # their negated sum.
             total = float_round(
@@ -153,6 +159,12 @@ class AccountMove(models.Model):
             commands.append((0, 0, vals))
             charged.append((royalty, accruals))
         self.sudo().write({"invoice_line_ids": commands})
+        if not self.invoice_line_ids:
+            # Nothing left to charge: an empty accumulator addressed to a
+            # sister company is noise in its payables. unlink() releases
+            # whatever still pointed here.
+            self.sudo().unlink()
+            return
         for royalty, accruals in charged:
             new_line = self.invoice_line_ids.filtered(
                 lambda l: l.edlab_interco_royalty_line_id == royalty)[:1]

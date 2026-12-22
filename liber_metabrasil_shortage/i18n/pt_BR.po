@@ -1,0 +1,680 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_metabrasil_shortage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:49+0000\n"
+"PO-Revision-Date: 2026-12-17 15:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%(order)s carries a shortage refused by the depot: its customer, delivery "
+"address, company and original order cannot change. Cancel it instead."
+msgstr "%(order)s é uma falta recusada pelo depósito: cliente, endereço de entrega, empresa e SO original não mudam. Se for o caso, cancele."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"%(order)s has no delivery postcode: Meta Brasil can neither quote the "
+"freight nor deliver. Fill in the delivery address of %(customer)s first."
+msgstr "%(order)s não tem CEP de entrega: a Meta não consegue cotar o frete nem entregar. Preencha antes o endereço de entrega de %(customer)s."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%(order)s is a depot shortage and ships only by Meta Brasil dropship. These "
+"lines lost the dropship route: %(lines)s"
+msgstr "%(order)s é uma falta do depósito e só sai por dropship da Meta. Estas linhas perderam a rota de dropship: %(lines)s"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%(order)s: the depot refused %(qty)s of %(product)s; the shortage order may "
+"ask for less, never more."
+msgstr "%(order)s: o depósito recusou %(qty)s de %(product)s; a SO de falta pode pedir menos, nunca mais."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"%(product)s on %(order)s is already invoiced for %(invoiced)s: refusing "
+"would leave the invoice above what ships. A partial credit note has to come "
+"first -- talk to finance."
+msgstr "%(product)s na %(order)s já foi faturado em %(invoiced)s: recusar deixaria a nota acima do que sai. Antes, é preciso uma devolução parcial da nota -- fale com o financeiro."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid "%(product)s: only %(qty)s are missing; the reserved books ship."
+msgstr "%(product)s: faltam só %(qty)s; os livros reservados seguem na saída."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid "%(qty)s in %(order)s"
+msgstr "%(qty)s na %(order)s"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%s carries a depot shortage and ships only by Meta Brasil dropship: the "
+"dropship route cannot be removed."
+msgstr "%s é uma falta do depósito e só sai por dropship da Meta: a rota de dropship não pode ser retirada."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%s carries a depot shortage: it cannot receive new products, only the "
+"refused ones."
+msgstr "%s é uma falta do depósito: não aceita produtos novos, só os recusados."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid "%s carries a depot shortage: its products cannot be swapped."
+msgstr "%s é uma falta recusada pelo depósito: os produtos não podem ser trocados."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"%s does not come from a sale: there is no customer order to send to sales as"
+" dropship."
+msgstr "%s não vem de uma venda: não há pedido de cliente para mandar ao comercial como dropship."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"%s does not work with Meta Brasil: a refused shortage would have nowhere to "
+"go."
+msgstr "%s não trabalha com a Meta: a falta recusada não teria para onde ir."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%s is a depot shortage shipped by Meta Brasil and its freight is not quoted "
+"yet: use 'Update shipping cost' before confirming."
+msgstr "%s é uma falta do depósito despachada pela Meta e o frete ainda não foi cotado: use \"Atualizar frete\" antes de confirmar."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"%s is a depot shortage: it ships only by Meta Brasil dropship, so its "
+"freight method cannot change. You may pick another Meta Brasil transporter."
+msgstr "%s é uma falta do depósito: só sai por dropship da Meta, então o método de frete não muda. Pode escolher outra transportadora da Meta."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"%s is not a backorder: the dropship only happens on the backorder Odoo "
+"creates when a delivery is validated."
+msgstr "%s não é uma backorder: o dropship só acontece na backorder que o Odoo cria ao validar uma saída."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid "%s not served"
+msgstr "%s não atendido"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_form_inherit_shortage
+msgid "<span class=\"o_stat_text\">Original Order</span>"
+msgstr "<span class=\"o_stat_text\">SO original</span>"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_form_inherit_shortage
+msgid "<span>Dropship requested by delivery</span>"
+msgstr "<span>Dropship solicitado pela movimentação</span>"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_form_inherit_shortage
+msgid ""
+"<span>Part of this order went to dropship; the attached order is waiting for"
+" sales.</span>"
+msgstr "<span>Parte deste pedido foi para dropship; a SO anexa espera o comercial.</span>"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order__shortage_pending
+msgid ""
+"A shortage order born from this one is still a quotation: sales has neither "
+"confirmed the dropship nor cancelled it."
+msgstr "Uma SO de falta nascida desta ainda está em cotação: o comercial não confirmou o dropship nem cancelou."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_freight_absorbed
+msgid "Absorbed Freight"
+msgstr "Frete absorvido"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"Amazon deliveries cannot be refused: Meta Brasil would have to deliver to an"
+" Amazon fulfilment centre, which takes a booking and a fiscal note per "
+"purchase order. Confirm the shortage on Vendor Central instead."
+msgstr "Saída da Amazon não pode ser recusada: a Meta teria de entregar num centro da Amazon, que exige agendamento e nota por pedido de compra. Confirme a falta no Vendor Central."
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_form_inherit_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.view_picking_form_inherit_shortage
+msgid "Attached Order"
+msgstr "SO anexa"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/stock_picking.py:0
+msgid "Attached Orders"
+msgstr "SOs anexas"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid "Attached orders of %s"
+msgstr "SOs anexas de %s"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__block_reason
+msgid "Blocked"
+msgstr "Bloqueio"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_stock_picking__can_refuse_shortage
+msgid "Can Refuse Shortage"
+msgstr "Pode recusar a falta"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.liber_shortage_refuse_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__ineligible_reason
+msgid "Cannot Refuse"
+msgstr "Não pode recusar"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__create_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__create_date
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__liber_shortage_refuse__reason__damaged
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__sale_order__shortage_reason__damaged
+msgid "Damaged"
+msgstr "Avaria"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__picking_id
+msgid "Delivery"
+msgstr "Saída"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model,name:liber_metabrasil_shortage.model_choose_delivery_carrier
+msgid "Delivery Carrier Selection Wizard"
+msgstr "Assistente de escolha de frete"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_form_inherit_shortage
+msgid "Depot Shortage"
+msgstr "Falta do depósito"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_choose_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_form_inherit_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.view_picking_form_inherit_shortage
+msgid "Dropship"
+msgstr "Dropship"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.liber_shortage_refuse_view_form
+msgid "Dropship the shortage"
+msgstr "Dropship da falta"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.actions.act_window,help:liber_metabrasil_shortage.action_shortage_report
+msgid ""
+"Each attached order shows the freight Meta Brasil charges for it, which the "
+"customer does not pay: the cost of the emergency route."
+msgstr "Cada SO anexa mostra o frete que a Meta cobra por ela, que o cliente não paga: o custo da rota de emergência."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_stock_picking__can_refuse_shortage
+msgid ""
+"Every open delivery backorder shows the button: it is the escape route, and "
+"the wizard says why a case cannot take it (no Meta title, Amazon, no "
+"postcode, nothing missing). Without a backorder nothing happens: the split "
+"is always Odoo's own."
+msgstr "Toda backorder de saída aberta mostra o botão: é a rota de fuga, e o assistente diz por que um caso não pode segui-la (título que a Meta não imprime, Amazon, sem CEP, nada faltando). Sem backorder nada acontece: o desdobramento é sempre do próprio Odoo."
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_search_inherit_shortage
+msgid "From Depot Shortage"
+msgstr "Vindas de falta do depósito"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_liber_shortage_refuse_line__qty_refuse
+msgid ""
+"How much goes back to sales. Lower it when part of the shortage is arriving "
+"soon: that part stays on this delivery."
+msgstr "Quanto volta ao comercial. Diminua quando parte da falta chega logo: essa parte fica nesta saída."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_choose_delivery_carrier__id
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__id
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__id
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__id
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__id
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_billed_by_origin
+msgid "Invoiced on the Original"
+msgstr "Faturada na SO original"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_qty_kept
+msgid "Kept for Dropship"
+msgstr "Mantida para dropship"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__write_uid
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__write_date
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"Meta Brasil could not quote the freight now (%s). The method is set: use "
+"'Update shipping cost' before confirming."
+msgstr "A Meta não conseguiu cotar o frete agora (%s). O método já está escolhido: use \"Atualizar frete\" antes de confirmar."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/stock_picking.py:0
+msgid "Meta Brasil does not print this title for this company"
+msgstr "A Meta não imprime este título para esta empresa"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"Meta Brasil dropship freight quoted: %(carrier)s, %(days)s day(s), %(cost)s "
+"absorbed by us -- the customer pays no freight for our shortage."
+msgstr "Frete de dropship da Meta cotado: %(carrier)s, %(days)s dia(s), %(cost)s absorvidos por nós -- o cliente não paga frete pela nossa falta."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__qty_missing
+msgid "Missing"
+msgstr "Faltando"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__move_id
+msgid "Move"
+msgstr "Movimento"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"No Meta Brasil freight method is set up: the shortage order cannot be "
+"quoted."
+msgstr "Não há método de frete da Meta configurado: a SO anexa não pôde ser cotada."
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.actions.act_window,help:liber_metabrasil_shortage.action_shortage_report
+msgid "No shortage went to dropship yet"
+msgstr "Nenhuma falta foi para dropship ainda"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_qty_unserved
+msgid "Not Served"
+msgstr "Não atendido"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/stock_picking.py:0
+msgid "Not from a sale line"
+msgstr "Não vem de linha de venda"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__note
+msgid "Note"
+msgstr "Observação"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"Nothing is missing on %s: every book is reserved and ships from the depot."
+msgstr "Nada falta em %s: todos os livros estão reservados e saem do depósito."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"Nothing to refuse: set a quantity on at least one title Meta Brasil prints."
+msgstr "Nada a recusar: informe a quantidade de pelo menos um título que a Meta imprime."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order_line__shortage_qty_refused
+msgid ""
+"On a shortage line: how much the depot refused, and so the most this line "
+"may ask for. On an original line: the total refused into shortage orders."
+msgstr "Na linha de falta: quanto o depósito recusou, e portanto o máximo que a linha pode pedir. Na linha original: o total recusado para SOs de falta."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order_line__shortage_billed_by_origin
+msgid ""
+"On an attached order: the original order already invoiced this line (a "
+"marketplace order arrives invoiced), so this one only delivers it and never "
+"invoices."
+msgstr "Na SO anexa: a SO original já faturou esta linha (pedido de marketplace chega faturado), então esta só entrega e nunca fatura."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order_line__shortage_qty_kept
+msgid ""
+"On an original line already invoiced: the refused quantity that stays on "
+"this line, because the invoice already covers it. The attached order "
+"delivers it, and that delivery counts here."
+msgstr "Na linha original já faturada: a quantidade que foi para dropship e continua nesta linha, porque a nota já a cobre. A SO anexa a entrega, e essa entrega conta aqui."
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.liber_shortage_refuse_view_form
+msgid "Optional: what happened on the shelf"
+msgstr "Opcional: o que aconteceu na prateleira"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_liber_shortage_refuse_line__qty_missing
+msgid "Ordered minus reserved on this delivery."
+msgstr "Pedido menos reservado nesta saída."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order__shortage_child_ids
+msgid "Orders created from shortages the depot refused on this one."
+msgstr "SOs criadas a partir das faltas que o depósito recusou nesta."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__liber_shortage_refuse__reason__other
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__sale_order__shortage_reason__other
+msgid "Other"
+msgstr "Outro"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__liber_shortage_refuse__reason__out_of_stock
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__sale_order__shortage_reason__out_of_stock
+msgid "Out of stock"
+msgstr "Sem estoque"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_reason
+msgid "Refusal Reason"
+msgstr "Motivo da recusa"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__qty_refuse
+msgid "Refuse"
+msgstr "Recusar"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model,name:liber_metabrasil_shortage.model_liber_shortage_refuse
+msgid "Refuse a Depot Shortage"
+msgstr "Recusar falta do depósito"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model,name:liber_metabrasil_shortage.model_liber_shortage_refuse_line
+msgid "Refuse a Depot Shortage: Line"
+msgstr "Recusar falta do depósito: linha"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_picking_id
+msgid "Refused By"
+msgstr "Saída que recusou"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_qty_refused
+msgid "Refused Quantity"
+msgstr "Quantidade recusada"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"Refused by the depot in %(picking)s, from %(order)s (%(reason)s)%(note)s."
+msgstr "Recusada pelo depósito em %(picking)s, da %(order)s (%(reason)s)%(note)s."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order_line__shortage_qty_unserved
+msgid ""
+"Refused quantity that no shortage order is carrying any more: cancelled, or "
+"reduced by sales."
+msgstr "Quantidade recusada que nenhuma SO de falta carrega mais: cancelada ou reduzida pelo comercial."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__liber_shortage_refuse__reason__slow_restock
+#: model:ir.model.fields.selection,name:liber_metabrasil_shortage.selection__sale_order__shortage_reason__slow_restock
+msgid "Restock too slow"
+msgstr "Reposição demorada"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model,name:liber_metabrasil_shortage.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model,name:liber_metabrasil_shortage.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.liber_shortage_refuse_view_form
+msgid "Send to sales as dropship"
+msgstr "Mandar ao comercial como dropship"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse__line_ids
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_summary
+msgid "Shortage"
+msgstr "Falta"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_pending
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.sale_order_search_inherit_shortage
+msgid "Shortage Awaiting Sales"
+msgstr "Falta em decisão"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.actions.act_window,name:liber_metabrasil_shortage.action_shortage_report
+#: model:ir.ui.menu,name:liber_metabrasil_shortage.menu_shortage_report
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.view_shortage_report_list
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.view_shortage_report_pivot
+msgid "Shortage Dropship"
+msgstr "Dropship de falta"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_line_ids
+msgid "Shortage Lines"
+msgstr "Linhas de falta"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_origin_id
+msgid "Shortage Of"
+msgstr "Falta de"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order_line__shortage_origin_line_id
+msgid "Shortage Of Line"
+msgstr "Falta da linha"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_child_ids
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_stock_picking__shortage_sale_count
+msgid "Shortage Orders"
+msgstr "SOs de falta"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid "Shortage of %(order)s (%(picking)s)"
+msgstr "Falta de %(order)s (%(picking)s)"
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"Shortage order %(order)s confirmed: the refused books ship by Meta Brasil "
+"dropship."
+msgstr "SO de falta %(order)s confirmada: os livros recusados saem por dropship da Meta."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid "Shortage order %(order)s was cancelled: its books will not be served."
+msgstr "A SO de falta %(order)s foi cancelada: esses livros não serão atendidos."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/wizard/shortage_refuse.py:0
+msgid ""
+"Shortage refused by the depot (%(reason)s)%(note)s: it went back to sales as"
+" %(order)s, locked to Meta Brasil dropship."
+msgstr "Falta recusada pelo depósito (%(reason)s)%(note)s: voltou ao comercial como %(order)s, travada em dropship da Meta."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_sale_order__shortage_child_count
+msgid "Shortages"
+msgstr "Faltas"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order__shortage_picking_id
+msgid "The delivery in which the depot refused this shortage."
+msgstr "A saída em que o depósito recusou esta falta."
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.liber_shortage_refuse_view_form
+msgid ""
+"The delivery keeps what is reserved and ships. The refused books go back to "
+"sales as a new order, locked to Meta Brasil dropship."
+msgstr "A saída fica com o que está reservado e é expedida. Os livros recusados voltam ao comercial como uma SO nova, travada em dropship da Meta."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order__shortage_origin_id
+msgid ""
+"The order whose delivery the depot could not complete. This order carries "
+"the refused quantity, locked to the Meta Brasil dropship route."
+msgstr "A SO cuja saída o depósito não conseguiu completar. Esta SO carrega a quantidade recusada, travada na rota de dropship da Meta."
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/sale_order.py:0
+msgid ""
+"These books were already invoiced on %s: refunding the customer is up to "
+"finance."
+msgstr "Estes livros já foram faturados na %s: o reembolso ao cliente fica com o financeiro."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__product_id
+msgid "Title"
+msgstr "Título"
+
+#. module: liber_metabrasil_shortage
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage.view_shortage_report_list
+msgid "Total"
+msgstr "Total"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model,name:liber_metabrasil_shortage.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__product_uom
+msgid "Unit"
+msgstr "Unidade"
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order__shortage_freight_absorbed
+msgid ""
+"What Meta Brasil charges to ship this attached order. The customer does not "
+"pay it -- the shortage is ours -- so it is the cost of the emergency route. "
+"Zero once cancelled."
+msgstr "O que a Meta cobra para levar esta SO anexa. O cliente não paga -- a falta é nossa --, então é o custo da rota de emergência. Zero quando cancelada."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_sale_order_line__shortage_summary
+msgid "Where the quantity the depot refused went."
+msgstr "Para onde foi a quantidade que o depósito recusou."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_liber_shortage_refuse__block_reason
+msgid "Why this delivery's shortage cannot be refused at all."
+msgstr "Por que a falta desta saída não pode ser recusada."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,help:liber_metabrasil_shortage.field_liber_shortage_refuse_line__ineligible_reason
+msgid "Why this title stays on the delivery, waiting for stock."
+msgstr "Por que este título fica na saída, esperando estoque."
+
+#. module: liber_metabrasil_shortage
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage.field_liber_shortage_refuse_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: liber_metabrasil_shortage
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage/models/stock_picking.py:0
+msgid "id"
+msgstr ""

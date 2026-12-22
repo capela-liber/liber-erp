@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão. A rota /liber/docs/ serve o mesmo arquivo sem
+   cache; quem chegar pelo caminho antigo vai para lá. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinatura eletrônica — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Direitos autorais<span class="sep">›</span>Assinatura eletrônica</div>
+      <h1>Assinatura eletrônica</h1>
+      <p class="lead">O contrato vai ao autor por um link, ele assina no navegador, sem conta e sem instalar nada, e volta um arquivo só: o documento assinado com o certificado de assinatura nas últimas páginas.</p>
+
+      <h2 id="visao-geral">Visão geral</h2>
+      <p>A assinatura em si é do <code>sign_oca</code>, o módulo aberto da comunidade OCA. Ele roda dentro do Odoo e registra quem assinou, quando e de que endereço. O Liber acrescenta duas coisas: <b>quem pode usá-lo</b> na editora e o <b>arquivo final</b>.</p>
+
+      <h2 id="quem">Quem tem acesso</h2>
+      <p>O acesso pleno é do <b>Jurídico</b>: cria modelos, funções e campos, e vê todos os pedidos de assinatura. A Gerência do Jurídico e a Direção herdam. Os outros departamentos não veem o app. Quem assina de fora, pelo link, não precisa de permissão nenhuma.</p>
+
+      <h2 id="arquivo-final">O arquivo final</h2>
+      <p>Quando o último signatário assina, o Liber monta um PDF único: o documento assinado e, nas páginas finais, o <b>certificado</b>, com os signatários, o código que identifica o documento e o registro de acessos com data e endereço.</p>
+      <ul>
+        <li>Fica anexado ao <b>pedido de assinatura</b>, com nota no histórico.</li>
+        <li>Se o pedido aponta para um registro, como o contrato, fica anexado também a ele.</li>
+        <li>É o <b>único anexo</b> da cópia final que vai por e-mail aos signatários, quando esse envio está ligado nas Configurações.</li>
+      </ul>
+      <p>Um pedido assinado antes de o módulo existir ganha o botão <b>Gerar arquivo final</b>. O botão só funciona depois que todos assinaram.</p>
+      <div class="callout note"><span class="title">O código do certificado</span>
+        <p>O código impresso identifica o documento assinado <b>sem</b> as páginas do certificado, que continua guardado no pedido. O arquivo final tem páginas a mais e, portanto, outro código. O certificado diz isso numa nota.</p>
+      </div>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="liber_copyright_contracts.html">Contratos de direitos autorais</a>: o contrato que recebe o arquivo assinado.</li>
+          <li><a href="liber_roles.html">Papéis e acessos</a>: o que cada departamento enxerga.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- O certificado da OCA, ajustado por herança (11/12/2026).
+
+         1. Margem das células: o layout de documento "Light" (o_table_standard)
+            zera o padding da primeira e da última coluna, pensando em tabela
+            sem borda. As tabelas do certificado têm borda, e o texto encostava
+            nela. A classe o_ignore_layout_styling é a saída que o próprio core
+            oferece para isso.
+         2. O hash: o certificado agora vai como páginas finais do documento
+            assinado (liber_sign), e o hash impresso é o do documento ANTES
+            dessas páginas, guardado no pedido de assinatura. O rótulo diz isso.
+         3. O log de acessos começa numa página própria: no fim da página 1 o
+            título ficava sozinho, com a tabela na página seguinte. -->
+    <template id="report_signature_certificate_doc"
+              inherit_id="sign_oca.report_signature_certificate_doc">
+        <xpath expr="//div[@id='document_signers_table']/table" position="attributes">
+            <attribute name="class" add="o_ignore_layout_styling" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='document_signatures_table']/table" position="attributes">
+            <attribute name="class" add="o_ignore_layout_styling" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='document_activity_logs_table']/table" position="attributes">
+            <attribute name="class" add="o_ignore_layout_styling" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('document_activity_logs')]" position="attributes">
+            <attribute name="style">page-break-before: always;</attribute>
+        </xpath>
+        <xpath expr="//div[@id='current_hash']" position="replace">
+            <div class="mb8" id="current_hash">
+                <span class="fw-bold">Signed document hash (SHA-1):</span>
+                <span class="text-break" t-field="o.current_hash"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('document_information')]" position="inside">
+            <div class="row">
+                <div class="col-12 text-muted small" id="liber_hash_note">
+                    This certificate is appended to the signed document. The hash
+                    above identifies the signed document without these certificate
+                    pages, as kept in the signature request (Document ID) in Odoo.
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

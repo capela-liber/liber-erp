@@ -41,7 +41,7 @@ Rodar os testes::
 """,
     'author': 'EdLab Press',
     'category': 'Sales/Point of Sale',
-    'version': '19.0.1.1.1',
+    'version': '19.0.1.2.0',
     'license': 'AGPL-3',
     'depends': ['point_of_sale', 'liber_nfe_focus'],
     'external_dependencies': {'python': ['requests', 'pytz']},

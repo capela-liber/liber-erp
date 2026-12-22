@@ -19,7 +19,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impressão sob demanda (Metabrasil) — Manuais do Liber</title>
+<title>Impressão sob demanda (Meta Brasil) — Manuais do Liber</title>
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,9 +39,9 @@
     <aside class="sidebar" id="sidebar"></aside>
     <article class="doc">
       <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Produção<span class="sep">›</span>Impressão sob demanda</div>
-      <h1>Impressão sob demanda (Metabrasil)</h1>
+      <h1>Impressão sob demanda (Meta Brasil)</h1>
       <p class="lead">O pedido do cliente vira tiragem na gráfica e, se você quiser, caixa
-      despachada direto para a casa dele. O Liber conversa com a <abbr class="sigla" title="Interface de programação: o canal por onde um sistema conversa com outro.">API</abbr> PoD da Metabrasil para cotar
+      despachada direto para a casa dele. O Liber conversa com a <abbr class="sigla" title="Interface de programação: o canal por onde um sistema conversa com outro.">API</abbr> PoD da Meta Brasil para cotar
       frete, guardar o preço de impressão por tiragem, enviar o pedido e acompanhar a produção até
       a entrega — sem estoque parado.</p>
 
@@ -57,7 +57,7 @@
       <p>Impressão sob demanda cruza dois eixos que valem ser separados, porque o Liber os trata
       como coisas diferentes:</p>
       <ul>
-        <li><strong>Quem imprime</strong> — a Metabrasil é um fornecedor como outro qualquer. Um
+        <li><strong>Quem imprime</strong> — a Meta Brasil é um fornecedor como outro qualquer. Um
         pedido de compra cujo fornecedor é ela <em>é</em> um pedido de impressão.</li>
         <li><strong>Para onde vai</strong> — a tiragem pode chegar ao seu depósito e virar estoque
         (<strong>PoD</strong>), ou sair da gráfica direto para o cliente final
@@ -74,8 +74,8 @@
 
       <h2 id="configuracao">Configuração</h2>
       <ol class="steps">
-        <li>Em <span class="menupath">Definições<i>‣</i>Metabrasil</span>, ligue
-        <span class="field">Metabrasil PoD</span> e informe as credenciais que a gráfica emitiu:
+        <li>Em <span class="menupath">Definições<i>‣</i>Meta Brasil</span>, ligue
+        <span class="field">Meta Brasil PoD</span> e informe as credenciais que a gráfica emitiu:
         <span class="field">Chave de acesso</span> (a <em>chaveCliente</em>) e o par usuário/senha da
         <abbr class="sigla" title="Interface de programação: o canal por onde um sistema conversa com outro.">API</abbr>.</li>
         <li>Preencha as duas URLs base com
@@ -106,14 +106,14 @@
       nativo do Odoo, com faixas por quantidade. A partir daí, digitar 50 numa linha de compra faz o
       preço da faixa de 50 aparecer sozinho, sem rede, sem espera.</p>
       <ul>
-        <li>As tiragens consultadas ficam em <span class="menupath">Definições<i>‣</i>Metabrasil<i>‣</i>Tiragens
+        <li>As tiragens consultadas ficam em <span class="menupath">Definições<i>‣</i>Meta Brasil<i>‣</i>Tiragens
         consultadas</span> — algo como <span class="field">1,15,40,100</span>. É decisão comercial:
         mude ali, não no código.</li>
         <li><strong>Atualizar preços de impressão</strong> varre o catálogo inteiro. O trabalho corre
         em segundo plano e você recebe a resposta na hora; um segundo clique não dispara uma segunda
         varredura.</li>
         <li>Para experimentar em poucos títulos, selecione-os na lista de produtos e use
-        <span class="menupath">Ações<i>‣</i>Atualizar preços de impressão da Metabrasil</span>.</li>
+        <span class="menupath">Ações<i>‣</i>Atualizar preços de impressão da Meta Brasil</span>.</li>
         <li>Sozinho, o processo se repete <strong>a cada quinze dias</strong> — custo de produção é
         contratado e muda devagar.</li>
       </ul>
@@ -123,7 +123,7 @@
       que o custo que você carrega no título</strong> — o momento em que imprimir sob demanda deixa
       de compensar. Costuma acontecer nas tiragens de um exemplar, e é justamente aí que a decisão
       muda.</p>
-      <figure class="shot"><img src="img/doc-liber_metabrasil-precos.png" alt="Lista de preços de fornecedor da Metabrasil com a coluna Tiragem, o custo do produto ao lado do preço unitário e linhas em vermelho."><figcaption>A escada de preços: uma linha por tiragem, o custo do título ao lado e, em vermelho, as faixas em que imprimir custa mais do que o livro vale.</figcaption></figure>
+      <figure class="shot"><img src="img/doc-liber_metabrasil-precos.png" alt="Lista de preços de fornecedor da Meta Brasil com a coluna Tiragem, o custo do produto ao lado do preço unitário e linhas em vermelho."><figcaption>A escada de preços: uma linha por tiragem, o custo do título ao lado e, em vermelho, as faixas em que imprimir custa mais do que o livro vale.</figcaption></figure>
 
       <p>Os títulos que a gráfica consegue cotar recebem uma <strong>etiqueta</strong> (por padrão
       <span class="field">PoD</span>, configurável), e a perdem se a gráfica parar de cotá-los. Como
@@ -168,10 +168,13 @@
       endereço incompleto, <abbr class="sigla" title="International Standard Book Number: o número internacional que identifica cada edição de livro.">ISBN</abbr> fora do repositório PoD —, a confirmação é <strong>bloqueada</strong>
       com o motivo em português na tela, e o documento continua como solicitação de cotação. Corrija
       a causa e confirme de novo; reconfirmar <em>é</em> o reenvio.</p>
+      <p>Quem confirma: <strong>Compras</strong> (Financeiro, desde o Assistente) confirma qualquer pedido de
+      impressão; o <strong>Gerente Comercial</strong> confirma o que vai direto ao cliente, por um
+      botão no próprio pedido de venda, sem precisar abrir o app Compras.</p>
       <p>A consequência prática é que não existe pedido "confirmado porém recusado" para alguém
       cuidar depois.</p>
       <div class="callout">
-        <strong>Endereço.</strong> A Metabrasil exige o bairro de entrega. Sem os campos fiscais
+        <strong>Endereço.</strong> A Meta Brasil exige o bairro de entrega. Sem os campos fiscais
         brasileiros, o Liber lê o bairro do <span class="field">Complemento</span>
         (<em>street2</em>) do contato — mantenha-o preenchido, ou o envio volta com erro.
       </div>
@@ -181,7 +184,7 @@
       status: <span class="field">Pedido incluído</span> ›
       <span class="field">Impressão</span> › <span class="field">Expedido</span> ›
       <span class="field">Entregue</span>. Junto com o status vêm o código e o link de rastreio, que
-      pousam no recebimento. Conforme os interruptores de <span class="menupath">Definições<i>‣</i>Metabrasil</span>,
+      pousam no recebimento. Conforme os interruptores de <span class="menupath">Definições<i>‣</i>Meta Brasil</span>,
       o Liber ainda pode validar o recebimento sozinho, rascunhar a fatura do fornecedor e avisar o
       cliente por e-mail quando a tiragem entra em produção e quando chega.</p>
       <p>Pedidos que empacam — não aprovados em um dia, não expedidos na data prevista, não entregues
@@ -191,7 +194,7 @@
       <ul>
         <li><strong>O título precisa estar no repositório PoD da gráfica.</strong> Cerca de 260
         títulos ainda não estão, e para esses a resposta é "<abbr class="sigla" title="International Standard Book Number: o número internacional que identifica cada edição de livro.">ISBN</abbr> não encontrado no repositório do
-        cliente". Carregar os títulos é trabalho junto à Metabrasil, não configuração do Liber —
+        cliente". Carregar os títulos é trabalho junto à Meta Brasil, não configuração do Liber —
         feito isso, os preços entram sozinhos na varredura seguinte.</li>
         <li><strong>Valor zero não é livro grátis.</strong> Quando a gráfica reconhece o <abbr class="sigla" title="International Standard Book Number: o número internacional que identifica cada edição de livro.">ISBN</abbr> mas
         ainda não configurou preço, ela responde zero. O Liber trata isso como <em>ausência de

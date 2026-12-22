@@ -18,6 +18,47 @@ LOGIN = 'nfse_tour'
 @tagged('post_install', '-at_install', 'focus_nfse', 'focus_nfse_tour')
 class TestNfseTour(HttpCase):
 
+    def test_fatura_de_livro_digital_oferece_nfe_e_nao_nfse(self):
+        """A fatura de ebooks na tela: Emitir NFe sim, Emitir NFS-e não."""
+        grupo = self.env.ref('liber_roles.group_financeiro_assistente',
+                             raise_if_not_found=False)
+        if not grupo:
+            self.skipTest("liber_roles não instalado: sem o perfil a provar")
+        if 'metabooks_product_type' not in self.env['product.template']._fields:
+            self.skipTest("liber_metabooks_integration não instalado")
+        company = self.env.company
+        login = LOGIN + '_digital'
+        self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Financeiro do Tour Digital', 'login': login,
+            'password': login, 'lang': 'en_US', 'company_id': company.id,
+            'company_ids': [(6, 0, [company.id])],
+            'group_ids': [(4, grupo.id)],
+        })
+        cliente = self.env['res.partner'].create({
+            'name': 'Distribuidora Digital do Tour', 'is_company': True})
+        BookType = self.env['metabooks.book.type']
+        ebook = (BookType.search([('name', '=', 'ebook')], limit=1)
+                 or BookType.create({'name': 'ebook'}))
+        ficha = self.env['product.template'].create({
+            'name': 'Ebook do Tour', 'type': 'consu', 'list_price': 30.0,
+            'metabooks_product_type': ebook.id})
+        self.assertEqual(ficha.type, 'service')
+        livro = ficha.product_variant_id
+        diario = self.env['account.journal'].search(
+            [('type', '=', 'sale'), ('company_id', '=', company.id)], limit=1)
+        fatura = self.env['account.move'].create({
+            'move_type': 'out_invoice', 'partner_id': cliente.id,
+            'journal_id': diario.id, 'invoice_date': '2026-11-18',
+            'invoice_line_ids': [(0, 0, {
+                'product_id': livro.id, 'name': livro.name, 'quantity': 1,
+                'price_unit': 30.0, 'tax_ids': [(5, 0, 0)]})],
+        })
+        fatura.action_post()
+        self.assertFalse(fatura.nfse_eh_servico)
+        self.start_tour(
+            '/odoo/action-account.action_move_out_invoice_type/%s' % fatura.id,
+            'nfse_livro_digital_tour', login=login)
+
     def test_nfse_emitir_tour(self):
         grupo = self.env.ref('liber_roles.group_financeiro_assistente',
                              raise_if_not_found=False)

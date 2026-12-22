@@ -7,11 +7,15 @@ total is correction. This adds, per work and year, the copies, the nominal
 base of the time, the corrected base, the effective factor between the two
 and the royalty, so the author can read "2005: R$ 2.400 of sales became
 R$ 8.600 of today's money, and 7% of that is what I am owed"."""
-from odoo import fields, models
+from odoo import _, fields, models
 
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
+
+    def _edlab_statement_money_keys(self):
+        keys, lists, dicts = super()._edlab_statement_money_keys()
+        return keys | {"legacy_amount", "system_amount"}, lists | {"legacy_years"}, dicts
 
     def _edlab_royalty_statement(self, date_to=None):
         res = super()._edlab_royalty_statement(date_to=date_to)
@@ -23,6 +27,32 @@ class ResPartner(models.Model):
             "corrected": currency.round(sum(r["corrected"] for r in res["legacy_years"])),
             "amount": currency.round(sum(r["amount"] for r in res["legacy_years"])),
         }
+        # The royalties table already holds the legacy accruals; the reader
+        # took the yearly table below it for a second amount to add. Each row and the total say how much of them came from
+        # before the system, so "in the system + before = total" is printed.
+        # The author does not care what "the system" is: the earlier sales
+        # are named by the year the regular ones start (the year after the
+        # last legacy sale), e.g. "sales before 2020".
+        years = [r["year"] for r in res["legacy_years"]]
+        before = (max(years) + 1) if years else False
+        res["legacy_before_year"] = before
+        res["legacy_label"] = _("Sales before %(year)s", year=before) if before else ""
+        res["legacy_label_detail"] = (
+            _("Sales before %(year)s (detailed below)", year=before) if before else "")
+        res["legacy_section_label"] = (
+            _("detail of the sales before %(year)s (already in the total above): "
+              "correction by year", year=before) if before else "")
+        for row in res.get("rows", []):
+            mine = [r for r in res["legacy_years"] if r["line"] == row["line"]]
+            qty = sum(r["qty"] for r in mine)
+            row["legacy_qty"] = qty
+            row["legacy_amount"] = currency.round(sum(r["amount"] for r in mine))
+            row["legacy_note"] = _(
+                "includes %(qty)s copies sold before %(year)s:",
+                qty=int(qty) if qty == int(qty) else qty, year=before)
+        legacy = res["legacy_years_total"]["amount"]
+        res["legacy_amount"] = legacy
+        res["system_amount"] = currency.round(res.get("accrued", 0.0) - legacy)
         return res
 
     def _edlab_legacy_year_rows(self, date_to=None):

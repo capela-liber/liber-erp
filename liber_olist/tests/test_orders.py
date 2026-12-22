@@ -860,6 +860,9 @@ class TestOlistOrders(TransactionCase):
         Um cron que reporta é "parcialmente feito" e volta na hora para
         continuar; um que só demora é marcado como travado.
         """
+        # A fila é da base inteira: o que já estava nela não é deste teste.
+        self.env['olist.order'].search(
+            [('detalhe_pendente', '=', True)]).detalhe_pendente = False
         pedidos = self._muitos(3)
         pedidos.action_queue_detail()
         chamadas = []

@@ -108,7 +108,7 @@ class TestComissoes(TestCaixaDaFeira):
         dia.action_close()
         # Desde 10/09/2026 o clique já valida a remessa de volta: pedir o
         # retorno é o gesto de quem embalou.
-        despacho = fair.action_return()
+        despacho = fair.with_context(fair_early_closing=True).action_return()
         chegada = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return' and p.state != 'done')
         if chegada:
@@ -254,7 +254,7 @@ class TestComissoes(TestCaixaDaFeira):
         dia.line_ids.qty_counted = dia.line_ids.qty_expected
         dia.action_close()
         self.livro.standard_price = 25.0
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         chegada = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return' and p.state != 'done')
         chegada.action_assign()

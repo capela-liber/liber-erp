@@ -72,3 +72,30 @@ class TestSecurity(SupportCase):
         with self.assertRaises(AccessError):
             self.env['liber.support.stage'].with_user(
                 self.user_a).create({'name': 'Nova'})
+
+    def test_salesperson_without_support_opens_the_order(self):
+        """The order form reads the ticket count: whoever sells and has no
+        Support access must still open it, and must not see the button."""
+        seller = self.env['res.users'].with_context(
+            no_reset_password=True).create({
+                'name': 'Vendedor sem Atendimento', 'login': 'only_sales',
+                'email': 'only_sales@test.liber',
+                'group_ids': [Command.set([
+                    self.env.ref('base.group_user').id,
+                    self.env.ref('sales_team.group_sale_salesman').id])],
+            })
+        partner = self.env['res.partner'].create({'name': 'Livraria Teste'})
+        order = self.env['sale.order'].create({
+            'partner_id': partner.id, 'user_id': seller.id})
+        self.env['liber.support.ticket'].create({
+            'name': 'Onde está o pedido?', 'team_id': self.team.id,
+            'partner_id': partner.id, 'sale_order_id': order.id})
+        order.invalidate_recordset()
+        as_seller = order.with_user(seller)
+        self.assertEqual(
+            as_seller.read(['support_ticket_count'])[0]['support_ticket_count'], 1)
+        view = self.env['sale.order'].with_user(seller).get_view(
+            self.env.ref('sale.view_order_form').id, 'form')
+        self.assertNotIn('action_view_support_tickets', view['arch'])
+        with self.assertRaises(AccessError):
+            as_seller.support_ticket_ids.read(['name'])

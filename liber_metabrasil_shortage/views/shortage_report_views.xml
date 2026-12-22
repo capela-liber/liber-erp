@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The cost of the emergency route: the freight Meta Brasil charges for
+         every attached order, which the customer does not pay. -->
+    <record id="view_shortage_report_list" model="ir.ui.view">
+        <field name="name">sale.order.list.shortage.report</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Shortage Dropship" create="0">
+                <field name="name"/>
+                <field name="date_order"/>
+                <field name="shortage_origin_id"/>
+                <field name="shortage_picking_id" optional="show"/>
+                <field name="partner_id"/>
+                <field name="team_id" optional="show"/>
+                <field name="metabrasil_carrier_name" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="shortage_freight_absorbed" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shortage_report_pivot" model="ir.ui.view">
+        <field name="name">sale.order.pivot.shortage.report</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Shortage Dropship" sample="1">
+                <field name="date_order" interval="month" type="row"/>
+                <field name="team_id" type="col"/>
+                <field name="shortage_freight_absorbed" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_shortage_report" model="ir.actions.act_window">
+        <field name="name">Shortage Dropship</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('shortage_origin_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_shortage_report_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_shortage_report_pivot')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No shortage went to dropship yet</p>
+            <p>Each attached order shows the freight Meta Brasil charges for it, which the customer does not pay: the cost of the emergency route.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_shortage_report" name="Shortage Dropship"
+              parent="sale.menu_sale_report" action="action_shortage_report"
+              sequence="40" groups="sales_team.group_sale_salesman_all_leads"/>
+</odoo>

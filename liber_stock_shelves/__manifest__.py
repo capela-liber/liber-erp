@@ -51,12 +51,13 @@ casa inteira, como no Odoo.
 """,
     'author': 'EdLab Press',
     'category': 'Inventory',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
     'license': 'AGPL-3',
     'depends': ['stock'],
     'data': [
         'data/res_groups.xml',
         'views/stock_picking_views.xml',
+        'views/stock_picking_type_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

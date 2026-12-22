@@ -60,7 +60,7 @@ Rodar::
     """,
     'author': "EdLab Press",
     'category': 'Accounting',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
     'license': 'AGPL-3',
     'depends': ['liber_nfe_focus'],
     'external_dependencies': {'python': ['requests', 'pytz']},

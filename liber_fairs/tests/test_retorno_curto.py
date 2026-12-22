@@ -94,7 +94,7 @@ class TestRetornoCurto(TransactionCase):
     def test_what_does_not_reach_the_warehouse_becomes_a_loss(self):
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
-        despacho = fair.action_return()
+        despacho = fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(despacho.state, 'done',
                          "O clique fecha: a mesa esvaziou")
         self.assertEqual(self._na_mesa(fair), 0)
@@ -118,7 +118,7 @@ class TestRetornoCurto(TransactionCase):
     def test_explaining_takes_them_out_of_transit(self):
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self._validar(self._chegada(fair), quantidade=20)
         perda = fair.loss_ids
 
@@ -138,7 +138,7 @@ class TestRetornoCurto(TransactionCase):
         """Livro que foi para a mão de alguém não é descarte."""
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self._validar(self._chegada(fair), quantidade=20)
         perda = fair.loss_ids
 
@@ -154,7 +154,7 @@ class TestRetornoCurto(TransactionCase):
         """Explicada a falta, a feira não guarda exemplar em lugar nenhum."""
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         self._validar(self._chegada(fair), quantidade=18)
 
         fair.loss_ids.write({'reason': 'missing'})
@@ -172,7 +172,7 @@ class TestRetornoCurto(TransactionCase):
         """O caminho feliz continua feliz: volta inteira, perda nenhuma."""
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
 
         self._validar(self._chegada(fair))
 
@@ -191,7 +191,7 @@ class TestRetornoCurto(TransactionCase):
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
 
-        despacho = fair.action_return()
+        despacho = fair.with_context(fair_early_closing=True).action_return()
 
         self.assertEqual(despacho.state, 'done', "A remessa saiu no clique")
         self.assertEqual(self._na_mesa(fair), 0, "A mesa esvaziou")
@@ -203,7 +203,7 @@ class TestRetornoCurto(TransactionCase):
         fair = self._na_praca(25)
         self._fechar_o_dia(fair)
 
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
 
         chegada = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return')
@@ -235,7 +235,7 @@ class TestRetornoCurto(TransactionCase):
         self.assertEqual(self._no_transito(fair), 1)
 
         self._fechar_o_dia(fair)
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
 
         volta = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return')

@@ -179,3 +179,17 @@ class TestTelasDoOlist(TransactionCase):
         busca = self.env.ref('liber_olist.view_olist_order_search')
         self.assertNotIn('f_a_despachar', busca.arch,
                          "o filtro gêmeo morreu com a criação da fila")
+
+    def test_estoque_e_uma_gaveta_com_os_tres_itens(self):
+        """Produtos, Fora do Olist e a comparação de saldos moram em Estoque."""
+        gaveta = self.env.ref('liber_olist.menu_olist_estoque')
+        self.assertEqual(gaveta.parent_id,
+                         self.env.ref('liber_olist.menu_olist_root'))
+        self.assertFalse(gaveta.action, "gaveta com ação própria não abre")
+        filhos = [self.env.ref('liber_olist.' + x) for x in (
+            'menu_olist_catalog', 'menu_olist_absent', 'menu_olist_stock')]
+        for filho in filhos:
+            self.assertEqual(filho.parent_id, gaveta, filho.name)
+            self.assertTrue(filho.action, "%s ficou sem tela" % filho.name)
+        self.assertEqual([f.sequence for f in filhos],
+                         sorted(f.sequence for f in filhos))

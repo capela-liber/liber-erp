@@ -134,6 +134,14 @@ class EventFair(models.Model):
     day_count = fields.Integer(compute='_compute_day_count')
     loss_ids = fields.One2many('event.fair.loss', 'fair_id', string='Losses')
     loss_count = fields.Integer(compute='_compute_loss_count')
+    # RECEBIMENTOS E PERDAS MORAM NA FEIRA (27/11/2026). Eram itens do menu,
+    # com as cargas e as perdas de TODAS as feiras na mesma lista, e o dono
+    # achou confuso: quem está na praça pensa na feira dele. Os botões da
+    # ficha mostram o que ESPERA alguém -- chegada a conferir, perda a
+    # explicar --, que é o número que faz clicar.
+    loss_to_explain_count = fields.Integer(compute='_compute_loss_count')
+    receipt_count = fields.Integer(compute='_compute_receipt_count')
+    receipt_to_check_count = fields.Integer(compute='_compute_receipt_count')
     loss_value = fields.Float(
         string='Loss value', digits='Product Price',
         compute='_compute_loss_count')
@@ -186,8 +194,15 @@ class EventFair(models.Model):
         inventar um pelas costas dele encheria a lista de equipes de cada
         empresa com uma "Feiras" que ninguém pediu. Se não achar, fica vazio
         e a pessoa escolhe.
+
+        Antes de procurar pelo nome, vale o que a casa DECIDIU em Definições
+        ("Canal de vendas dos eventos"). O nome sozinho não decide: havendo
+        "Feiras online" e "Feiras físicas", a busca ficava com o primeiro, e
+        a Feira da USP de 2026 nasceu no canal das vendas pela internet.
         """
         company = self.env.company
+        if company.fair_team_id.active:
+            return company.fair_team_id
         return self.env['crm.team'].search([
             ('company_id', 'in', [company.id, False]),
             '|', ('name', 'ilike', 'feira'), ('name', 'ilike', 'event'),
@@ -207,6 +222,67 @@ class EventFair(models.Model):
                     company).next_by_code('event.fair') or _('New')
         return super().create(vals_list)
 
+    def _fair_moved_by_product(self):
+        """O que aconteceu com cada título desta feira, numa passada só.
+
+        Devolve {id do produto: {'chegou', 'saiu', 'return', 'sale', 'loss',
+        'pedido', 'a_caminho'}}. É a conta da grade (`event.fair.line`), feita
+        uma vez por feira em vez de uma vez por título -- ver o comentário em
+        `_compute_moved`.
+        """
+        self.ensure_one()
+        somas = {}
+
+        def soma_de(produto):
+            return somas.setdefault(produto.id, {
+                'chegou': 0.0, 'saiu': 0.0, 'return': 0.0, 'sale': 0.0,
+                'loss': 0.0, 'pedido': 0.0, 'a_caminho': 0.0})
+
+        mesa = self.stock_location_id
+        operacoes = ('return', 'sale', 'loss')
+        for picking in self.picking_ids:
+            operacao = picking.fair_operation
+            if picking.state == 'done':
+                # A MESA SE CONTA POR LOCALIZAÇÃO, não por nome de operação.
+                #
+                # O que está na mesa é o que ENTROU nela menos o que SAIU
+                # dela, e isso vale em qualquer desenho. Contando por nome de
+                # operação, a conta quebra sempre que o desenho muda: as
+                # feiras do começo do protótipo mandavam a carga direto para a
+                # mesa, sem trânsito nem conferência, e por isso apareciam com
+                # "enviado 0" e mesa NEGATIVA -- vendiam livro que o sistema
+                # dizia nunca ter chegado. Por localização, elas voltam a
+                # fechar. Por isso se varre TODO movimento concluído, sem
+                # filtrar pela operação antes de olhar a localização.
+                for move in picking.move_ids:
+                    if move.state != 'done':
+                        continue
+                    soma = soma_de(move.product_id)
+                    entra = bool(mesa) and move.location_dest_id == mesa
+                    if entra:
+                        soma['chegou'] += move.quantity
+                    elif mesa and move.location_id == mesa:
+                        soma['saiu'] += move.quantity
+                    if operacao not in operacoes:
+                        continue
+                    # Venda que ENTRA na mesa é devolução de balcão: o
+                    # cliente desistiu e o exemplar voltou para a pilha.
+                    # Contá-la como venda diria que a feira vendeu duas vezes
+                    # e faria a mesa sumir com livro que está ali na frente.
+                    sinal = -1.0 if (operacao == 'sale' and entra) else 1.0
+                    soma[operacao] += sinal * move.quantity
+            elif operacao == 'receipt' and picking.state != 'cancel':
+                # A CAMINHO = a segunda perna ainda não conferida. O Odoo põe
+                # a entrada em "aguardando" enquanto a saída não sai, e em
+                # "pronto" quando a carga já está no trânsito: é essa
+                # diferença que separa "ainda no armazém" de "na estrada".
+                for move in picking.move_ids:
+                    soma = soma_de(move.product_id)
+                    soma['pedido'] += move.product_uom_qty
+                    if picking.state != 'waiting':
+                        soma['a_caminho'] += move.product_uom_qty
+        return somas
+
     @api.depends('name', 'code')
     def _compute_display_name(self):
         for fair in self:
@@ -221,13 +297,35 @@ class EventFair(models.Model):
     @api.depends('picking_ids')
     def _compute_picking_count(self):
         for fair in self:
-            fair.picking_count = len(fair.picking_ids)
+            fair.picking_count = len(fair._pickings_de_logistica())
 
-    @api.depends('loss_ids.qty', 'loss_ids.value')
+    def _pickings_de_logistica(self):
+        """As cargas da feira, sem as vendas do caixa (27/11/2026).
+
+        Cada venda do PDV é uma transferência da mesa para o cliente, e numa
+        feira de cinco dias elas passam de quatrocentas: o botão Transferências
+        afogava a remessa, a reposição e o retorno, que são o que se procura
+        ali. As vendas continuam no botão do caixa.
+        """
+        self.ensure_one()
+        return self.picking_ids.filtered(lambda p: p.fair_operation != 'sale')
+
+    @api.depends('loss_ids.qty', 'loss_ids.value', 'loss_ids.to_explain')
     def _compute_loss_count(self):
         for fair in self:
             fair.loss_count = len(fair.loss_ids)
+            fair.loss_to_explain_count = len(fair.loss_ids.filtered('to_explain'))
             fair.loss_value = sum(fair.loss_ids.mapped('value'))
+
+    @api.depends('picking_ids.state', 'picking_ids.fair_is_arrival',
+                 'picking_ids.fair_on_the_road')
+    def _compute_receipt_count(self):
+        for fair in self:
+            chegadas = fair.picking_ids.filtered('fair_is_arrival')
+            fair.receipt_count = len(chegadas)
+            fair.receipt_to_check_count = len(chegadas.filtered(
+                lambda p: p.fair_on_the_road
+                and p.state not in ('done', 'cancel')))
 
     @api.depends('day_ids')
     def _compute_day_count(self):
@@ -543,6 +641,47 @@ class EventFair(models.Model):
                 fair.state = 'shipped'
         return pickings
 
+    closing_is_early = fields.Boolean(
+        string='Closing before the last day',
+        compute='_compute_closing_is_early',
+        help="The last day of the fair is not over yet.")
+
+    def _fair_today(self):
+        """Hoje NO RELÓGIO DE QUEM ESTÁ NA PRAÇA, e não em UTC.
+
+        O Retorno errado de 28/11/2026 foi às 21:30 de São Paulo -- 00:30 do
+        dia 29 em UTC, que era justamente o último dia da feira. Contando em
+        UTC, a pergunta "ainda falta dia?" teria respondido que não.
+        """
+        tz = self.env.user.tz or self.env.context.get('tz') \
+            or 'America/Sao_Paulo'
+        return fields.Date.context_today(self.with_context(tz=tz))
+
+    @api.depends('date_end', 'state')
+    def _compute_closing_is_early(self):
+        # O FECHAMENTO É DO DIA SEGUINTE (29/11/2026, o dono): a feira vende
+        # até o fim do último dia, e fechar nele ainda é fechar no meio do
+        # evento. Sem pergunta, só a partir do dia depois do encerramento.
+        hoje = self._fair_today()
+        for fair in self:
+            fair.closing_is_early = bool(
+                fair.date_end and fair.date_end >= hoje)
+
+    def action_ask_early_closing(self):
+        """Abre a janela que pede o motivo de fechar antes do fim."""
+        self.ensure_one()
+        self.env['event.fair']._porteira_da_praca(self)
+        if not self.closing_is_early:
+            return self.action_return()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Close the fair before its last day'),
+            'res_model': 'event.fair.early.closing',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_fair_id': self.id},
+        }
+
     def action_return(self):
         """Devolve tudo o que a mesa tem, sem conferência.
 
@@ -561,6 +700,18 @@ class EventFair(models.Model):
             if fair.state != 'shipped':
                 raise UserError(_(
                     "Fair %s is not out to be returned.", fair.display_name))
+            # ANTES DO ÚLTIMO DIA só fecha quem respondeu duas vezes
+            # (29/11/2026). A tranca é aqui, e não só no botão: botão
+            # escondido não impede a chamada por outro caminho.
+            if fair.closing_is_early \
+                    and not self.env.context.get('fair_early_closing'):
+                raise UserError(_(
+                    "%(feira)s runs until the end of %(fim)s. Closing it "
+                    "before the day after is done with the Closing button "
+                    "on the fair, which asks for a confirmation and a "
+                    "reason.",
+                    feira=fair.display_name,
+                    fim=fields.Date.to_string(fair.date_end)))
             # CARGA NA ESTRADA NÃO VOLTA PELO RETORNO (14/11/2026). No dev o
             # gerente de teste apertou Retorno com a chegada ainda por
             # conferir: a mesa estava vazia, a feira virou "retornada" e os
@@ -801,7 +952,7 @@ class EventFair(models.Model):
             'name': _('Fair Transfers'),
             'res_model': 'stock.picking',
             'view_mode': 'list,form',
-            'domain': [('fair_id', '=', self.id)],
+            'domain': [('id', 'in', self._pickings_de_logistica().ids)],
             'context': {'default_fair_id': self.id},
         }
         # Quem não é do depósito lê a transferência, não a edita: a mesma
@@ -813,14 +964,42 @@ class EventFair(models.Model):
         return acao
 
     def action_view_losses(self):
+        """As perdas DESTA feira, abrindo nas que esperam explicação.
+
+        A ação é a mesma que o menu usava (fila "a explicar", busca, ajuda),
+        só presa à feira. Sem perda a explicar, abre todas: clicar num botão
+        e cair numa lista vazia filtrada faz duvidar que exista algo ali.
+        """
         self.ensure_one()
-        return {
-            'type': 'ir.actions.act_window',
-            'name': _('Fair Losses'),
-            'res_model': 'event.fair.loss',
-            'view_mode': 'list,form',
-            'domain': [('fair_id', '=', self.id)],
+        acao = self.env['ir.actions.act_window']._for_xml_id(
+            'liber_fairs.action_event_fair_loss')
+        acao['name'] = _('Losses: %s', self.display_name)
+        acao['domain'] = [('fair_id', '=', self.id)]
+        acao['context'] = {
+            'default_fair_id': self.id,
+            'search_default_filter_to_explain':
+                1 if self.loss_to_explain_count else 0,
         }
+        return acao
+
+    def action_view_receipts(self):
+        """As chegadas DESTA feira: na mesa e de volta no armazém.
+
+        Mesma tela dos antigos Recebimentos (lista, ficha só de leitura,
+        botão de conferir), presa à feira e abrindo no que espera conferência
+        -- ou em tudo, quando nada espera.
+        """
+        self.ensure_one()
+        acao = self.env['ir.actions.act_window']._for_xml_id(
+            'liber_fairs.action_fair_receipt')
+        acao['name'] = _('Receipts: %s', self.display_name)
+        acao['domain'] = [('fair_is_arrival', '=', True),
+                          ('fair_id', '=', self.id)]
+        acao['context'] = {
+            'search_default_filter_to_check':
+                1 if self.receipt_to_check_count else 0,
+        }
+        return acao
 
     def action_view_days(self):
         self.ensure_one()

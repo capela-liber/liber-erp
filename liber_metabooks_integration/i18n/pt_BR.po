@@ -1449,6 +1449,7 @@ msgid "Publish Date(S)"
 msgstr "Data de publicação"
 
 #. module: liber_metabooks_integration
+#: model:ir.model.fields,field_description:liber_metabooks_integration.field_metabooks_import_job__publisher_name
 #: model:ir.model.fields,field_description:liber_metabooks_integration.field_product_product__metabooks_publisher
 #: model:ir.model.fields,field_description:liber_metabooks_integration.field_product_template__metabooks_publisher
 #: model_terms:ir.ui.view,arch_db:liber_metabooks_integration.metabooks_product_filter_inherit_form_1
@@ -2038,3 +2039,12 @@ msgstr "Faca"
 #: model:ir.model.fields,field_description:liber_metabooks_integration.field_product_template__metabooks_has_belly_band
 msgid "Belly Band"
 msgstr "Cinta"
+
+#. module: liber_metabooks_integration
+#: model:ir.model.fields,help:liber_metabooks_integration.field_metabooks_import_job__publisher_name
+msgid ""
+"Name of the publisher registered under this MVB ID (its partner, or the "
+"brand when no partner is linked)."
+msgstr ""
+"Nome da editora cadastrada com este ID MVB (o parceiro vinculado, ou a "
+"marca quando não há parceiro)."

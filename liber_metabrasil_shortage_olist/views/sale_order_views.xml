@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_shortage_olist" model="ir.ui.view">
+        <field name="name">sale.order.form.shortage.olist</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="liber_metabrasil_shortage.sale_order_form_inherit_shortage"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='shortage']" position="inside">
+                <field name="shortage_olist_order_id"
+                       invisible="not shortage_olist_order_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

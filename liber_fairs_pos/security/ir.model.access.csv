@@ -23,3 +23,4 @@ access_fair_cashier_move_line,stock.move.line for the cashier receiving alone,st
 access_fair_cashier_lot_read,stock.lot read for the cashier opening the arrival,stock.model_stock_lot,group_fair_cashier,1,0,0,0
 access_fair_cashier_receipt_check,event.fair.receipt.check for the team on site,liber_fairs.model_event_fair_receipt_check,group_fair_cashier,1,1,1,1
 access_fair_cashier_receipt_check_line,event.fair.receipt.check.line for the team on site,liber_fairs.model_event_fair_receipt_check_line,group_fair_cashier,1,1,1,1
+access_fair_lead_early_closing,event.fair.early.closing for the supervisor on site,liber_fairs.model_event_fair_early_closing,group_fair_field,1,1,1,1

@@ -23,6 +23,9 @@ class TestNotaDeRemessa(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions read English messages: do not inherit the language
+        # of whoever runs the suite.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.warehouse = cls.env['stock.warehouse'].search(
             [('company_id', '=', cls.company.id)], limit=1)
@@ -214,7 +217,7 @@ class TestNotaDeRemessa(TransactionCase):
         fair.action_plan()
         self._despachar(fair)
         fair.action_generate_remessa_note()
-        retorno = fair.action_return()
+        retorno = fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(retorno.fair_operation, 'return_dispatch')
         self.assertEqual(retorno.state, 'done',
                          "O clique em Retorno já tira a carga da mesa")
@@ -237,7 +240,7 @@ class TestNotaDeRemessa(TransactionCase):
         fair.action_plan()
         self._despachar(fair)
         ida = fair.action_generate_remessa_note()
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         volta = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return_dispatch').fair_note_move_id
         if 'focus_nota_referenciada_id' in self.env['account.move']._fields:
@@ -257,7 +260,7 @@ class TestNotaDeRemessa(TransactionCase):
         fair.action_plan()
         self._despachar(fair)
         antes = len(fair.message_ids)
-        retorno = fair.action_return()
+        retorno = fair.with_context(fair_early_closing=True).action_return()
         self.assertTrue(retorno, "O retorno tem de acontecer")
         self.assertEqual(fair.state, 'returned')
         self.assertFalse(retorno.fair_note_move_id)
@@ -287,7 +290,7 @@ class TestNotaDeRemessa(TransactionCase):
         self.assertGreater(len(fair.message_ids), antes)
         self.assertIn(ida.name, fair.message_ids[0].body,
                       "O histórico tem de citar a nota de ida")
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
         volta = fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return_dispatch').fair_note_move_id
         self.assertIn(volta.name, fair.message_ids[0].body,

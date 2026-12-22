@@ -38,3 +38,38 @@ class ProductTemplate(models.Model):
         if 'fair_qty' not in campos:
             campos = campos + ['fair_qty']
         return campos
+
+
+class ProductProduct(models.Model):
+    _inherit = 'product.product'
+
+    # O comprimento do pedaço do título é o mesmo das planilhas da Amazon e do
+    # Olist (`short_label`, SHORT_TITLE = 34): cabe na coluna e ainda deixa
+    # reconhecer o livro.
+    FAIR_SHORT_TITLE = 34
+
+    @api.depends_context('fair_short_title')
+    def _compute_display_name(self):
+        """O RÓTULO CURTO nas vendas da feira (25/11/2026): "ISBN · título…".
+
+        Na planilha de vendas por dia e livro o nome chegava como "[ISBN]
+        Título: subtítulo (autor; tradutor; organizador...)", e as linhas
+        ficavam ilegíveis. Com a chave `fair_short_title` no contexto -- que
+        só a ação das vendas da feira põe --, o livro aparece como nas
+        planilhas da Amazon e do Olist: ISBN na frente e o nome cortado com
+        reticências. O ISBN não é enfeite: dois títulos da mesma coleção
+        começam igual e, cortados no mesmo ponto, virariam o mesmo rótulo.
+        Fora dessa tela, nada muda.
+
+        Sem campo novo, de propósito: a feira está na rua e o clone do Mac é
+        um só; um reinício do prod com este código não pode quebrar nada.
+        """
+        super()._compute_display_name()
+        if not self.env.context.get('fair_short_title'):
+            return
+        for produto in self:
+            nome = produto.name or ''
+            if len(nome) > self.FAIR_SHORT_TITLE:
+                nome = nome[:self.FAIR_SHORT_TITLE - 1].rstrip() + '…'
+            produto.display_name = '%s · %s' % (
+                produto.default_code or '—', nome)

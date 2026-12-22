@@ -1,0 +1,191 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_metabrasil_shortage_olist
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 11:05+0000\n"
+"PO-Revision-Date: 2026-12-17 11:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_metabrasil_shortage_olist
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage_olist/models/olist_order.py:0
+msgid "%(qty)s × %(titulo)s (direto da gráfica)"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage_olist/models/olist_order.py:0
+msgid "%(so)s cancelada: %(itens)s não serão enviados."
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:mail.template,body_html:liber_metabrasil_shortage_olist.mail_template_sac_dropship
+msgid ""
+"<div>\n"
+"    <p>Olá<t t-if=\"object.cliente_nome\">, <t t-out=\"object.cliente_nome.split()[0].title()\"/></t>!</p>\n"
+"    <p>Para que você não espere pelo livro que faltou no nosso estoque, seu\n"
+"       pedido nº <strong t-out=\"object.numero or ''\"/> vai em <strong>dois pacotes</strong>.</p>\n"
+"    <p>O <strong>primeiro</strong> sai do nosso depósito<t t-if=\"object.codigo_rastreamento\">, com o código de rastreio\n"
+"       <strong t-out=\"object.codigo_rastreamento\"/><t t-if=\"object.transportadora\"> (<t t-out=\"object.transportadora\"/>)</t></t>.</p>\n"
+"    <t t-if=\"object.sac_itens_pendentes\">\n"
+"        <p>O <strong>segundo</strong> sai direto da gráfica que imprime nossos livros, com outro\n"
+"           remetente e outro código de rastreio:</p>\n"
+"        <ul>\n"
+"            <t t-foreach=\"object.sac_itens_pendentes.splitlines()\" t-as=\"item\">\n"
+"                <li t-out=\"item\">\n"
+"            </li></t>\n"
+"        </ul>\n"
+"    </t>\n"
+"    <p t-if=\"object.dropship_rastreio_codigo or object.dropship_rastreio_url\">O segundo pacote tem\n"
+"       o código de rastreio <strong t-out=\"object.dropship_rastreio_codigo or ''\"/><t t-if=\"object.dropship_rastreio_url\">,\n"
+"       que você acompanha por aqui: <a t-att-href=\"object.dropship_rastreio_url\" t-out=\"object.dropship_rastreio_url\"/></t>.</p>\n"
+"    <p t-else=\"\">A previsão para o segundo pacote é\n"
+"       <strong><t t-out=\"object.sac_previsao_texto\"/></strong><t t-if=\"object.sac_previsao_efetiva_data\"> — até\n"
+"       <strong t-out=\"format_date(object.sac_previsao_efetiva_data)\"/></t>; mandamos o código de rastreio assim que ele sair.</p>\n"
+"    <p>Não há nenhum custo a mais para você. Qualquer dúvida, é só responder este e-mail.</p>\n"
+"    <p>Um abraço,<br/>\n"
+"       <t t-out=\"object.company_id.name or ''\"/> — atendimento</p>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage_olist.view_olist_order_form_dropship
+msgid ""
+"<i class=\"fa fa-truck\"/> Parte deste pedido segue em dropship (Meta "
+"Brasil), em outro pacote, com outro remetente e outro rastreio."
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,help:liber_metabrasil_shortage_olist.field_olist_order__dropship_resumo
+msgid "Cada SO anexa: o que vai pela gráfica e onde está."
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage_olist.view_olist_order_search_dropship
+msgid "Com dropship"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__dropship_rastreio_codigo
+msgid "Código de rastreio do dropship"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__display_name
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__dropship_resumo
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil_shortage_olist.view_olist_order_form_dropship
+msgid "Dropship"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model,name:liber_metabrasil_shortage_olist.model_olist_order
+msgid "Espelho de pedido do Olist"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__dropship_frete_absorvido
+msgid "Frete absorvido"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__id
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__dropship_rastreio_url
+msgid "Link de rastreio do dropship"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,help:liber_metabrasil_shortage_olist.field_olist_order__dropship_rastreio_codigo
+msgid ""
+"O código que a Meta informa para a segunda remessa. O primeiro pacote segue "
+"com o código do Olist."
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,help:liber_metabrasil_shortage_olist.field_olist_order__dropship_frete_absorvido
+msgid ""
+"O que a Meta cobra para levar a segunda remessa: custo nosso, o cliente não "
+"paga."
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_sale_order__shortage_olist_order_id
+msgid "Olist Order"
+msgstr "Pedido do Olist"
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,help:liber_metabrasil_shortage_olist.field_olist_order__tem_dropship
+msgid ""
+"Parte deste pedido segue em dropship (Meta Brasil), em outro pacote e com "
+"outro rastreio."
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__dropship_prazo_dias
+msgid "Prazo da gráfica (dias)"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:mail.template,name:liber_metabrasil_shortage_olist.mail_template_sac_dropship
+msgid "SAC: segunda remessa direto da gráfica (dropship)"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model,name:liber_metabrasil_shortage_olist.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:mail.template,subject:liber_metabrasil_shortage_olist.mail_template_sac_dropship
+msgid "Seu pedido {{ object.numero or '' }} vai em dois pacotes"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,field_description:liber_metabrasil_shortage_olist.field_olist_order__tem_dropship
+msgid "Tem dropship"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#: model:ir.model.fields,help:liber_metabrasil_shortage_olist.field_sale_order__shortage_olist_order_id
+msgid ""
+"The Olist order this attached order serves: the one the original sale came "
+"from."
+msgstr "O pedido do Olist que esta SO anexa atende: o mesmo de onde veio a venda original."
+
+#. module: liber_metabrasil_shortage_olist
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage_olist/models/olist_order.py:0
+msgid "a enviar"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage_olist/models/olist_order.py:0
+msgid "aguarda o comercial confirmar"
+msgstr ""
+
+#. module: liber_metabrasil_shortage_olist
+#. odoo-python
+#: code:addons/liber_metabrasil_shortage_olist/models/olist_order.py:0
+msgid "na gráfica: %s"
+msgstr ""

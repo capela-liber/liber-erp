@@ -12,11 +12,22 @@
                             class="btn-primary" groups="liber_fairs.group_fair_planner"
                             invisible="state not in ('planned', 'shipped')"
                             help="Sends what is planned and has not gone yet. Raise a planned quantity and click again to send a replenishment."/>
+                    <!-- FECHAMENTO, e vermelho (29/11/2026). Chamava-se
+                         Retorno e tinha a cara dos vizinhos; foi apertado no
+                         penúltimo dia da Feira da USP. São dois botões com o
+                         mesmo rótulo: a partir do dia SEGUINTE ao encerramento
+                         fecha direto; até o fim do último dia abre a janela
+                         que pede o motivo. -->
                     <button name="action_return" type="object"
-                            string="Return"
-                            invisible="state != 'shipped' or return_pending"
+                            string="Closing" class="btn-danger"
+                            invisible="state != 'shipped' or return_pending or closing_is_early"
                             help="Sends back what is on the table. The warehouse checks what actually arrives, in Receipts."/>
+                    <button name="action_ask_early_closing" type="object"
+                            string="Closing" class="btn-danger"
+                            invisible="state != 'shipped' or return_pending or not closing_is_early"
+                            help="The last day of the fair is not over: closing now asks for a confirmation and a reason."/>
                     <field name="return_pending" invisible="1"/>
+                    <field name="closing_is_early" invisible="1"/>
                     <button name="action_draft" type="object" string="Back to Draft"
                             invisible="state in ('draft', 'returned', 'settled', 'closed')" groups="liber_fairs.group_fair_planner"/>
                     <field name="is_fair_planner" invisible="1"/>
@@ -30,10 +41,21 @@
                             <field name="picking_count" widget="statinfo"
                                    string="Transfers"/>
                         </button>
+                        <!-- Recebimentos e Perdas moram aqui desde 27/11/2026:
+                             o número é o que ESPERA alguém (chegada a
+                             conferir, perda a explicar). Visíveis desde o
+                             planejamento, mesmo com zero: botão que aparece e
+                             some faz duvidar que exista. -->
+                        <button name="action_view_receipts" type="object"
+                                class="oe_stat_button" icon="fa-check-square-o"
+                                invisible="state == 'draft'">
+                            <field name="receipt_to_check_count" widget="statinfo"
+                                   string="Receipts"/>
+                        </button>
                         <button name="action_view_losses" type="object"
                                 class="oe_stat_button" icon="fa-exclamation-triangle"
-                                invisible="loss_count == 0">
-                            <field name="loss_count" widget="statinfo"
+                                invisible="state == 'draft'">
+                            <field name="loss_to_explain_count" widget="statinfo"
                                    string="Losses"/>
                         </button>
                         <button name="action_view_days" type="object"

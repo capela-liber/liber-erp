@@ -19,6 +19,13 @@ class ResCompany(models.Model):
         "Royalties accrued on these companies' sales are charged back to "
         "them through the intercompany royalty invoice.",
     )
+    contract_interco_charge_from = fields.Date(
+        string="Charge Sales From",
+        help="Only royalties on sales dated on or after this day are charged "
+        "to the selling companies. Older cross-company accruals still count "
+        "for the author, they are just never invoiced to the seller. Empty = "
+        "every accrual not charged yet, however old.",
+    )
     contract_interco_product_id = fields.Many2one(
         "product.product",
         string="Intercompany Royalties Product",
@@ -64,6 +71,23 @@ class ResCompany(models.Model):
         help="Expense account of the mirrored intercompany vendor bill "
         "lines. Leave empty to use the product's default expense account.",
     )
+
+    def _edlab_interco_chargeable_domain(self, source):
+        """Extra domain on account.analytic.line selecting the accruals of
+        ``source``'s sales this (contract-holding) company may CHARGE.
+
+        Two limits the charge used to ignore: a company that is not among the
+        configured source companies is never charged (its sales may sit on the
+        accounts from before the module, when every company's invoices were
+        swept), and nothing dated before "Charge Sales From" is charged (the
+        history before the charge existed was settled some other way)."""
+        self.ensure_one()
+        company = self.sudo()
+        if source not in company.contract_interco_source_company_ids:
+            return [("id", "=", False)]
+        if company.contract_interco_charge_from:
+            return [("date", ">=", company.contract_interco_charge_from)]
+        return []
 
     def _contract_interco_product(self):
         """The product carried by the intercompany royalty invoice lines.

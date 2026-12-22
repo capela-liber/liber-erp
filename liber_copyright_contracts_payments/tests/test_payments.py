@@ -140,3 +140,31 @@ class TestRoyaltyPayments(TransactionCase):
         self.assertFalse(
             self.lines.filtered(lambda l: l.last_payment_date),
             "a DRAFT bill must never settle royalties")
+
+    def test_paying_the_bill_from_the_wizard_settles_the_royalties(self):
+        """Production, 2026-12-04: registering the payment of a royalty bill
+        without payment terms died with "'bool' object does not support item
+        assignment" in _compute_needed_terms. The settlement ran INSIDE the
+        recompute of the bill's amounts and blew its cache away. Paying must
+        work, and the settlement must still happen -- at commit time.
+
+        This small fixture does NOT reproduce the crash by itself (it needed
+        the production bill: 18 royalty lines with analytic accounts, cold
+        cache); it guards the other half -- that moving the settlement to the
+        precommit did not stop it from happening."""
+        self._sell_and_book(self.book_a, 10, 10.0)
+        self.contract.action_generate_royalty_bills()
+        bill = self._bills()
+        bill.invoice_payment_term_id = False
+        bill.invoice_date = fields.Date.today()
+        bill.action_post()
+
+        self.env["account.payment.register"].with_context(
+            active_model="account.move", active_ids=bill.ids,
+        ).create({})._create_payments()
+
+        self.assertIn(bill.payment_state, ("paid", "in_payment"))
+        self.env.cr.flush()   # what the commit runs: the precommit settles
+        line_a = self.lines.filtered(lambda l: l.product_id == self.book_a)
+        self.assertEqual(line_a.last_payment_date, fields.Date.today(),
+                         "a paid royalty bill must stamp the payment date")

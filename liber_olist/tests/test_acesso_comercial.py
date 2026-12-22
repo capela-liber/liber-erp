@@ -136,7 +136,7 @@ class TestAcessoComercial(TransactionCase):
                          "buscar a nota mexeu nos itens do pedido")
 
     def test_reading_the_detail_again_needs_to_delete_the_old_lines(self):
-        """O clique da Vivi, 16/09/2026 às 20:43 no prod — três vezes seguidas.
+        """O clique do comercial que dava erro — três vezes seguidas.
 
         `_sincroniza_linhas` faz `line_ids.unlink()` antes de regravar: o
         espelho reflete, não acumula. Reler é então um ato de APAGAR, e sem o

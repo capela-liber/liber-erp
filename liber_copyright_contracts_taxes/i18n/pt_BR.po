@@ -529,3 +529,37 @@ msgstr "Dia de vencimento do imposto"
 #: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_taxes.res_config_settings_view_form_taxes
 msgid "of the following month"
 msgstr "do mês seguinte"
+
+#. module: liber_copyright_contracts_taxes
+#: model:ir.model.fields,field_description:liber_copyright_contracts_taxes.field_res_company__contract_tax_product_id
+#: model:ir.model.fields,field_description:liber_copyright_contracts_taxes.field_res_config_settings__contract_tax_product_id
+msgid "IRRF Product"
+msgstr "Produto do IRRF"
+
+#. module: liber_copyright_contracts_taxes
+#: model:ir.model.fields,help:liber_copyright_contracts_taxes.field_res_company__contract_tax_product_id
+#: model:ir.model.fields,help:liber_copyright_contracts_taxes.field_res_config_settings__contract_tax_product_id
+msgid ""
+"Product set on every IRRF line: the withholding line of the author's bill "
+"and the government bill lines. Only labels the line (reports, budgets); the "
+"account stays the IRRF liability account above. Empty = lines without "
+"product."
+msgstr ""
+"Produto em toda linha de IRRF: a linha de retenção da conta do autor e as "
+"linhas da guia do governo. Só rotula a linha (relatórios, orçamentos); a "
+"conta continua sendo a conta de passivo de IRRF acima. Vazio = linhas sem "
+"produto."
+
+#. module: liber_copyright_contracts_taxes
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_taxes.res_config_settings_view_form_taxes
+msgid "IRRF product"
+msgstr "Produto do IRRF"
+
+#. module: liber_copyright_contracts_taxes
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_taxes.res_config_settings_view_form_taxes
+msgid ""
+"Product shown on the IRRF lines (author's bill and tax bill). The account "
+"above still rules the entry."
+msgstr ""
+"Produto exibido nas linhas de IRRF (conta do autor e guia de imposto). A "
+"conta acima continua definindo o lançamento."

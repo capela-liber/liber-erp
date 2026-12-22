@@ -1,0 +1,75 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_olist_monitor.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">Acompanhamento dos pedidos do Olist</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">Onde cada pedido do marketplace está — pelas provas que o Liber tem, não pela
+      situação que o Olist informa — e quais passaram do prazo. A fila do atendimento ordenada pela
+      urgência de quem comprou.</p>
+
+      <h2 id="por-que" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Por que não usar a situação do Olist?</h2>
+      <p style="margin:0 0 12px;">Porque ela não prova se o pacote saiu: o Olist deixa em "Aprovado" pedidos já faturados e
+      com rastreio. O acompanhamento classifica cada pedido pela <strong style="color:#251d2b;">evidência</strong>: a nota
+      emitida, a saída validada no depósito, a confirmação de entrega. Da situação do Olist só se
+      aproveitam "Em aberto", "Cancelado", "Entregue" e "Não entregue".</p>
+
+      <h2 id="etapas" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">As etapas</h2>
+      <div class="tablewrap" style="overflow-x:auto;margin:0 0 16px;"><table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Etapa</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">O que significa</th></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Aguardando pagamento</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">"Em aberto" no Olist, sem nota.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Pago, sem nota</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Pagou e a nota ainda não foi emitida.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Com nota, sem baixa</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">A nota saiu, mas a saída do depósito não foi validada.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Saiu parcial (backorder)</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Parte foi despachada; o resto espera numa backorder.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Saiu, sem confirmação</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">A saída foi validada e o Olist não marcou Entregue.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Não entregue</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">O pacote voltou ou se perdeu.</td></tr>
+      </table></div>
+
+      <h2 id="gravidade" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">A gravidade, e a cor</h2>
+      <p style="margin:0 0 12px;">Em <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Olist<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>SAC<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Acompanhamento</span>, os pedidos em andamento vêm
+      agrupados por gravidade e, dentro dela, por etapa. Cada linha diz há quantos dias o cliente
+      espera (contados da compra) e por quê.</p>
+      <figure class="shot" style="margin:20px 0 24px;">
+        <img src="img/doc-liber_olist_monitor-lista.png" alt="Lista do Acompanhamento agrupada por gravidade, com os botões de lista, quadro, pivô e gráfico" style="max-width:100%;display:block;margin:0 auto;border-radius:12px;border:1px solid #e5dbee;">
+        <figcaption style="font-size:13px;color:#5d5266;margin-top:10px;text-align:center;">Lista, quadro, pivô e gráfico: as quatro visões do mesmo acompanhamento.</figcaption>
+      </figure>
+      <div class="tablewrap" style="overflow-x:auto;margin:0 0 16px;"><table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Gravidade</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Cor</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Quando</th></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Crítico</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Vermelho</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Não entregue, ou pago há muitos dias sem o pacote sair.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Alerta</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Laranja</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Passou do prazo da etapa, ou é pedido especial ainda na casa.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">No prazo</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Verde</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Em andamento, dentro do prazo.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Aguardando o cliente</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Azul</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Ainda não pagou.</td></tr>
+        <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Fechado, sem confirmação</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Sem cor</td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Saiu da casa; falta o Olist confirmar.</td></tr>
+      </table></div>
+      <p style="margin:0 0 12px;">A mesma cor pinta o cartão no <strong style="color:#251d2b;">quadro</strong> (a visão kanban). As colunas do
+      quadro são da equipe — criadas no próprio quadro ou em
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Olist<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Configurações<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Colunas do quadro</span> — e arrastar
+      um cartão não muda etapa nem gravidade. Como usar no atendimento está no manual do
+      <a href="/liber_site/static/docs/liber_olist_sac.html" target="_blank" rel="noopener" style="color:#6e2f91;">SAC do Olist</a>.</p>
+      <figure class="shot" style="margin:20px 0 24px;">
+        <img src="img/doc-liber_olist_sac-quadro.png" alt="Quadro do acompanhamento com cartões coloridos pela gravidade" style="max-width:100%;display:block;margin:0 auto;border-radius:12px;border:1px solid #e5dbee;">
+        <figcaption style="font-size:13px;color:#5d5266;margin-top:10px;text-align:center;">O quadro: as colunas são da equipe, a cor é a gravidade.</figcaption>
+      </figure>
+
+      <h2 id="prazos" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Os prazos moram na conta</h2>
+      <p style="margin:0 0 12px;">Cada empresa tem o seu ritmo, e os prazos ficam na ficha da conta Olist, na seção
+      <span class="field" style="font-weight:600;color:#251d2b;">Acompanhamento dos pedidos</span>: dias para emitir a nota, dias úteis para
+      validar a saída, dias para o Olist confirmar a entrega, a espera que vira Crítico e o valor a
+      partir do qual o pedido é <strong style="color:#251d2b;">especial</strong> (vem primeiro, com a estrela). A
+      <strong style="color:#251d2b;">backorder</strong> do pedido que saiu em parte tem prazos próprios: um para virar
+      Alerta e outro para virar Crítico (zero desliga). Um
+      agendamento diário refaz a contagem dos dias, e relê no Olist a entrega dos pedidos que saíram
+      e ainda não têm data.</p>
+
+      <h2 id="baixa" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">A baixa manual</h2>
+      <p style="margin:0 0 12px;">Nem tudo o que a regra deixa na fila é trabalho — o carrinho "Em aberto" de dois meses atrás
+      não vai sair dali sozinho. Marque os pedidos e use <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Ações<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Dar
+      baixa</span>: eles saem da fila sem serem arquivados. Se o Olist mudar a situação de um
+      deles depois, a baixa cai sozinha e o pedido volta. Para desfazer à mão,
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Ações<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Reabrir</span>.</p>
+
+      <h2 id="nao-fazer" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">O que não fazer</h2>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Não arquive pedido para tirá-lo da fila.</strong> Arquivar o esconde de todas as
+            telas do Olist; a baixa só o tira daqui.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Não confie na situação "Aprovado".</strong> É a etapa, e não a situação, que diz
+            se o pacote saiu.</li>
+      </ul><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_olist_monitor.html" target="_blank" rel="noopener" style="color:#6e2f91;">Acompanhamento dos pedidos do Olist</a>.</p></div>

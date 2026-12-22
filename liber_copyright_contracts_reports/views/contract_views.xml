@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The advance as paid in the beneficiary's currency, next to the
+         advance in reais: what a statement in that currency shows. -->
+    <record id="view_edlab_contract_form_advance_paid" model="ir.ui.view">
+        <field name="name">edlab.contract.form.advance.paid</field>
+        <field name="model">edlab.contract</field>
+        <field name="inherit_id" ref="liber_copyright_contracts.view_edlab_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='royalty_line_ids']/form//field[@name='non_recoupable_advance']" position="after">
+                <label for="edlab_advance_paid_amount"/>
+                <div class="o_row">
+                    <field name="edlab_advance_paid_amount"/>
+                    <field name="edlab_advance_paid_currency_id" options="{'no_create': True}"
+                           placeholder="EUR, USD..."/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='royalty_line_ids']/list/field[@name='non_recoupable_advance']" position="after">
+                <field name="edlab_advance_paid_amount" optional="hide"/>
+                <field name="edlab_advance_paid_currency_id" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

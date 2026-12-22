@@ -21,6 +21,9 @@ class TestCaixaDaFeira(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions read English messages: do not inherit the language
+        # of whoever runs the suite.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = configurar_caixas_de_feira(cls.env, cls.env.company)
         cls.warehouse = cls.env['stock.warehouse'].search(
             [('company_id', '=', cls.company.id)], limit=1)
@@ -311,7 +314,7 @@ class TestCaixaDaFeira(TransactionCase):
         dia.line_ids.qty_counted = dia.line_ids.qty_expected
         dia.action_close()
 
-        fair.action_return()
+        fair.with_context(fair_early_closing=True).action_return()
 
         self.assertEqual(sessao.state, 'closed',
                          "O caixa fecha no retorno: sessão aberta ainda "
@@ -335,7 +338,7 @@ class TestCaixaDaFeira(TransactionCase):
                 'product_id': self.livro.id, 'qty': 1, 'price_unit': 40.0,
                 'price_subtotal': 40.0, 'price_subtotal_incl': 40.0})]})
         with self.assertRaises(UserError):
-            fair.action_return()
+            fair.with_context(fair_early_closing=True).action_return()
 
     # --- quantos caixas ---------------------------------------------------
     def test_one_register_per_operator(self):
@@ -385,7 +388,7 @@ class TestCaixaDaFeira(TransactionCase):
         dia.action_fill()
         dia.line_ids.qty_counted = 10
         dia.action_close()
-        self._despachar_de_volta(fair.action_return())
+        self._despachar_de_volta(fair.with_context(fair_early_closing=True).action_return())
         self.assertFalse(config.active,
                          "Caixa de feira que voltou não fica na tela de quem "
                          "opera PDV todo dia")

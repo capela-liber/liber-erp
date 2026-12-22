@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <!-- No print-quote button here on purpose: freight goes through
                  Odoo's own 'Add shipping', which now lists every transporter
-                 Metabrasil quoted. One button, one truth. -->
+                 Meta Brasil quoted. One button, one truth. -->
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_metabrasil_purchase_orders"
                         type="object" class="oe_stat_button" icon="fa-print"
@@ -17,6 +17,16 @@
                     <field name="metabrasil_purchase_order_count"
                            widget="statinfo" string="Print Orders"/>
                 </button>
+            </xpath>
+            <!-- O Comercial/Gerente confirma a impressão dropship daqui, sem o
+                 app Compras (18/12/2026). -->
+            <xpath expr="//header" position="inside">
+                <field name="metabrasil_dropship_to_confirm" invisible="1"/>
+                <button name="action_metabrasil_confirm_dropship" type="object"
+                        string="Confirm Dropship Print" class="btn-primary"
+                        invisible="not metabrasil_dropship_to_confirm"
+                        groups="liber_metabrasil.group_metabrasil_print_dropship"
+                        confirm="This sends the print order to Meta Brasil, to be printed and shipped straight to the customer. Continue?"/>
             </xpath>
             <xpath expr="//sheet" position="inside">
                 <field name="is_metabrasil" invisible="1"/>
@@ -36,7 +46,7 @@
                 </div>
             </xpath>
             <xpath expr="//page[@name='other_information']" position="inside">
-                <group string="Metabrasil Freight" name="metabrasil_freight"
+                <group string="Meta Brasil Freight" name="metabrasil_freight"
                        invisible="not metabrasil_carrier_name">
                     <group>
                         <field name="metabrasil_carrier_name"/>

@@ -7,25 +7,18 @@
          grupo dela, um a um. Somar grupo é ABRIR para mais gente, nunca
          fechar: quem já via continua vendo. -->
 
-    <!-- A raiz, para as duas: sem ela não existe porta de entrada.
-         A operadora sozinha na praça precisa chegar aos Recebimentos, que
-         não têm grupo próprio e seguem a raiz. -->
+    <!-- A raiz, para as duas: sem ela não existe porta de entrada. -->
     <record id="liber_fairs.menu_fairs_root" model="ir.ui.menu">
         <field name="group_ids" eval="[(4, ref('group_fair_cashier'))]"/>
     </record>
 
-    <!-- O gerente de campo: o evento dele, o calendário, o fechamento do dia
-         e as perdas. NÃO os modelos de grade, que são do planejamento. -->
+    <!-- O gerente de campo: o evento dele e o calendário. O fechamento do
+         dia, as perdas e os recebimentos ele abre pela ficha do evento
+         (27/11/2026). NÃO os modelos de grade, que são do planejamento. -->
     <record id="liber_fairs.menu_fairs_fairs" model="ir.ui.menu">
         <field name="group_ids" eval="[(4, ref('group_fair_field'))]"/>
     </record>
     <record id="liber_fairs.menu_fairs_calendar" model="ir.ui.menu">
-        <field name="group_ids" eval="[(4, ref('group_fair_field'))]"/>
-    </record>
-    <record id="liber_fairs.menu_fairs_days" model="ir.ui.menu">
-        <field name="group_ids" eval="[(4, ref('group_fair_field'))]"/>
-    </record>
-    <record id="liber_fairs.menu_fairs_losses" model="ir.ui.menu">
         <field name="group_ids" eval="[(4, ref('group_fair_field'))]"/>
     </record>
 </odoo>

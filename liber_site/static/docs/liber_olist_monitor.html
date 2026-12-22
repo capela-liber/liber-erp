@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão -- e o índice monta a lista a partir dele. Foi
+   assim que a emissão de NF-e e o manual da Amazon ficaram invisíveis: o
+   catálogo em cache era anterior aos dois. A rota /liber/docs/ serve o mesmo
+   arquivo sem cache e com ?v=<mtime> nos assets. Quem chegar pelo caminho
+   antigo (favorito, link velho, resultado de busca) vai para lá antes de a
+   página montar qualquer coisa. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acompanhamento dos pedidos do Olist — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Canais de venda<span class="sep">›</span>Acompanhamento dos pedidos do Olist</div>
+      <h1>Acompanhamento dos pedidos do Olist</h1>
+      <p class="lead">Onde cada pedido do marketplace está — pelas provas que o Liber tem, não pela
+      situação que o Olist informa — e quais passaram do prazo. A fila do atendimento ordenada pela
+      urgência de quem comprou.</p>
+
+      <h2 id="por-que">Por que não usar a situação do Olist?</h2>
+      <p>Porque ela não prova se o pacote saiu: o Olist deixa em "Aprovado" pedidos já faturados e
+      com rastreio. O acompanhamento classifica cada pedido pela <strong>evidência</strong>: a nota
+      emitida, a saída validada no depósito, a confirmação de entrega. Da situação do Olist só se
+      aproveitam "Em aberto", "Cancelado", "Entregue" e "Não entregue".</p>
+
+      <h2 id="etapas">As etapas</h2>
+      <div class="tablewrap"><table>
+        <tr><th>Etapa</th><th>O que significa</th></tr>
+        <tr><td><span class="field">Aguardando pagamento</span></td><td>"Em aberto" no Olist, sem nota.</td></tr>
+        <tr><td><span class="field">Pago, sem nota</span></td><td>Pagou e a nota ainda não foi emitida.</td></tr>
+        <tr><td><span class="field">Com nota, sem baixa</span></td><td>A nota saiu, mas a saída do depósito não foi validada.</td></tr>
+        <tr><td><span class="field">Saiu parcial (backorder)</span></td><td>Parte foi despachada; o resto espera numa backorder.</td></tr>
+        <tr><td><span class="field">Saiu, sem confirmação</span></td><td>A saída foi validada e o Olist não marcou Entregue.</td></tr>
+        <tr><td><span class="field">Não entregue</span></td><td>O pacote voltou ou se perdeu.</td></tr>
+      </table></div>
+
+      <h2 id="gravidade">A gravidade, e a cor</h2>
+      <p>Em <span class="menupath">Olist<i>‣</i>SAC<i>‣</i>Acompanhamento</span>, os pedidos em andamento vêm
+      agrupados por gravidade e, dentro dela, por etapa. Cada linha diz há quantos dias o cliente
+      espera (contados da compra) e por quê.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_monitor-lista.png"
+             alt="Lista do Acompanhamento agrupada por gravidade, com os botões de lista, quadro, pivô e gráfico">
+        <figcaption>Lista, quadro, pivô e gráfico: as quatro visões do mesmo acompanhamento.</figcaption>
+      </figure>
+      <div class="tablewrap"><table>
+        <tr><th>Gravidade</th><th>Cor</th><th>Quando</th></tr>
+        <tr><td><span class="field">Crítico</span></td><td>Vermelho</td><td>Não entregue, ou pago há muitos dias sem o pacote sair.</td></tr>
+        <tr><td><span class="field">Alerta</span></td><td>Laranja</td><td>Passou do prazo da etapa, ou é pedido especial ainda na casa.</td></tr>
+        <tr><td><span class="field">No prazo</span></td><td>Verde</td><td>Em andamento, dentro do prazo.</td></tr>
+        <tr><td><span class="field">Aguardando o cliente</span></td><td>Azul</td><td>Ainda não pagou.</td></tr>
+        <tr><td><span class="field">Fechado, sem confirmação</span></td><td>Sem cor</td><td>Saiu da casa; falta o Olist confirmar.</td></tr>
+      </table></div>
+      <p>A mesma cor pinta o cartão no <strong>quadro</strong> (a visão kanban). As colunas do
+      quadro são da equipe — criadas no próprio quadro ou em
+      <span class="menupath">Olist<i>‣</i>Configurações<i>‣</i>Colunas do quadro</span> — e arrastar
+      um cartão não muda etapa nem gravidade. Como usar no atendimento está no manual do
+      <a href="liber_olist_sac.html">SAC do Olist</a>.</p>
+      <figure class="shot">
+        <img src="img/doc-liber_olist_sac-quadro.png"
+             alt="Quadro do acompanhamento com cartões coloridos pela gravidade">
+        <figcaption>O quadro: as colunas são da equipe, a cor é a gravidade.</figcaption>
+      </figure>
+
+      <h2 id="prazos">Os prazos moram na conta</h2>
+      <p>Cada empresa tem o seu ritmo, e os prazos ficam na ficha da conta Olist, na seção
+      <span class="field">Acompanhamento dos pedidos</span>: dias para emitir a nota, dias úteis para
+      validar a saída, dias para o Olist confirmar a entrega, a espera que vira Crítico e o valor a
+      partir do qual o pedido é <strong>especial</strong> (vem primeiro, com a estrela). A
+      <strong>backorder</strong> do pedido que saiu em parte tem prazos próprios: um para virar
+      Alerta e outro para virar Crítico (zero desliga). Um
+      agendamento diário refaz a contagem dos dias, e relê no Olist a entrega dos pedidos que saíram
+      e ainda não têm data.</p>
+
+      <h2 id="baixa">A baixa manual</h2>
+      <p>Nem tudo o que a regra deixa na fila é trabalho — o carrinho "Em aberto" de dois meses atrás
+      não vai sair dali sozinho. Marque os pedidos e use <span class="menupath">Ações<i>‣</i>Dar
+      baixa</span>: eles saem da fila sem serem arquivados. Se o Olist mudar a situação de um
+      deles depois, a baixa cai sozinha e o pedido volta. Para desfazer à mão,
+      <span class="menupath">Ações<i>‣</i>Reabrir</span>.</p>
+
+      <h2 id="nao-fazer">O que não fazer</h2>
+      <ul>
+        <li><strong>Não arquive pedido para tirá-lo da fila.</strong> Arquivar o esconde de todas as
+            telas do Olist; a baixa só o tira daqui.</li>
+        <li><strong>Não confie na situação "Aprovado".</strong> É a etapa, e não a situação, que diz
+            se o pacote saiu.</li>
+      </ul>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

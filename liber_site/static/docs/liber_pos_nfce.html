@@ -57,6 +57,14 @@
         <p>A NFC-e em feira vale <b>dentro do estado</b>. Fora de São Paulo a regra é do estado da feira, e há estados (Santa Catarina, por exemplo) em que o documento da venda fora do estabelecimento é a <abbr class="sigla" title="Nota Fiscal eletrônica: o documento fiscal da venda ou da remessa, autorizado pela SEFAZ.">NF-e</abbr> 55, não o cupom. Nesses eventos, deixe <span class="field">Emite NFC-e</span> desligado.</p>
       </div>
 
+      <h2 id="feiras">Nas feiras</h2>
+      <p>O caixa de feira nasce da ficha da feira, na véspera, e ninguém deveria ter de lembrar de ligar o cupom em cada um. Em <span class="menupath">Inventário<i>‣</i>Configuração<i>‣</i>Definições</span>, no bloco dos caixas de feira, marque <b>Caixa de feira emite NFC-e</b>: todo caixa novo já nasce emitindo.</p>
+      <ul>
+        <li><b>Operação da NFC-e nas feiras</b> escolhe a operação fiscal desses caixas. Vazia, vale a de venda fora do estabelecimento (CFOP 5104).</li>
+        <li><b>Cada feira pode desligar</b> na própria ficha, porque em outro estado a regra pode ser outra. A mudança alcança os caixas já abertos daquela feira.</li>
+      </ul>
+      <p>O cupom autorizado entra no <a href="liber_nfe_xml.html">painel de notas</a> ao lado das NF-e, com o canal de vendas do caixa. Só conta o cupom de produção, e o cancelado aparece como cancelado.</p>
+
       <h2 id="sem-internet">Sem internet</h2>
       <p>O que acontece depende de <b>onde</b> a internet falta:</p>
       <div class="tablewrap"><table>

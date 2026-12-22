@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_currency_tree_ptax" model="ir.ui.view">
+        <field name="name">res.currency.list.ptax</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="action_ptax_update" type="object"
+                            string="Fetch PTAX" display="always"
+                            class="o_ptax_fetch"
+                            groups="account.group_account_manager"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1155,3 +1155,77 @@ msgstr "resumo"
 #: code:addons/liber_copyright_contracts_reports/models/res_partner.py:0
 msgid "variable"
 msgstr "variável"
+
+#. module: liber_copyright_contracts_reports
+#: model:ir.model.fields,field_description:liber_copyright_contracts_reports.field_res_company__edlab_statement_email
+#: model:ir.model.fields,field_description:liber_copyright_contracts_reports.field_res_config_settings__edlab_statement_email
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_reports.res_config_settings_view_form_envelope
+msgid "Statement e-mail"
+msgstr "E-mail da prestação de contas"
+
+#. module: liber_copyright_contracts_reports
+#: model:ir.model.fields,help:liber_copyright_contracts_reports.field_res_company__edlab_statement_email
+#: model:ir.model.fields,help:liber_copyright_contracts_reports.field_res_config_settings__edlab_statement_email
+msgid ""
+"E-mail printed in the footer of the royalty statement, where authors write "
+"about their royalties (e.g. direitos@). Empty: the company's e-mail."
+msgstr ""
+"E-mail impresso no rodapé da prestação de contas, para onde os autores "
+"escrevem sobre direitos (ex.: direitos@). Vazio: o e-mail da empresa."
+
+#. module: liber_copyright_contracts_reports
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_reports.res_config_settings_view_form_envelope
+msgid ""
+"Printed in the statement's footer, with the phone, the site and the CNPJ. "
+"Empty: the company's e-mail."
+msgstr ""
+"Sai no rodapé da prestação de contas, com o telefone, o site e o CNPJ. "
+"Vazio: o e-mail da empresa."
+
+#. module: liber_copyright_contracts_reports
+#. odoo-python
+#: code:addons/liber_copyright_contracts_reports/models/res_company.py:0
+msgid "Tax ID"
+msgstr "CNPJ/CPF"
+
+#. module: liber_copyright_contracts_reports
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_reports.report_royalty_statement_document
+msgid "<em>Advance still to recover</em>"
+msgstr "<em>Adiantamento ainda a recuperar</em>"
+
+#. module: liber_copyright_contracts_reports
+#: model:ir.model.fields,field_description:liber_copyright_contracts_reports.field_edlab_contract_royalty_line__edlab_advance_paid_amount
+msgid "Advance Paid (Currency)"
+msgstr "Adiantamento pago (moeda)"
+
+#. module: liber_copyright_contracts_reports
+#: model:ir.model.fields,field_description:liber_copyright_contracts_reports.field_edlab_contract_royalty_line__edlab_advance_paid_currency_id
+msgid "Advance Paid In"
+msgstr "Moeda do adiantamento pago"
+
+#. module: liber_copyright_contracts_reports
+#. odoo-python
+#: code:addons/liber_copyright_contracts_reports/models/res_partner_statement.py:0
+msgid ""
+"Advances paid in %(target)s are shown as paid, not converted at this rate."
+msgstr "Adiantamentos pagos em %(target)s aparecem como foram pagos, sem conversão por esta taxa."
+
+#. module: liber_copyright_contracts_reports
+#: model:ir.model.fields,help:liber_copyright_contracts_reports.field_edlab_contract_royalty_line__edlab_advance_paid_currency_id
+msgid ""
+"Currency the recoupable advance was paid in, when it was not the company's."
+msgstr "Moeda em que o adiantamento descontável foi pago, quando não foi a da empresa."
+
+#. module: liber_copyright_contracts_reports
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_reports.view_edlab_contract_form_advance_paid
+msgid "EUR, USD..."
+msgstr "EUR, USD..."
+
+#. module: liber_copyright_contracts_reports
+#: model:ir.model.fields,help:liber_copyright_contracts_reports.field_edlab_contract_royalty_line__edlab_advance_paid_amount
+msgid ""
+"What the beneficiary received for the recoupable advance, in the currency it"
+" was paid in (e.g. EUR 800,00 for R$ 2.000,00). A statement in that currency"
+" shows and recovers this amount, instead of converting the reais at the rate"
+" of the day."
+msgstr "O que o favorecido recebeu pelo adiantamento descontável, na moeda em que foi pago (ex.: EUR 800,00 por R$ 2.000,00). A prestação nessa moeda mostra e recupera esse valor, em vez de converter os reais pela taxa do dia."

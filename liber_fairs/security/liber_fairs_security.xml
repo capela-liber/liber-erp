@@ -80,5 +80,15 @@
             <field name="global" eval="True"/>
             <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
         </record>
+        <!-- A perda segue a feira (27/11/2026). Sem esta regra, a lista de
+             Perdas com só uma empresa ativada trazia as perdas das outras, e ao
+             escrever o nome da feira de cada linha esbarrava na regra da
+             feira: "Erro de acesso" no primeiro clique em Perdas. -->
+        <record id="event_fair_loss_company_rule" model="ir.rule">
+            <field name="name">Fair Loss: multi-company</field>
+            <field name="model_id" ref="model_event_fair_loss"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
     </data>
 </odoo>

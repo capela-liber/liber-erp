@@ -1,0 +1,166 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_sale_cancel_alert
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 17:45+0000\n"
+"PO-Revision-Date: 2026-12-17 17:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: pt_BR\n"
+"Plural-Forms: \n"
+
+#. module: liber_sale_cancel_alert
+#. odoo-python
+#: code:addons/liber_sale_cancel_alert/models/delivery_cancel_alert.py:0
+msgid "%(delivery)s, cancelled by %(user)s on %(date)s: %(what)s"
+msgstr "%(delivery)s, cancelada por %(user)s em %(date)s: %(what)s"
+
+#. module: liber_sale_cancel_alert
+#: model_terms:ir.ui.view,arch_db:liber_sale_cancel_alert.sale_order_form_inherit_cancel_alert
+msgid ""
+"<strong><i class=\"fa fa-exclamation-triangle\"/> A delivery of this order "
+"was cancelled by hand: these books will not ship. Sales must decide (ship "
+"again, dropship or refund).</strong>"
+msgstr "<strong><i class=\"fa fa-exclamation-triangle\"/> Uma saída deste pedido foi cancelada à mão: estes livros não vão sair. O comercial precisa decidir (reenviar, dropship ou reembolso).</strong>"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,help:liber_sale_cancel_alert.field_sale_order__delivery_cancel_pending
+msgid ""
+"A delivery of this sale was cancelled by hand, and sales has not dismissed "
+"the warning yet."
+msgstr "Uma saída desta venda foi cancelada à mão e o comercial ainda não dispensou o aviso."
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__user_id
+msgid "Cancelled by"
+msgstr "Cancelado por"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__date
+msgid "Date"
+msgstr "Data"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__picking_id
+msgid "Delivery"
+msgstr "Saída"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order__delivery_cancel_alert_ids
+msgid "Delivery Cancel Alert"
+msgstr "Avisos de envio cancelado"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order__delivery_cancel_text
+msgid "Delivery Cancel Text"
+msgstr "O que não vai sair"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order__delivery_cancel_pending
+#: model_terms:ir.ui.view,arch_db:liber_sale_cancel_alert.sale_order_search_inherit_cancel_alert
+msgid "Delivery cancelled"
+msgstr "Envio cancelado"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model,name:liber_sale_cancel_alert.model_liber_delivery_cancel_alert
+msgid "Delivery cancelled by hand"
+msgstr "Envio cancelado à mão"
+
+#. module: liber_sale_cancel_alert
+#: model_terms:ir.ui.view,arch_db:liber_sale_cancel_alert.sale_order_form_inherit_cancel_alert
+msgid "Dismiss"
+msgstr "Dispensar"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__so_dismissed_uid
+msgid "Dismissed by"
+msgstr "Dispensado por"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__so_dismissed
+msgid "Dismissed by sales"
+msgstr "Dispensado pelo comercial"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__so_dismissed_date
+msgid "Dismissed on"
+msgstr "Dispensado em"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__display_name
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order__display_name
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_stock_move__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__id
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order__id
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_sale_order_line__id
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_stock_move__id
+msgid "ID"
+msgstr "ID"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__summary
+msgid "Not shipping"
+msgstr "Não vai sair"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model.fields,field_description:liber_sale_cancel_alert.field_liber_delivery_cancel_alert__sale_id
+msgid "Sale"
+msgstr "Venda"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model,name:liber_sale_cancel_alert.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venda"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model,name:liber_sale_cancel_alert.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Linha do pedido de venda"
+
+#. module: liber_sale_cancel_alert
+#: model:ir.model,name:liber_sale_cancel_alert.model_stock_move
+msgid "Stock Move"
+msgstr "Movimento de estoque"
+
+#. module: liber_sale_cancel_alert
+#. odoo-python
+#: code:addons/liber_sale_cancel_alert/models/sale_order.py:0
+msgid "Warning dismissed by %(user)s: %(what)s"
+msgstr "Aviso dispensado por %(user)s: %(what)s"

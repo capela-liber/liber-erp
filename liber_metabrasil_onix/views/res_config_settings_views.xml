@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- O SFTP da Meta Brasil em Configurações > Meta Brasil, junto da conexão
+         da API que o liber_metabrasil já mostra (Jorge, 16/12/2026). -->
+    <record id="res_config_settings_view_form_metabrasil_sftp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.metabrasil.sftp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="liber_metabrasil.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='metabrasil_behaviour']" position="after">
+                <block title="Metadata and files (SFTP)" name="metabrasil_sftp">
+                    <setting string="Send by SFTP"
+                             help="Shows the Send by SFTP button on each generated send. Off, files are downloaded and uploaded by hand.">
+                        <field name="metabrasil_sftp_enabled"/>
+                    </setting>
+                    <setting string="SFTP Access"
+                             help="The account Meta Brasil gave for metadata and PDFs. Files go to its root.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="metabrasil_sftp_host" class="col-lg-4 o_light_label"/>
+                                <field name="metabrasil_sftp_host" placeholder="sftp.example.com"/>
+                            </div>
+                            <div class="row">
+                                <label for="metabrasil_sftp_port" class="col-lg-4 o_light_label"/>
+                                <field name="metabrasil_sftp_port"/>
+                            </div>
+                            <div class="row">
+                                <label for="metabrasil_sftp_user" class="col-lg-4 o_light_label"/>
+                                <field name="metabrasil_sftp_user"/>
+                            </div>
+                            <div class="row">
+                                <label for="metabrasil_sftp_password" class="col-lg-4 o_light_label"/>
+                                <field name="metabrasil_sftp_password" password="True"/>
+                            </div>
+                            <button name="action_metabrasil_sftp_test" type="object"
+                                    string="Test SFTP" icon="oi-arrow-right"
+                                    class="btn-link px-0 mt8"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

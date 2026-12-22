@@ -8,7 +8,7 @@ list, keyed by `min_qty`. From then on the price is simply there: type 50 on a
 purchase line and Odoo resolves the 50-copy rate by itself, offline, with no
 call on the critical path.
 
-The mapping is one-to-one with Metabrasil's contract, which is why this fits
+The mapping is one-to-one with Meta Brasil's contract, which is why this fits
 so cleanly:
 
     {"tiragem": 50, "valor": 7.50}   ->   supplierinfo(min_qty=50, price=7.50)
@@ -78,6 +78,67 @@ class ProductTemplate(models.Model):
         help="When the printer was last asked about this book, answer or "
              "not. This is what the sweep orders by, so every run advances "
              "instead of re-asking about the same first books.")
+    # A faixa no topo da ficha (04/12/2026): a mesma pergunta dos filtros
+    # "Imprimível na Meta Brasil" / "Fora da Meta Brasil", respondida dentro do
+    # livro. Mesma regra: consultado + etiqueta PoD = dentro; consultado sem
+    # ela = fora; nunca consultado = sem resposta, e sem faixa.
+    # "Fora" vale só para livro de papel (14/12/2026): e-book e audiobook não
+    # vão à gráfica, então "a Meta Brasil não tem" não diz nada sobre eles.
+    metabrasil_pod_state = fields.Selection(
+        [('in', 'At Meta Brasil'), ('out', 'Not at Meta Brasil')],
+        string='Meta Brasil', compute='_compute_metabrasil_pod_state',
+        search='_search_metabrasil_pod_state')
+
+    # Metabooks' type for the printed book (metabooks.book.type.name).
+    _METABRASIL_PRINTED_TYPE = 'pbook'
+
+    def _metabrasil_pod_tag(self):
+        return (self.env.company.metabrasil_pod_tag_id
+                or self.env.ref('liber_metabrasil.product_tag_pod',
+                                raise_if_not_found=False))
+
+    def _metabrasil_printed_domain(self):
+        """Only Metabooks type 'pbook' can be "not at Meta Brasil".
+
+        Soft dependency, like _metabrasil_printable_domain: without the
+        Metabooks catalogue there is no type to read, and nothing is cut.
+        """
+        if 'metabooks_product_type' not in self._fields:
+            return []
+        return [('metabooks_product_type.name', '=',
+                 self._METABRASIL_PRINTED_TYPE)]
+
+    def _metabrasil_is_printed(self):
+        self.ensure_one()
+        if 'metabooks_product_type' not in self._fields:
+            return True
+        return (self.metabooks_product_type.name
+                == self._METABRASIL_PRINTED_TYPE)
+
+    @api.depends('product_tag_ids', 'metabrasil_price_check_date')
+    def _compute_metabrasil_pod_state(self):
+        tag = self._metabrasil_pod_tag()
+        for book in self:
+            if not book.metabrasil_price_check_date:
+                book.metabrasil_pod_state = False
+            elif tag and tag in book.product_tag_ids:
+                book.metabrasil_pod_state = 'in'
+            elif book._metabrasil_is_printed():
+                book.metabrasil_pod_state = 'out'
+            else:
+                book.metabrasil_pod_state = False
+
+    def _search_metabrasil_pod_state(self, operator, value):
+        if operator != '=' or value not in ('in', 'out'):
+            return NotImplemented
+        tag = self._metabrasil_pod_tag()
+        checked = [('metabrasil_price_check_date', '!=', False)]
+        if value == 'in':
+            if not tag:
+                return [('id', '=', False)]
+            return checked + [('product_tag_ids', 'in', tag.ids)]
+        no_tag = ([('product_tag_ids', 'not in', tag.ids)] if tag else [])
+        return checked + no_tag + self._metabrasil_printed_domain()
 
     # ------------------------------------------------------------------
     # Entry points: cron, Settings button, list action
@@ -90,14 +151,18 @@ class ProductTemplate(models.Model):
         the catalogue needs minutes, so a single-shot version would be
         murdered at the same place on every run and never reach the end.
         """
-        # A casa que não usa a Metabrasil não tem varredura para fazer. Sem
+        # A casa que não usa a Meta Brasil não tem varredura para fazer. Sem
         # esta saída, o resto do método conta 2.662 livros atrasados, chama um
         # lote que não faz nada, e re-agenda porque ainda "falta trabalho".
-        company = self.env.company
-        if not company.metabrasil_enabled or not company.metabrasil_partner_id:
-            _logger.info("Metabrasil price sweep skipped: not configured.")
+        company = self._metabrasil_contract_company()
+        if not company:
+            _logger.info("Meta Brasil price sweep skipped: not configured.")
             return {'priced': 0, 'unpriced': 0, 'skipped': 0,
                     'no_price': 0, 'unknown': 0}
+        # O cron roda como OdooBot, cuja empresa é uma só. Quem tem contrato
+        # com a gráfica é a empresa em que a integração está ligada, e é em
+        # nome dela que a varredura pergunta e grava os preços.
+        self = self.with_company(company)
         stale = fields.Datetime.subtract(fields.Datetime.now(),
                                          days=REFRESH_AFTER_DAYS)
         # 'not in (False, "")' e não '!= False': em SQL o segundo vira
@@ -111,12 +176,12 @@ class ProductTemplate(models.Model):
         domain += self._metabrasil_printable_domain()
         remaining = self.search_count(domain)
         if not remaining:
-            _logger.info("Metabrasil price sweep: nothing stale to refresh.")
+            _logger.info("Meta Brasil price sweep: nothing stale to refresh.")
             return {'priced': 0, 'unpriced': 0, 'skipped': 0,
                     'no_price': 0, 'unknown': 0}
         books = self.search(domain, limit=CRON_BATCH,
                             order='metabrasil_price_check_date ASC NULLS FIRST, id')
-        _logger.info("Metabrasil price sweep: batch of %s, %s stale in total.",
+        _logger.info("Meta Brasil price sweep: batch of %s, %s stale in total.",
                      len(books), remaining)
         summary = books._metabrasil_refresh_prices(commit=True)
         # Re-agendar exige duas coisas, e "ainda falta livro" é só uma delas: o
@@ -143,17 +208,26 @@ class ProductTemplate(models.Model):
         `commit` is for the cron only -- a long sweep saves as it goes, so
         being killed at book 500 keeps the 499 prices already found.
         """
-        company = self.env.company
         summary = {'priced': 0, 'unpriced': 0, 'skipped': 0,
-                   'no_price': 0, 'unknown': 0}
-        if not company.metabrasil_enabled or not company.metabrasil_partner_id:
-            _logger.info("Metabrasil price sweep skipped: not configured.")
+                   'no_price': 0, 'unknown': 0, 'not_pbook': 0}
+        company = self._metabrasil_contract_company()
+        if not company:
+            _logger.info("Meta Brasil price sweep skipped: not configured.")
             summary['skipped'] = len(self)
+            return summary
+        self = self.with_company(company)
+
+        # Só livro impresso vai à gráfica. O cron já chega filtrado; isto
+        # cobre a ação da lista, onde se pode marcar um e-book junto.
+        printable = self.filtered_domain(self._metabrasil_printable_domain())
+        summary['not_pbook'] = len(self) - len(printable)
+        self = printable
+        if not self:
             return summary
 
         runs = company._metabrasil_print_run_list()
         if not runs:
-            _logger.warning("Metabrasil price sweep skipped: no print runs "
+            _logger.warning("Meta Brasil price sweep skipped: no print runs "
                             "configured.")
             summary['skipped'] = len(self)
             return summary
@@ -167,18 +241,17 @@ class ProductTemplate(models.Model):
             return summary
 
         try:
-            summary = self._metabrasil_sweep(runs, commit, summary)
+            summary = self._metabrasil_sweep(company, runs, commit, summary)
         finally:
             self._metabrasil_release_sweep()
         _logger.info(
-            "Metabrasil price sweep done: %(priced)s priced, %(no_price)s "
+            "Meta Brasil price sweep done: %(priced)s priced, %(no_price)s "
             "known but unpriced, %(unknown)s not in their catalogue, "
             "%(skipped)s skipped.", summary)
         return summary
 
-    def _metabrasil_sweep(self, runs, commit, summary):
+    def _metabrasil_sweep(self, company, runs, commit, summary):
         """The loop itself; the caller owns the lock and the logging."""
-        company = self.env.company
         api_model = self.env['metabrasil.api']
         currency = self._metabrasil_price_currency()
         tag = company.metabrasil_pod_tag_id
@@ -222,7 +295,7 @@ class ProductTemplate(models.Model):
             summary['priced'] += 1
             if commit and not position % COMMIT_EVERY:
                 self.env.cr.commit()
-                _logger.info("Metabrasil price sweep: %s/%s books.",
+                _logger.info("Meta Brasil price sweep: %s/%s books.",
                              position, len(self))
         return summary
 
@@ -245,10 +318,10 @@ class ProductTemplate(models.Model):
             try:
                 age = fields.Datetime.now() - fields.Datetime.to_datetime(started)
                 if age.total_seconds() < LOCK_STALE_MINUTES * 60:
-                    _logger.info("Metabrasil price sweep already running "
+                    _logger.info("Meta Brasil price sweep already running "
                                  "since %s; skipping.", started)
                     return False
-                _logger.warning("Metabrasil price sweep stamp from %s is "
+                _logger.warning("Meta Brasil price sweep stamp from %s is "
                                 "stale; taking over.", started)
             except (TypeError, ValueError):
                 pass  # unreadable stamp: treat it as no lock at all
@@ -272,7 +345,7 @@ class ProductTemplate(models.Model):
                 "%(count)s books selected. Pricing them takes about "
                 "%(minutes)s minute(s) of calls to the printer, too long to "
                 "wait on this screen. Select %(limit)s or fewer, or use "
-                "Settings > Metabrasil > Refresh Print Prices to sweep the "
+                "Settings > Meta Brasil > Refresh Print Prices to sweep the "
                 "whole catalogue in the background.",
                 count=len(self), limit=INLINE_LIMIT,
                 minutes=max(1, round(len(self) / 60))))
@@ -281,7 +354,15 @@ class ProductTemplate(models.Model):
 
     @api.model
     def _metabrasil_price_notification(self, summary):
-        if summary.get('busy'):
+        summary = dict(summary, not_pbook=summary.get('not_pbook', 0))
+        if summary['not_pbook'] and not (summary['priced']
+                                         or summary['unpriced']
+                                         or summary.get('busy')):
+            level, message = 'warning', _(
+                "None of the selected products is a printed book (pbook), so "
+                "the printer was not asked. E-books, audiobooks and products "
+                "without a Metabooks type are never checked.")
+        elif summary.get('busy'):
             level, message = 'warning', _(
                 "A price sweep is already running. Wait for it to finish "
                 "rather than starting a second one -- two sweeps double the "
@@ -297,11 +378,15 @@ class ProductTemplate(models.Model):
                 "but has not priced — that is a price to agree with them; "
                 "%(unknown)s are not in your POD repository — those have to "
                 "be uploaded there first.", **summary)
+        if summary['not_pbook'] and (summary['priced'] or summary['unpriced']):
+            message += " " + _(
+                "%(not_pbook)s selected product(s) are not printed books "
+                "(pbook) and were left out.", **summary)
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
             'params': {'type': level,
-                       'title': _("Dropship Price"),
+                       'title': _("Check Meta Brasil"),
                        'message': message,
                        'sticky': level != 'success'},
         }
@@ -310,24 +395,43 @@ class ProductTemplate(models.Model):
     # Helpers
     # ------------------------------------------------------------------
     @api.model
-    def _metabrasil_printable_domain(self):
-        """Leave e-books out of the sweep, without depending on Metabooks.
+    def _metabrasil_contract_company(self):
+        """The company that holds the printer contract, or an empty recordset.
 
-        A printer prints paper. When the Metabooks catalogue is installed it
-        carries the ONIX product form, where anything starting with 'E' is a
-        digital edition -- asking the printer to quote those is a wasted call
-        every fortnight.
-
-        Deliberately a *soft* dependency: the field is looked up at runtime,
-        so the module installs and runs with or without Metabooks. And the
-        test excludes only what is *known* to be digital -- a book with no
-        form recorded stays in, because absence of data is not evidence of an
-        e-book.
+        Decided by Settings, nowhere else: the company with Metabrasil
+        switched on and the printer set. The current company wins when it is
+        one of them; otherwise the first configured one. Reading only
+        `env.company` tied the sweep to whoever happened to run it -- the
+        cron's OdooBot belongs to a single company, so moving the contract to
+        another one in Settings silently stopped every sweep.
         """
-        if 'metabooks_product_form' not in self._fields:
+        company = self.env.company
+        if company.metabrasil_enabled and company.metabrasil_partner_id:
+            return company
+        return self.env['res.company'].sudo().search(
+            [('metabrasil_enabled', '=', True),
+             ('metabrasil_partner_id', '!=', False)], limit=1, order='id')
+
+    @api.model
+    def _metabrasil_printable_domain(self):
+        """Only printed books (Metabooks type 'pbook') go to the printer.
+
+        Asking about anything else is a wasted call every fortnight: the
+        04/12/2026 sweep spent 3.290 of its 4.338 calls on e-books, audiobooks
+        and products with no Metabooks type at all -- services, expense
+        items, contracts -- which no printer will ever quote.
+
+        The rule used to be "not a digital ONIX form", written as
+        `not like 'E%'`. Odoo wraps `like` in `%...%`, so it really meant "no
+        E anywhere in the code", and it threw out printed books bound as
+        'BE' along with the e-books.
+
+        Still a *soft* dependency on Metabooks: without that module there is
+        no type to read, and nothing is filtered.
+        """
+        if 'metabooks_product_type' not in self._fields:
             return []
-        return ['|', ('metabooks_product_form', '=', False),
-                     ('metabooks_product_form', 'not like', 'E%')]
+        return [('metabooks_product_type.name', '=', 'pbook')]
 
     @api.model
     def _metabrasil_parse_ladder(self, data):

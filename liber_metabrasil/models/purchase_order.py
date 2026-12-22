@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """The print order: a purchase order whose vendor is the printer.
 
-Lifecycle: approve the PO -> POST /pedidos -> the cron mirrors Metabrasil's
+Lifecycle: approve the PO -> POST /pedidos -> the cron mirrors Meta Brasil's
 status ladder back (included -> printing -> shipped -> delivered), carrying
 tracking codes to the picking, optionally validating the receipt and drafting
 the vendor bill, and e-mailing the customer of direct deliveries.
@@ -14,15 +14,16 @@ orders), a failure must NOT raise -- it would roll back the whole sweep; there
 it writes the status, posts the reason and schedules an activity, and the
 transaction survives.
 """
+import json
 import logging
 import re
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 _logger = logging.getLogger(__name__)
 
-# Metabrasil's statusPedido strings -> our slugs. Their API speaks accented
+# Meta Brasil's statusPedido strings -> our slugs. Their API speaks accented
 # Portuguese; our database speaks slugs (house i18n rule: English source,
 # pt_BR.po on top).
 API_STATUS_MAP = {
@@ -48,15 +49,20 @@ class PurchaseOrder(models.Model):
          ('error', 'Error'),
          ('not_found', 'Not Found')],
         string='Print Status', default='not_sent', copy=False, tracking=True,
-        help="Metabrasil's view of this print order, mirrored by the sync "
+        help="Meta Brasil's view of this print order, mirrored by the sync "
              "cron. Error means the last call failed -- fix the cause and "
-             "use 'Send to Metabrasil' to retry.")
+             "use 'Send to Meta Brasil' to retry.")
     metabrasil_sent = fields.Boolean(
-        string='Sent to Metabrasil', copy=False, readonly=True)
+        string='Sent to Meta Brasil', copy=False, readonly=True)
     metabrasil_order_ref = fields.Char(
-        string='Metabrasil Reference', copy=False, readonly=True,
+        string='Meta Brasil Reference', copy=False, readonly=True,
         help="codigoEncomenda in their system; the key the status cron asks "
              "about.")
+    metabrasil_simulated = fields.Boolean(
+        string='Simulated Print Order', copy=False, readonly=True,
+        help="Sent while 'Simulate Orders' was on: Meta Brasil never received "
+             "it. The payload that would have gone is attached to the order, "
+             "and 'Simulate Next Status' walks it through the print ladder.")
     metabrasil_sync_date = fields.Datetime(
         string='Last Print Sync', copy=False, readonly=True)
     is_metabrasil = fields.Boolean(
@@ -72,7 +78,7 @@ class PurchaseOrder(models.Model):
         'sale.order', string='Print For',
         compute='_compute_metabrasil_sale_order',
         help="The sale this print run serves, through the real line-to-line "
-             "link -- the same one the Metabrasil payload reads for the "
+             "link -- the same one the Meta Brasil payload reads for the "
              "delivery address and the freight.")
 
     @api.depends('order_line.sale_line_id.order_id')
@@ -98,7 +104,36 @@ class PurchaseOrder(models.Model):
     # ------------------------------------------------------------------
     # Sending
     # ------------------------------------------------------------------
+    def _metabrasil_check_print_rights(self):
+        """Confirmar o PO da Meta Brasil é mandar imprimir (18/12/2026).
+
+        O dropship (vai ao cliente, nasce da venda) pede o grupo de dropship;
+        o PoD que repõe o depósito pede o grupo de Compras. `sudo` e cron
+        passam: é como o liber_metabrasil_shortage confirma o dropship da
+        falta no depósito, e quem disparou aquilo foi a venda."""
+        if self.env.su or self.env.user._is_superuser():
+            return
+        for po in self.filtered('is_metabrasil'):
+            dropship = po.metabrasil_delivery_kind == 'customer'
+            needed = ('liber_metabrasil.group_metabrasil_print_dropship'
+                      if dropship else 'liber_metabrasil.group_metabrasil_print')
+            if not self.env.user.has_group(needed):
+                raise AccessError(self.env._(
+                    "%(po)s is a Meta Brasil print order: confirming it sends "
+                    "it to print. %(who)s",
+                    po=po.name,
+                    who=self.env._("Dropship print orders are confirmed by "
+                                   "Purchasing or the sales manager.")
+                    if dropship else self.env._(
+                        "Print orders for our depot are confirmed by "
+                        "Purchasing.")))
+
+    def button_confirm(self):
+        self._metabrasil_check_print_rights()
+        return super().button_confirm()
+
     def button_approve(self, force=False):
+        self._metabrasil_check_print_rights()
         res = super().button_approve(force=force)
         for po in self.filtered(lambda p: p.is_metabrasil and p.metabrasil_status
                                 in ('not_sent', 'error', 'not_found', 'cancelled')):
@@ -106,7 +141,7 @@ class PurchaseOrder(models.Model):
         return res
 
     def action_metabrasil_refresh(self):
-        """Ask Metabrasil about these orders right now (list/form button)."""
+        """Ask Meta Brasil about these orders right now (list/form button)."""
         self.filtered(lambda p: p.is_metabrasil and p.metabrasil_sent
                       )._metabrasil_sync_status()
 
@@ -117,14 +152,21 @@ class PurchaseOrder(models.Model):
         if code == 0:
             return  # not configured; stay silent like any other vendor
         if code == 200:
+            if data.get('simulado'):
+                self._metabrasil_keep_simulated_payload(data.get('payload'))
             self.write({
+                'metabrasil_simulated': bool(data.get('simulado')),
                 'metabrasil_sent': True,
                 'metabrasil_status': 'included',
                 'metabrasil_order_ref': data.get('codigoEncomenda') or self.name,
                 'metabrasil_sync_date': fields.Datetime.now(),
             })
             self.message_post(body=self.env._(
-                "Print order sent to Metabrasil (reference %s).",
+                "SIMULATED: nothing was sent to Meta Brasil (reference %s). "
+                "The payload that would have gone is attached.",
+                self.metabrasil_order_ref) if self.metabrasil_simulated
+                else self.env._(
+                "Print order sent to Meta Brasil (reference %s).",
                 self.metabrasil_order_ref))
         else:
             # Block the confirmation itself: raising here rolls back the state
@@ -133,9 +175,47 @@ class PurchaseOrder(models.Model):
             # in the POD, complete the address) and confirm again -- there is
             # no separate resend, because re-confirming IS the resend.
             raise UserError(self.env._(
-                "Metabrasil did not accept this print order, so it was not "
+                "Meta Brasil did not accept this print order, so it was not "
                 "confirmed. Fix the cause and confirm again:\n\n%s",
                 self.env['metabrasil.api'].error_text(data)))
+
+    def _metabrasil_keep_simulated_payload(self, payload):
+        self.ensure_one()
+        self.env['ir.attachment'].create({
+            'name': 'metabrasil_%s_simulado.json' % self.name.replace('/', '_'),
+            'res_model': self._name,
+            'res_id': self.id,
+            'mimetype': 'application/json',
+            'raw': json.dumps(payload or {}, ensure_ascii=False, indent=2,
+                              default=str).encode(),
+        })
+
+    # The ladder a simulated order climbs, one click per rung.
+    SIMULATED_LADDER = {
+        'included': 'Impressão',
+        'printing': 'Expedido',
+        'shipped': 'Entregue',
+    }
+
+    def action_metabrasil_simulate_next(self):
+        """Play Meta Brasil's part on a simulated order: the next status,
+        with a fake tracking code, through the same door the status cron
+        uses -- so receipts, dropship validation and bills react as they
+        would for real."""
+        for po in self:
+            if not po.metabrasil_simulated:
+                raise UserError(self.env._(
+                    "%s is a real print order: its status comes from Meta "
+                    "Brasil, not from this button.", po.name))
+            nxt = self.SIMULATED_LADDER.get(po.metabrasil_status)
+            if not nxt:
+                continue
+            po._metabrasil_apply_status({
+                'statusPedido': nxt,
+                'codigoEncomenda': po.metabrasil_order_ref,
+                'codigoRastreio': 'SIM%09dBR' % po.id,
+                'urlRastreio': False,
+            })
 
     def _metabrasil_register_failure(self, reason):
         """Persist the failure where people will see it: status, chatter,
@@ -146,7 +226,7 @@ class PurchaseOrder(models.Model):
         self.message_post(body=reason)
         self.activity_schedule(
             'mail.mail_activity_data_todo',
-            summary=self.env._("Metabrasil call failed"),
+            summary=self.env._("Meta Brasil call failed"),
             note=reason,
             user_id=(self.user_id or self.env.user).id)
 
@@ -158,7 +238,7 @@ class PurchaseOrder(models.Model):
         """'Rua João XXIII, 987' -> ('Rua João XXIII', '987').
 
         Addresses in this base carry the number inside the street line (no
-        l10n_br split fields here); Metabrasil wants them apart. No trailing
+        l10n_br split fields here); Meta Brasil wants them apart. No trailing
         number found -> the whole line is the street and the number is S/N.
         """
         street = (street or '').strip()
@@ -175,7 +255,7 @@ class PurchaseOrder(models.Model):
             'logradouro' + suffix: street,
             ('numero' + suffix) if suffix else 'numero_comprador': number,
             # No l10n_br here, so no structured district field: street2 carries
-            # the neighbourhood, which Metabrasil requires (bairro_entrega) --
+            # the neighbourhood, which Meta Brasil requires (bairro_entrega) --
             # a missing one is a hard 400 on /pedidos. Complemento loses its
             # home in the trade; add l10n_br if both are ever needed at once.
             'bairro' + suffix: partner.street2 or '',
@@ -278,7 +358,7 @@ class PurchaseOrder(models.Model):
             ('metabrasil_status', 'not in', FINAL_STATUSES),
             ('state', 'not in', ('draft', 'sent', 'cancel')),
         ])
-        _logger.info("Metabrasil status sync: %s order(s)", len(orders))
+        _logger.info("Meta Brasil status sync: %s order(s)", len(orders))
         orders._metabrasil_sync_status()
 
     def _metabrasil_sync_status(self):
@@ -294,11 +374,11 @@ class PurchaseOrder(models.Model):
                 po.write({'metabrasil_status': 'not_found',
                           'metabrasil_sync_date': fields.Datetime.now()})
                 po.message_post(body=self.env._(
-                    "Metabrasil does not know order %s.",
+                    "Meta Brasil does not know order %s.",
                     po.metabrasil_order_ref or po.name))
             else:
                 po._metabrasil_register_failure(self.env._(
-                    "Could not read the print status from Metabrasil: %s",
+                    "Could not read the print status from Meta Brasil: %s",
                     api_model.error_text(data)))
 
     def _metabrasil_apply_status(self, data):
@@ -314,7 +394,7 @@ class PurchaseOrder(models.Model):
         if not slug or slug == previous:
             return
         self.message_post(body=self.env._(
-            "Metabrasil print status: %s", data.get('statusPedido')))
+            "Meta Brasil print status: %s", data.get('statusPedido')))
         if slug == 'cancelled':
             self._metabrasil_on_cancelled()
         elif slug in ('shipped', 'delivered'):
@@ -327,10 +407,10 @@ class PurchaseOrder(models.Model):
         try:
             self.button_cancel()
             self.message_post(body=self.env._(
-                "Print order cancelled by Metabrasil."))
+                "Print order cancelled by Meta Brasil."))
         except Exception as exc:  # noqa: BLE001 - cancellation is best-effort
             self.message_post(body=self.env._(
-                "Metabrasil cancelled this print order but it could not be "
+                "Meta Brasil cancelled this print order but it could not be "
                 "cancelled here: %s", exc))
 
     def _metabrasil_on_shipped(self, data, slug):
@@ -359,7 +439,7 @@ class PurchaseOrder(models.Model):
                     picking.with_context(
                         skip_backorder=True, skip_sms=True).button_validate()
                     picking.message_post(body=self.env._(
-                        "Receipt validated automatically: Metabrasil reports "
+                        "Receipt validated automatically: Meta Brasil reports "
                         "the print order as %s.", slug))
                 except Exception as exc:  # noqa: BLE001 - keep the cron alive
                     picking.message_post(body=self.env._(
@@ -379,8 +459,9 @@ class PurchaseOrder(models.Model):
         """E-mail the customer of a direct delivery when the run enters
         production and when it lands."""
         self.ensure_one()
-        if not self.company_id.metabrasil_send_status_mails:
-            return
+        if (not self.company_id.metabrasil_send_status_mails
+                or self.metabrasil_simulated):
+            return  # a simulated run never reaches a real customer
         sale_order = self._metabrasil_get_sale_order()
         if not sale_order or not self.dest_address_id:
             return  # warehouse runs are our own business
@@ -424,7 +505,7 @@ class PurchaseOrder(models.Model):
             po._metabrasil_exception_activity(
                 self.env._("Print order awaiting approval"),
                 self.env._("This print order was not approved within a day; "
-                           "Metabrasil has not received it yet."))
+                           "Meta Brasil has not received it yet."))
 
         in_flight = self.search(domain_base + [
             ('state', '=', 'purchase'),
@@ -441,7 +522,7 @@ class PurchaseOrder(models.Model):
                     and not picking.metabrasil_shipped_date):
                 po._metabrasil_exception_activity(
                     self.env._("Print order not shipped on time"),
-                    self.env._("Metabrasil has not shipped this order by its "
+                    self.env._("Meta Brasil has not shipped this order by its "
                                "scheduled date."))
             elif (picking.metabrasil_shipped_date
                     and not picking.metabrasil_delivered_date

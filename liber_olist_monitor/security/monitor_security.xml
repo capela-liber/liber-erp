@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A visão dos Tempos nasceu sem regra de empresa e mostrava as contas
+         Olist de todas as empresas do grupo a quem estivesse em uma só
+         (apontado pelo dono, 12/12/2026). Mesma regra do pedido do Olist, de
+         que ela é um retrato. -->
+    <record id="rule_olist_order_tempo_company" model="ir.rule">
+        <field name="name">Tempos de atendimento do Olist: multiempresa</field>
+        <field name="model_id" ref="model_olist_order_tempo"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

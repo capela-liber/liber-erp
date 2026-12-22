@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Liber Support',
-    'version': '19.0.0.3.2',
+    'version': '19.0.0.3.3',
     'summary': 'Commercial support desk: email in, kanban triage, basic SLA, '
                'order link',
     'description': """

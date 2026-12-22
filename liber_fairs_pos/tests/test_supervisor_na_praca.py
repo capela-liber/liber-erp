@@ -99,7 +99,14 @@ class TestSupervisorNaPraca(TransactionCase):
             chegada.with_user(sup).action_fair_check()
         # E manda a mercadoria de volta, e sai limpo: o acesso dele acabou
         # ali, e a tela vai para Mensagens com o aviso.
-        saida = fair.action_return()
+        # A feira do teste vai até amanhã: fechar hoje passa pela janela que
+        # pede o motivo (29/11/2026), e o supervisor tem de conseguir usá-la.
+        janela = fair.action_ask_early_closing()
+        self.assertEqual(janela['res_model'], 'event.fair.early.closing')
+        saida = self.env['event.fair.early.closing'].with_user(sup).create({
+            'fair_id': fair.id,
+            'reason': 'Os organizadores encerraram o evento um dia antes.',
+        }).action_confirm()
         self.assertEqual(saida.get('tag'), 'display_notification')
         self.assertEqual(saida['params']['next']['tag'], 'mail.action_discuss')
         self.assertTrue(fair.sudo().return_pending or
@@ -182,7 +189,7 @@ class TestSupervisorNaPraca(TransactionCase):
     def test_a_volta_ao_armazem_e_do_deposito(self):
         sup = self.pessoas['manager']
         self._chegada().with_user(sup).action_fair_check()
-        self.fair.action_return()
+        self.fair.with_context(fair_early_closing=True).action_return()
         despacho = self.fair.picking_ids.filtered(
             lambda p: p.fair_operation == 'return_dispatch'
             and p.state != 'done')
@@ -231,5 +238,6 @@ class TestSupervisorNaPraca(TransactionCase):
     def test_nao_se_retorna_com_carga_na_estrada(self):
         sup = self.pessoas['manager']
         with self.assertRaisesRegex(UserError, 'still has a load on the road'):
-            self.fair.with_user(sup).action_return()
+            self.fair.with_user(sup).with_context(
+                fair_early_closing=True).action_return()
         self.assertEqual(self.fair.state, 'shipped')

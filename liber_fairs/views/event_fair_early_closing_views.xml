@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A SEGUNDA RESPOSTA antes de fechar uma feira que ainda não acabou
+         (29/11/2026). Os textos de tela vão numa linha só: texto quebrado no
+         XML vira msgid com a indentação dentro, e a tradução não casa. -->
+    <record id="view_event_fair_early_closing_form" model="ir.ui.view">
+        <field name="name">event.fair.early.closing.form</field>
+        <field name="model">event.fair.early.closing</field>
+        <field name="arch" type="xml">
+            <form string="Close the fair before its last day">
+                <div class="alert alert-danger" role="alert"><strong>This fair has not ended yet.</strong><span> Closing sends everything on the table back to the warehouse, closes and archives every register and ends the access of the team. It is not undone by a button.</span></div>
+                <group>
+                    <field name="fair_id"/>
+                    <field name="date_end"/>
+                    <field name="days_left"/>
+                    <field name="reason" placeholder="For example: the organisers ended the event a day early."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Close the fair now" class="btn-danger"/>
+                    <button string="Keep the fair open" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

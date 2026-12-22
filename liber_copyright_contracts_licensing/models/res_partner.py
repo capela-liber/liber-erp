@@ -24,6 +24,10 @@ def _pct_label(percentages):
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
+    def _edlab_statement_money_keys(self):
+        keys, lists, dicts = super()._edlab_statement_money_keys()
+        return keys | {"licensing_total", "royalties_total"}, lists | {"licensing"}, dicts
+
     def _edlab_royalty_statement(self, date_to=None):
         res = super()._edlab_royalty_statement(date_to=date_to)
         currency = res["currency"]

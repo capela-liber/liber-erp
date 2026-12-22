@@ -32,7 +32,9 @@ class EventFairReceiptCheck(models.TransientModel):
                 'move_id': move.id,
                 'qty_sent': move.product_uom_qty,
                 'qty_counted': move.product_uom_qty,
-            }) for move in picking.move_ids]
+            }) for move in picking.move_ids.filtered(
+                # Linha cancelada é título que não saiu: não há o que contar.
+                lambda m: m.state not in ('done', 'cancel'))]
         return res
 
     def action_confirm(self):

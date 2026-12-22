@@ -5,7 +5,7 @@ The O15 connector -- and the first cut of this rewrite -- had a parallel
 "print quote" window beside the native one, which meant two buttons doing the
 same job and one of them lying whenever the other was used. There is only one
 freight conversation now, and it is Odoo's: choose the Dropship method, hit
-'Get rate', and every service Metabrasil quoted for that CEP shows up as a
+'Get rate', and every service Meta Brasil quoted for that CEP shows up as a
 line to pick from, cheapest (or fastest, per the carrier's rule) preselected.
 
 The choice reaches delivery.carrier through the `metabrasil_option_id`
@@ -18,7 +18,7 @@ from odoo import api, fields, models
 class MetabrasilFreightOption(models.TransientModel):
     """One quoted transporter+service, alive for as long as the wizard is."""
     _name = 'metabrasil.freight.option'
-    _description = 'Metabrasil Freight Option'
+    _description = 'Meta Brasil Freight Option'
     _order = 'price, days, id'
 
     wizard_id = fields.Many2one(
@@ -63,7 +63,7 @@ class ChooseDeliveryCarrier(models.TransientModel):
     metabrasil_option_id = fields.Many2one(
         'metabrasil.freight.option', string='Transporter',
         domain="[('id', 'in', metabrasil_option_ids)]",
-        help="Which transporter Metabrasil hands this print run to. Preset to "
+        help="Which transporter Meta Brasil hands this print run to. Preset to "
              "the shipping method's own rule (cheapest or fastest); change it "
              "and the freight follows.")
     # Weight and volumes come back once per quote, not once per service, so
@@ -109,7 +109,7 @@ class ChooseDeliveryCarrier(models.TransientModel):
                 self.delivery_message = False
                 self.display_price = self.delivery_price = 0.0
                 return {'error_message': self.env._(
-                    "Metabrasil offers no freight service for this "
+                    "Meta Brasil offers no freight service for this "
                     "destination (%s).",
                     quote.get('error') or self.order_id.partner_shipping_id.zip)}
         # _origin: in an onchange the selected option is a virtual copy of a
@@ -122,7 +122,7 @@ class ChooseDeliveryCarrier(models.TransientModel):
 
     @api.onchange('metabrasil_option_id')
     def _onchange_metabrasil_option_id(self):
-        """Re-price from the option in hand -- no second call to Metabrasil,
+        """Re-price from the option in hand -- no second call to Meta Brasil,
         whose prices can move between two quotes of the same box."""
         if self.delivery_type != 'metabrasil' or not self.metabrasil_option_id:
             return

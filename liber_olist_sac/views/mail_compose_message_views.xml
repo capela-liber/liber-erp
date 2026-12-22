@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- No e-mail de um pedido do Olist, o modelo de resposta em cima, à
+         vista — e não só no ⋮ do rodapé, que ninguém acha (dono,
+         15/12/2026). Só os modelos do SAC; o ⋮ continua com todos. -->
+    <record id="mail_compose_message_form_sac" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.olist.sac</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='subject']" position="before">
+                <field name="template_id" string="Modelo de resposta"
+                       invisible="render_model != 'olist.order' or composition_mode != 'comment'"
+                       domain="[('model', '=', 'olist.order'), ('olist_sac', '=', True)]"
+                       placeholder="Escolha um modelo do SAC (ou escreva livre)"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

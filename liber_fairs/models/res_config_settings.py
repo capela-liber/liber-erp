@@ -21,3 +21,5 @@ class ResConfigSettings(models.TransientModel):
         related='company_id.fair_service_product_id', readonly=False)
     fair_manager_id = fields.Many2one(
         related='company_id.fair_manager_id', readonly=False)
+    fair_team_id = fields.Many2one(
+        related='company_id.fair_team_id', readonly=False)

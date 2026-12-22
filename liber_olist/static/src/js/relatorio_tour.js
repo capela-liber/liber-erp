@@ -45,6 +45,38 @@ registry.category("web_tour.tours").add("olist_relatorio_tour", {
             content: "E o líquido, que é o número da meta",
         },
         {
+            trigger: "button.btn-primary:has(.fa-caret-down)",
+            content: "Abrir as Medidas",
+            run: "click",
+        },
+        {
+            trigger: ".o-dropdown--menu .o_menu_item:contains('Frete')",
+            content: "O frete pago pelo comprador é medida (19/12/2026)",
+        },
+        {
+            trigger: ".o-dropdown--menu .o_menu_item:contains('Total pago')",
+            content: "E o Total pago: líquido mais frete",
+        },
+        {
+            trigger: ".o-dropdown--menu .o_menu_item:contains('% de desconto')",
+            content: "Marcar o % de desconto: a leitura agrupada ponderada roda",
+            run: "click",
+        },
+        {
+            trigger: ".o_pivot .o_pivot_measure_row:contains('% de desconto')",
+            content: "O % de desconto entra no pivô",
+        },
+        {
+            // A contagem do Odoo se chamava "Total" e colidia com Total pago.
+            trigger: ".o-dropdown--menu .o_menu_item:contains('Nº de itens')",
+            content: "A contagem se chama Nº de itens",
+        },
+        {
+            trigger: "button.btn-primary:has(.fa-caret-down)",
+            content: "Fechar as Medidas",
+            run: "click",
+        },
+        {
             trigger: ".o_pivot_header_cell_closed:first",
             content: "Abrir o menu de agrupamento da linha",
             run: "click",

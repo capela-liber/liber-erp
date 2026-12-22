@@ -41,12 +41,12 @@ msgstr "%(carrier)s, cerca de %(days)s dia(s)."
 msgid ""
 "%(count)s books selected. Pricing them takes about %(minutes)s minute(s) of "
 "calls to the printer, too long to wait on this screen. Select %(limit)s or "
-"fewer, or use Settings > Metabrasil > Refresh Print Prices to sweep the "
+"fewer, or use Settings > Meta Brasil > Refresh Print Prices to sweep the "
 "whole catalogue in the background."
 msgstr ""
 "%(count)s livros selecionados. Cotá-los leva cerca de %(minutes)s minuto(s) "
 "de chamadas à gráfica, tempo demais para esperar nesta tela. Selecione %"
-"(limit)s ou menos, ou use Definições > Metabrasil > Atualizar preços de "
+"(limit)s ou menos, ou use Definições > Meta Brasil > Atualizar preços de "
 "impressão para varrer o catálogo inteiro em segundo plano."
 
 #. module: liber_metabrasil
@@ -105,10 +105,10 @@ msgstr ""
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_sale_order__is_metabrasil
 msgid ""
-"A line's product is supplied by the Metabrasil printer. Drives the print-"
+"A line's product is supplied by the Meta Brasil printer. Drives the print-"
 "order smart button and the Dropship ribbon."
 msgstr ""
-"Algum produto das linhas é fornecido pela gráfica Metabrasil. É o que acende "
+"Algum produto das linhas é fornecido pela gráfica Meta Brasil. É o que acende "
 "o botão de Pedidos de Impressão e a faixa Dropship."
 
 #. module: liber_metabrasil
@@ -148,16 +148,16 @@ msgstr "Acima do custo"
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_company__metabrasil_access_key
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_config_settings__metabrasil_access_key
-msgid "Access Key (Metabrasil)"
-msgstr "Chave de acesso (Metabrasil)"
+msgid "Access Key (Meta Brasil)"
+msgstr "Chave de acesso (Meta Brasil)"
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
 msgid ""
-"Access key (chaveCliente) and the HTTP basic-auth pair Metabrasil issued."
+"Access key (chaveCliente) and the HTTP basic-auth pair Meta Brasil issued."
 msgstr ""
 "Chave de acesso (chaveCliente) e o par usuário/senha (HTTP basic auth) "
-"fornecidos pela Metabrasil."
+"fornecidos pela Meta Brasil."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_company__metabrasil_auto_create_bill
@@ -176,14 +176,14 @@ msgstr "Validar recebimentos automaticamente"
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_test_api_url
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_test_api_url
-msgid "Base URL of the Metabrasil sandbox, used while Mode is Testing."
-msgstr "URL base do sandbox da Metabrasil, usada enquanto o modo é Teste."
+msgid "Base URL of the Meta Brasil sandbox, used while Mode is Testing."
+msgstr "URL base do sandbox da Meta Brasil, usada enquanto o modo é Teste."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_api_url
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_api_url
-msgid "Base URL of the live Metabrasil API (without the /pedidos path)."
-msgstr "URL base da API de produção da Metabrasil (sem o caminho /pedidos)."
+msgid "Base URL of the live Meta Brasil API (without the /pedidos path)."
+msgstr "URL base da API de produção da Meta Brasil (sem o caminho /pedidos)."
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
@@ -213,10 +213,10 @@ msgstr "Código da transportadora"
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_stock_picking__metabrasil_tracking_url
 msgid ""
-"Carrier tracking page reported by Metabrasil; also what the Tracking button "
+"Carrier tracking page reported by Meta Brasil; also what the Tracking button "
 "opens for metabrasil deliveries."
 msgstr ""
-"Página de rastreio informada pela Metabrasil; é o que o botão Rastrear abre "
+"Página de rastreio informada pela Meta Brasil; é o que o botão Rastrear abre "
 "nas entregas metabrasil."
 
 #. module: liber_metabrasil
@@ -275,8 +275,8 @@ msgstr "Não foi possível alcançar %(url)s: %(err)s"
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Could not read the print status from Metabrasil: %s"
-msgstr "Não foi possível ler o status de impressão na Metabrasil: %s"
+msgid "Could not read the print status from Meta Brasil: %s"
+msgstr "Não foi possível ler o status de impressão na Meta Brasil: %s"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_metabrasil_freight_option__create_uid
@@ -327,14 +327,14 @@ msgstr ""
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_stock_picking__metabrasil_delivered_date
-msgid "Day Metabrasil reported this print order as delivered."
-msgstr "Dia em que a Metabrasil informou a entrega deste pedido de impressão."
+msgid "Day Meta Brasil reported this print order as delivered."
+msgstr "Dia em que a Meta Brasil informou a entrega deste pedido de impressão."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_stock_picking__metabrasil_shipped_date
-msgid "Day Metabrasil reported this print order as shipped."
+msgid "Day Meta Brasil reported this print order as shipped."
 msgstr ""
-"Dia em que a Metabrasil informou a expedição deste pedido de impressão."
+"Dia em que a Meta Brasil informou a expedição deste pedido de impressão."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_metabrasil_freight_option__days
@@ -466,10 +466,10 @@ msgstr "Como as tiragens destinadas ao depósito viajam da gráfica até nós."
 #: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_warehouse_transport
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_warehouse_transport
 msgid ""
-"How warehouse-bound print runs travel: Metabrasil's own car drops them at "
+"How warehouse-bound print runs travel: Meta Brasil's own car drops them at "
 "our depot, or we fetch them at the plant."
 msgstr ""
-"Como as tiragens destinadas ao depósito viajam: o carro da Metabrasil "
+"Como as tiragens destinadas ao depósito viajam: o carro da Meta Brasil "
 "entrega no nosso depósito, ou nós retiramos na gráfica."
 
 #. module: liber_metabrasil
@@ -527,88 +527,88 @@ msgstr ""
 #: model:ir.model.fields.selection,name:liber_metabrasil.selection__delivery_carrier__delivery_type__metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.purchase_order_form_inherit_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
-msgid "Metabrasil"
+msgid "Meta Brasil"
 msgstr ""
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_sale_order__metabrasil_dropship_warning
-msgid "Metabrasil Dropship Warning"
+msgid "Meta Brasil Dropship Warning"
 msgstr "Aviso de dropship sem fornecedor"
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.sale_order_form_inherit_metabrasil
-msgid "Metabrasil Freight"
-msgstr "Frete Metabrasil"
+msgid "Meta Brasil Freight"
+msgstr "Frete Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model,name:liber_metabrasil.model_metabrasil_freight_option
-msgid "Metabrasil Freight Option"
-msgstr "Opção de frete Metabrasil"
+msgid "Meta Brasil Freight Option"
+msgstr "Opção de frete Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_company__metabrasil_mode
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_config_settings__metabrasil_mode
-msgid "Metabrasil Mode"
-msgstr "Modo Metabrasil"
+msgid "Meta Brasil Mode"
+msgstr "Modo Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_company__metabrasil_enabled
 #: model:ir.model.fields,field_description:liber_metabrasil.field_res_config_settings__metabrasil_enabled
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
-msgid "Metabrasil PoD"
+msgid "Meta Brasil PoD"
 msgstr ""
 
 #. module: liber_metabrasil
 #: model:ir.model,name:liber_metabrasil.model_metabrasil_api
-msgid "Metabrasil PoD API Client"
-msgstr "Cliente da API PoD Metabrasil"
+msgid "Meta Brasil PoD API Client"
+msgstr "Cliente da API PoD Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_purchase_order__metabrasil_order_ref
-msgid "Metabrasil Reference"
-msgstr "Referência Metabrasil"
+msgid "Meta Brasil Reference"
+msgstr "Referência Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_choose_delivery_carrier__metabrasil_totals
-msgid "Metabrasil Totals"
-msgstr "Totais Metabrasil"
+msgid "Meta Brasil Totals"
+msgstr "Totais Meta Brasil"
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Metabrasil call failed"
-msgstr "Chamada à Metabrasil falhou"
+msgid "Meta Brasil call failed"
+msgstr "Chamada à Meta Brasil falhou"
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
 msgid ""
-"Metabrasil cancelled this print order but it could not be cancelled here: %s"
+"Meta Brasil cancelled this print order but it could not be cancelled here: %s"
 msgstr ""
-"A Metabrasil cancelou este pedido de impressão, mas não foi possível cancelá-"
+"A Meta Brasil cancelou este pedido de impressão, mas não foi possível cancelá-"
 "lo aqui: %s"
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/res_config_settings.py:0
-msgid "Metabrasil connection"
-msgstr "Conexão Metabrasil"
+msgid "Meta Brasil connection"
+msgstr "Conexão Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields.selection,name:liber_metabrasil.selection__res_company__metabrasil_warehouse_transport__meta_car
-msgid "Metabrasil delivers (CARRO META)"
-msgstr "Metabrasil entrega (CARRO META)"
+msgid "Meta Brasil delivers (CARRO META)"
+msgstr "Meta Brasil entrega (CARRO META)"
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
 msgid ""
-"Metabrasil did not accept this print order, so it was not confirmed. Fix the "
+"Meta Brasil did not accept this print order, so it was not confirmed. Fix the "
 "cause and confirm again:\n"
 "\n"
 "%s"
 msgstr ""
-"A Metabrasil não aceitou este pedido de impressão, então ele não foi "
+"A Meta Brasil não aceitou este pedido de impressão, então ele não foi "
 "confirmado. Corrija a causa e confirme de novo:\n"
 "\n"
 "%s"
@@ -616,78 +616,78 @@ msgstr ""
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Metabrasil does not know order %s."
-msgstr "A Metabrasil não conhece o pedido %s."
+msgid "Meta Brasil does not know order %s."
+msgstr "A Meta Brasil não conhece o pedido %s."
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Metabrasil has not shipped this order by its scheduled date."
-msgstr "A Metabrasil não expediu este pedido até a data programada."
+msgid "Meta Brasil has not shipped this order by its scheduled date."
+msgstr "A Meta Brasil não expediu este pedido até a data programada."
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/metabrasil_api.py:0
-msgid "Metabrasil is off, or the %s mode has no API URL set."
-msgstr "A Metabrasil está desligada, ou o modo %s está sem URL de API."
+msgid "Meta Brasil is off, or the %s mode has no API URL set."
+msgstr "A Meta Brasil está desligada, ou o modo %s está sem URL de API."
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/delivery_carrier.py:0
 #: code:addons/liber_metabrasil/wizards/choose_delivery_carrier.py:0
-msgid "Metabrasil offers no freight service for this destination (%s)."
-msgstr "A Metabrasil não oferece frete para este destino (%s)."
+msgid "Meta Brasil offers no freight service for this destination (%s)."
+msgstr "A Meta Brasil não oferece frete para este destino (%s)."
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/product_template.py:0
 #: code:addons/liber_metabrasil/models/res_config_settings.py:0
 #: model:ir.actions.server,name:liber_metabrasil.action_metabrasil_refresh_prices
-msgid "Dropship Price"
-msgstr "Preço Dropship"
+msgid "Check Meta Brasil"
+msgstr "Consultar Meta Brasil"
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Metabrasil print status: %s"
-msgstr "Status de impressão Metabrasil: %s"
+msgid "Meta Brasil print status: %s"
+msgstr "Status de impressão Meta Brasil: %s"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_purchase_order__metabrasil_status
 #: model:ir.model.fields,help:liber_metabrasil.field_stock_picking__metabrasil_status
 msgid ""
-"Metabrasil's view of this print order, mirrored by the sync cron. Error "
-"means the last call failed -- fix the cause and use 'Send to Metabrasil' to "
+"Meta Brasil's view of this print order, mirrored by the sync cron. Error "
+"means the last call failed -- fix the cause and use 'Send to Meta Brasil' to "
 "retry."
 msgstr ""
-"A visão da Metabrasil sobre este pedido de impressão, espelhada pelo cron. "
+"A visão da Meta Brasil sobre este pedido de impressão, espelhada pelo cron. "
 "Erro significa que a última chamada falhou — corrija a causa e use 'Enviar à "
-"Metabrasil' para tentar de novo."
+"Meta Brasil' para tentar de novo."
 
 #. module: liber_metabrasil
 #: model:ir.actions.server,name:liber_metabrasil.ir_cron_metabrasil_exceptions_ir_actions_server
-msgid "Metabrasil: overdue print orders"
-msgstr "Metabrasil: pedidos de impressão atrasados"
+msgid "Meta Brasil: overdue print orders"
+msgstr "Meta Brasil: pedidos de impressão atrasados"
 
 #. module: liber_metabrasil
 #: model:mail.template,name:liber_metabrasil.mail_template_metabrasil_printing
-msgid "Metabrasil: pedido em produção"
+msgid "Meta Brasil: pedido em produção"
 msgstr ""
 
 #. module: liber_metabrasil
 #: model:mail.template,name:liber_metabrasil.mail_template_metabrasil_delivered
-msgid "Metabrasil: pedido entregue"
+msgid "Meta Brasil: pedido entregue"
 msgstr ""
 
 #. module: liber_metabrasil
 #: model:ir.actions.server,name:liber_metabrasil.ir_cron_metabrasil_prices_ir_actions_server
-msgid "Metabrasil: refresh print prices"
+msgid "Meta Brasil: refresh print prices"
 msgstr ""
 
 #. module: liber_metabrasil
 #: model:ir.actions.server,name:liber_metabrasil.ir_cron_metabrasil_sync_status_ir_actions_server
-msgid "Metabrasil: sync print order status"
-msgstr "Metabrasil: sincronizar status dos pedidos de impressão"
+msgid "Meta Brasil: sync print order status"
+msgstr "Meta Brasil: sincronizar status dos pedidos de impressão"
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
@@ -875,8 +875,8 @@ msgstr "Pedido de impressão aguardando aprovação"
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Print order cancelled by Metabrasil."
-msgstr "Pedido de impressão cancelado pela Metabrasil."
+msgid "Print order cancelled by Meta Brasil."
+msgstr "Pedido de impressão cancelado pela Meta Brasil."
 
 #. module: liber_metabrasil
 #. odoo-python
@@ -893,8 +893,8 @@ msgstr "Pedido de impressão não expedido no prazo"
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
-msgid "Print order sent to Metabrasil (reference %s)."
-msgstr "Pedido de impressão enviado à Metabrasil (referência %s)."
+msgid "Print order sent to Meta Brasil (reference %s)."
+msgstr "Pedido de impressão enviado à Meta Brasil (referência %s)."
 
 #. module: liber_metabrasil
 #. odoo-python
@@ -935,8 +935,55 @@ msgstr "Etiqueta de impressão sob demanda"
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.product_template_search_inherit_metabrasil
-msgid "Printable at Metabrasil"
-msgstr "Imprimível na Metabrasil"
+msgid "Printable at Meta Brasil"
+msgstr "Imprimível na Meta Brasil"
+
+#. module: liber_metabrasil
+#: model:ir.model.fields.selection,name:liber_metabrasil.selection__product_template__metabrasil_pod_state__out
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.product_template_search_inherit_metabrasil
+msgid "Not at Meta Brasil"
+msgstr "Fora da Meta Brasil"
+
+#. module: liber_metabrasil
+#: model:ir.model.fields.selection,name:liber_metabrasil.selection__product_template__metabrasil_pod_state__in
+msgid "At Meta Brasil"
+msgstr "Na Meta Brasil"
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.product_template_form_inherit_metabrasil
+msgid ""
+"<strong>At Meta Brasil</strong>:\n"
+"                    quoted on"
+msgstr ""
+"<strong>Na Meta Brasil</strong>:\n"
+"                    cotado em"
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.product_template_form_inherit_metabrasil
+msgid ""
+".\n"
+"                    The print prices are in the Purchase tab."
+msgstr ""
+".\n"
+"                    Os preços de impressão estão na aba Compras."
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.product_template_form_inherit_metabrasil
+msgid ""
+"<strong>Not at Meta Brasil</strong>:\n"
+"                    checked on"
+msgstr ""
+"<strong>Fora da Meta Brasil</strong>:\n"
+"                    consultado em"
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.product_template_form_inherit_metabrasil
+msgid ""
+",\n"
+"                    the printer returned no price for this ISBN."
+msgstr ""
+",\n"
+"                    a gráfica não devolveu preço para este ISBN."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_stock_picking__metabrasil_delivered_date
@@ -1003,21 +1050,21 @@ msgstr "Pedido de compra"
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_pricing_enabled
 msgid ""
 "Query /pod-api/precificacao for the production cost ladder in the print "
-"quote wizard. Leave off until Metabrasil ships the endpoint; the wizard "
+"quote wizard. Leave off until Meta Brasil ships the endpoint; the wizard "
 "shows freight either way."
 msgstr ""
 "Consulta /pod-api/precificacao para a escada de custo de produção no "
-"assistente de cotação. Deixe desligado até a Metabrasil publicar o endpoint; "
+"assistente de cotação. Deixe desligado até a Meta Brasil publicar o endpoint; "
 "o assistente mostra o frete de qualquer forma."
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
 msgid ""
 "Query the production-cost ladder (/pod-api/precificacao) in the print quote. "
-"Leave off until Metabrasil ships the endpoint."
+"Leave off until Meta Brasil ships the endpoint."
 msgstr ""
 "Consulta a escada de custo de produção (/pod-api/precificacao) na cotação de "
-"impressão. Deixe desligado até a Metabrasil publicar o endpoint."
+"impressão. Deixe desligado até a Meta Brasil publicar o endpoint."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_choose_delivery_carrier__metabrasil_option_ids
@@ -1026,20 +1073,20 @@ msgstr "Transportadoras cotadas"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_sale_order__metabrasil_freight_cost
-msgid "Raw freight quoted by Metabrasil, before the carrier margin."
+msgid "Raw freight quoted by Meta Brasil, before the carrier margin."
 msgstr ""
-"Frete bruto cotado pela Metabrasil, antes da margem do método de envio."
+"Frete bruto cotado pela Meta Brasil, antes da margem do método de envio."
 
 #. module: liber_metabrasil
 #. odoo-python
 #: code:addons/liber_metabrasil/models/metabrasil_api.py:0
 msgid ""
 "Reached %(url)s (HTTP %(code)s). The connection opened and the credentials "
-"were not refused, but Metabrasil's app returned an error for the probe "
+"were not refused, but Meta Brasil's app returned an error for the probe "
 "request. Try again; if it persists, the endpoint itself is unwell."
 msgstr ""
 "Alcançou %(url)s (HTTP %(code)s). A conexão abriu e as credenciais não foram "
-"recusadas, mas a aplicação da Metabrasil devolveu erro para o pedido de "
+"recusadas, mas a aplicação da Meta Brasil devolveu erro para o pedido de "
 "teste. Tente de novo; se persistir, o próprio endpoint está com problema."
 
 #. module: liber_metabrasil
@@ -1056,9 +1103,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
 msgid ""
-"Receipt validated automatically: Metabrasil reports the print order as %s."
+"Receipt validated automatically: Meta Brasil reports the print order as %s."
 msgstr ""
-"Recebimento validado automaticamente: a Metabrasil informa o pedido de "
+"Recebimento validado automaticamente: a Meta Brasil informa o pedido de "
 "impressão como %s."
 
 #. module: liber_metabrasil
@@ -1085,16 +1132,16 @@ msgstr "URL da API de teste (sandbox)"
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
 msgid ""
-"Send approved purchase orders to the Metabrasil printer and follow them "
+"Send approved purchase orders to the Meta Brasil printer and follow them "
 "until delivery."
 msgstr ""
-"Envia pedidos de compra aprovados à gráfica Metabrasil e os acompanha até a "
+"Envia pedidos de compra aprovados à gráfica Meta Brasil e os acompanha até a "
 "entrega."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_purchase_order__metabrasil_sent
-msgid "Sent to Metabrasil"
-msgstr "Enviado à Metabrasil"
+msgid "Sent to Meta Brasil"
+msgstr "Enviado à Meta Brasil"
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,field_description:liber_metabrasil.field_metabrasil_freight_option__service_code
@@ -1201,20 +1248,20 @@ msgstr "Teste aponta todas as chamadas para a URL de sandbox."
 #: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_partner_id
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_partner_id
 msgid ""
-"The Metabrasil vendor record. A purchase order is a print order exactly when "
+"The Meta Brasil vendor record. A purchase order is a print order exactly when "
 "its vendor is this partner (and the switch above is on)."
 msgstr ""
-"O cadastro de fornecedor da Metabrasil. Um pedido de compra é pedido de "
+"O cadastro de fornecedor da Meta Brasil. Um pedido de compra é pedido de "
 "impressão exatamente quando o fornecedor é este parceiro (e o interruptor "
 "acima está ligado)."
 
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
 msgid ""
-"The Metabrasil vendor record: a purchase order to this partner is a print "
+"The Meta Brasil vendor record: a purchase order to this partner is a print "
 "order."
 msgstr ""
-"O cadastro de fornecedor da Metabrasil: pedido de compra para este parceiro "
+"O cadastro de fornecedor da Meta Brasil: pedido de compra para este parceiro "
 "é pedido de impressão."
 
 #. module: liber_metabrasil
@@ -1230,10 +1277,10 @@ msgstr ""
 #: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_access_key
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_access_key
 msgid ""
-"The chaveCliente Metabrasil issued for this company; rides inside every "
+"The chaveCliente Meta Brasil issued for this company; rides inside every "
 "request body."
 msgstr ""
-"A chaveCliente emitida pela Metabrasil para esta empresa; vai no corpo de "
+"A chaveCliente emitida pela Meta Brasil para esta empresa; vai no corpo de "
 "toda requisição."
 
 #. module: liber_metabrasil
@@ -1250,11 +1297,11 @@ msgstr ""
 #: model:ir.model.fields,help:liber_metabrasil.field_purchase_order__metabrasil_sale_order_id
 msgid ""
 "The sale this print run serves, through the real line-to-line link -- the "
-"same one the Metabrasil payload reads for the delivery address and the "
+"same one the Meta Brasil payload reads for the delivery address and the "
 "freight."
 msgstr ""
 "A venda que esta tiragem atende, pelo vínculo real de linha a linha — o "
-"mesmo que o payload da Metabrasil lê para o endereço de entrega e para o "
+"mesmo que o payload da Meta Brasil lê para o endereço de entrega e para o "
 "frete."
 
 #. module: liber_metabrasil
@@ -1269,10 +1316,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/liber_metabrasil/models/purchase_order.py:0
 msgid ""
-"This print order was not approved within a day; Metabrasil has not received "
+"This print order was not approved within a day; Meta Brasil has not received "
 "it yet."
 msgstr ""
-"Este pedido de impressão não foi aprovado em um dia; a Metabrasil ainda não "
+"Este pedido de impressão não foi aprovado em um dia; a Meta Brasil ainda não "
 "o recebeu."
 
 #. module: liber_metabrasil
@@ -1298,10 +1345,10 @@ msgstr "Transportadora"
 #. module: liber_metabrasil
 #: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
 msgid ""
-"Validate the receipt automatically when Metabrasil reports the order shipped "
+"Validate the receipt automatically when Meta Brasil reports the order shipped "
 "or delivered."
 msgstr ""
-"Valida o recebimento automaticamente quando a Metabrasil informa o pedido "
+"Valida o recebimento automaticamente quando a Meta Brasil informa o pedido "
 "como expedido ou entregue."
 
 #. module: liber_metabrasil
@@ -1327,11 +1374,11 @@ msgstr "Nós retiramos (RETIRADA)"
 #: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_auto_validate_picking
 #: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_auto_validate_picking
 msgid ""
-"When Metabrasil reports Shipped/Delivered, validate the receipt "
+"When Meta Brasil reports Shipped/Delivered, validate the receipt "
 "automatically with their reported weight and volume count. Off = the "
 "warehouse clicks Validate as usual."
 msgstr ""
-"Quando a Metabrasil informa Expedido/Entregue, valida o recebimento "
+"Quando a Meta Brasil informa Expedido/Entregue, valida o recebimento "
 "automaticamente com o peso e o número de volumes informados. Desligado = o "
 "depósito clica Validar como sempre."
 
@@ -1385,21 +1432,21 @@ msgstr ""
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_delivery_carrier__metabrasil_service_choice
 msgid ""
-"Which of the services Metabrasil offers is preselected in the quote: the "
+"Which of the services Meta Brasil offers is preselected in the quote: the "
 "lowest price or the shortest lead time. The salesperson can still pick "
 "another transporter by hand."
 msgstr ""
-"Qual dos serviços que a Metabrasil oferece vem pré-selecionado na cotação: o "
+"Qual dos serviços que a Meta Brasil oferece vem pré-selecionado na cotação: o "
 "mais barato ou o mais rápido. O vendedor continua podendo escolher outra "
 "transportadora na mão."
 
 #. module: liber_metabrasil
 #: model:ir.model.fields,help:liber_metabrasil.field_choose_delivery_carrier__metabrasil_option_id
 msgid ""
-"Which transporter Metabrasil hands this print run to. Preset to the shipping "
+"Which transporter Meta Brasil hands this print run to. Preset to the shipping "
 "method's own rule (cheapest or fastest); change it and the freight follows."
 msgstr ""
-"A qual transportadora a Metabrasil entrega esta tiragem. Vem na regra da "
+"A qual transportadora a Meta Brasil entrega esta tiragem. Vem na regra da "
 "própria forma de entrega (mais barata ou mais rápida); troque e o frete "
 "acompanha."
 
@@ -1413,3 +1460,76 @@ msgstr "Assistente"
 msgid "codigoEncomenda in their system; the key the status cron asks about."
 msgstr ""
 "O codigoEncomenda no sistema deles; a chave que o cron de status consulta."
+
+#. module: liber_metabrasil
+#: model:ir.model.fields,field_description:liber_metabrasil.field_res_company__metabrasil_simulate_orders
+#: model:ir.model.fields,field_description:liber_metabrasil.field_res_config_settings__metabrasil_simulate_orders
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
+msgid "Simulate Orders"
+msgstr "Simular pedidos"
+
+#. module: liber_metabrasil
+#: model:ir.model.fields,help:liber_metabrasil.field_res_company__metabrasil_simulate_orders
+#: model:ir.model.fields,help:liber_metabrasil.field_res_config_settings__metabrasil_simulate_orders
+msgid "Test switch for copies of the database (dev, staging). Meta Brasil has no sandbox: the testing URL is the live API, so a print order sent from a copy is printed and shipped for real. With this on, only the known read-only calls (freight quote, print prices, status query) reach Meta Brasil; sending an order and anything else that would write on their side is recorded here and never leaves. The database-copy scripts switch it on by themselves."
+msgstr "Chave de teste para cópias do banco (dev, staging). A Meta Brasil não tem sandbox: a URL de teste é a API de verdade, e um pedido enviado de uma cópia é impresso e despachado de verdade. Ligada, só as chamadas conhecidas de leitura (cotação de frete, preços de impressão, consulta de status) chegam à Meta; enviar pedido, e tudo o mais que escreveria do lado deles, fica registrado aqui e nunca sai. Os scripts de cópia de banco a ligam sozinhos."
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.res_config_settings_view_form
+msgid "For copies of the database (dev, staging): Meta Brasil has no sandbox, so orders sent from a copy are printed for real. On = freight and prices are read from Meta Brasil, orders are only recorded here."
+msgstr "Para cópias do banco (dev, staging): a Meta Brasil não tem sandbox, e pedido enviado de uma cópia é impresso de verdade. Ligada = frete e preços vêm da Meta Brasil; os pedidos só ficam registrados aqui."
+
+#. module: liber_metabrasil
+#: model:ir.model.fields,field_description:liber_metabrasil.field_purchase_order__metabrasil_simulated
+msgid "Simulated Print Order"
+msgstr "Pedido de impressão simulado"
+
+#. module: liber_metabrasil
+#: model:ir.model.fields,help:liber_metabrasil.field_purchase_order__metabrasil_simulated
+msgid "Sent while 'Simulate Orders' was on: Meta Brasil never received it. The payload that would have gone is attached to the order, and 'Simulate Next Status' walks it through the print ladder."
+msgstr "Enviado com \"Simular pedidos\" ligado: a Meta Brasil nunca o recebeu. O conteúdo que teria sido enviado está anexado ao pedido, e \"Simular próximo status\" o leva pela escada de impressão."
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.purchase_order_form_inherit_metabrasil
+msgid "Simulate Next Status"
+msgstr "Simular próximo status"
+
+#. module: liber_metabrasil
+#: model_terms:ir.ui.view,arch_db:liber_metabrasil.purchase_order_form_inherit_metabrasil
+msgid "Simulated print order: Meta Brasil never received it. The payload that would have been sent is attached."
+msgstr "Pedido de impressão simulado: a Meta Brasil nunca o recebeu. O conteúdo que teria sido enviado está anexado."
+
+#. module: liber_metabrasil
+#. odoo-python
+#: code:addons/liber_metabrasil/models/purchase_order.py:0
+msgid "SIMULATED: nothing was sent to Meta Brasil (reference %s). The payload that would have gone is attached."
+msgstr "SIMULADO: nada foi enviado à Meta Brasil (referência %s). O conteúdo que teria sido enviado está anexado."
+
+#. module: liber_metabrasil
+#. odoo-python
+#: code:addons/liber_metabrasil/models/purchase_order.py:0
+msgid "%s is a real print order: its status comes from Meta Brasil, not from this button."
+msgstr "%s é um pedido de impressão real: o status vem da Meta Brasil, não deste botão."
+
+#. module: liber_metabrasil
+#. odoo-python
+#: code:addons/liber_metabrasil/models/product_template.py:0
+msgid ""
+"None of the selected products is a printed book (pbook), so the printer was "
+"not asked. E-books, audiobooks and products without a Metabooks type are "
+"never checked."
+msgstr ""
+"Nenhum dos produtos marcados é livro impresso (pbook), então a gráfica não "
+"foi consultada. E-books, audiolivros e produtos sem tipo Metabooks nunca são "
+"consultados."
+
+#. module: liber_metabrasil
+#. odoo-python
+#: code:addons/liber_metabrasil/models/product_template.py:0
+#, python-format
+msgid ""
+"%(not_pbook)s selected product(s) are not printed books (pbook) and were "
+"left out."
+msgstr ""
+"%(not_pbook)s produto(s) marcado(s) não são livro impresso (pbook) e ficaram "
+"de fora."

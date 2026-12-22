@@ -466,3 +466,41 @@ msgid ""
 msgstr ""
 "Fatura de fornecedor da empresa vendedora que espelha a fatura de royalties "
 "entre empresas lançada pela detentora dos contratos."
+
+#. module: liber_copyright_contracts_intercompany
+#: model:ir.model.fields,field_description:liber_copyright_contracts_intercompany.field_res_company__contract_interco_charge_from
+#: model:ir.model.fields,field_description:liber_copyright_contracts_intercompany.field_res_config_settings__contract_interco_charge_from
+msgid "Charge Sales From"
+msgstr "Cobrar Vendas a Partir de"
+
+#. module: liber_copyright_contracts_intercompany
+#: model:ir.model.fields,help:liber_copyright_contracts_intercompany.field_res_company__contract_interco_charge_from
+#: model:ir.model.fields,help:liber_copyright_contracts_intercompany.field_res_config_settings__contract_interco_charge_from
+msgid ""
+"Only royalties on sales dated on or after this day are charged to the "
+"selling companies. Older cross-company accruals still count for the author, "
+"they are just never invoiced to the seller. Empty = every accrual not "
+"charged yet, however old."
+msgstr ""
+"Só o direito autoral de vendas com data a partir deste dia é cobrado das "
+"empresas vendedoras. Os lançamentos mais antigos de vendas de outra empresa "
+"continuam valendo para o autor; apenas nunca são faturados à vendedora. "
+"Vazio = tudo o que ainda não foi cobrado, de qualquer data."
+
+#. module: liber_copyright_contracts_intercompany
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_intercompany.res_config_settings_view_form_intercompany
+msgid "Charge sales from"
+msgstr "Cobrar vendas a partir de"
+
+#. module: liber_copyright_contracts_intercompany
+#: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_intercompany.res_config_settings_view_form_intercompany
+msgid ""
+"Only royalties on sales dated on or after this day are charged to the "
+"selling companies. Older ones still count for the author, they are just "
+"never invoiced to the seller. Empty = every accrual not charged yet, however "
+"old."
+msgstr ""
+"Só o direito autoral de vendas com data a partir deste dia é cobrado das "
+"empresas vendedoras. As mais antigas continuam valendo para o autor; apenas "
+"nunca são faturadas à vendedora. Vazio = tudo o que ainda não foi cobrado, "
+"de qualquer data."

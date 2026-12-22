@@ -398,3 +398,12 @@ Página: `/liber_site/static/docs/liber_sales_dashboard.html`
 - [x] **`doc-liber_sales_dashboard-notas-sem-pedido.png`**
   - O que capturar: A lista Vendas ‣ Notas fiscais ‣ Notas sem pedido, agrupada por mês, com a coluna Valor líquido somada no rodapé
   - Legenda no manual: Notas sem pedido: cada linha é uma venda que saiu com nota sem passar por pedido — venda direta, ou uma fatura que perdeu o vínculo.
+
+
+## Capa e miolo para a Metabrasil — `liber_metabrasil_onix.html`
+
+Página: `/liber_site/static/docs/liber_metabrasil_onix.html`
+
+- [x] **`doc-liber_metabrasil_onix-secao.png`**
+  - O que capturar: Aba Compras de um livro completo, com a seção Arquivos para a Metabrasil (Capa, Miolo e a etiqueta Completos) abaixo das tiragens
+  - Legenda no manual: A seção na aba Compras: Capa e Miolo à esquerda, a situação do livro à direita.

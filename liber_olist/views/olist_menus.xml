@@ -38,4 +38,13 @@
               groups="liber_olist.group_olist_operador,base.group_system"
               sequence="78"/>
 
+    <!-- A gaveta do Estoque (pedido do dono, 12/12/2026): Produtos, Fora do
+         Olist e a comparação de saldos eram três itens soltos na barra e são
+         o mesmo assunto. Mora aqui, no arquivo que carrega primeiro, porque
+         os três filhos nascem em arquivos diferentes. -->
+    <menuitem id="menu_olist_estoque"
+              name="Estoque"
+              parent="menu_olist_root"
+              sequence="15"/>
+
 </odoo>

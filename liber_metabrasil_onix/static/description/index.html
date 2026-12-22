@@ -1,0 +1,291 @@
+<!-- GERADO por scripts/gen_module_descriptions.py a partir de
+     liber_site/static/docs/liber_metabrasil_onix.html -- não edite aqui.
+     O Odoo mostra este arquivo em Apps > Module Info. -->
+<div class="oe_container liber_manual" style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#251d2b;background:transparent;font:15px/1.7 Inter,'Segoe UI',system-ui,sans-serif;"><h1 style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;color:#251d2b;">Meta Brasil: metadados e arquivos</h1>
+      <p class="lead" style="font-size:17.5px;color:#5d5266;margin:0 0 26px;max-width:62ch;">Colocar um livro na Meta Brasil é sério: o arquivo que vai é o que a gráfica
+      imprime e o que o marketplace vende. Por isso o Liber não adivinha qual arquivo mandar.
+      Cada livro tem dois campos, <span class="field" style="font-weight:600;color:#251d2b;">Capa</span> e <span class="field" style="font-weight:600;color:#251d2b;">Miolo</span>,
+      escolhidos por uma pessoa entre os arquivos do próprio livro.</p>
+
+      <div class="callout" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;background:#f1eaf6;padding:14px 18px;margin:0 0 16px;">
+        <strong style="color:#251d2b;">Estado de hoje.</strong> Tudo está no ar: escolher capa e miolo,
+        <a href="#enviar" style="color:#6e2f91;">enviar os arquivos</a>, <a href="#metadados" style="color:#6e2f91;">enviar os metadados</a>,
+        <a href="#cancelar" style="color:#6e2f91;">indisponibilizar, cancelar e reativar</a>. O <abbr class="sigla" title="Protocolo seguro de transferência de arquivos." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">SFTP</abbr> fica desligado até
+        ser configurado; enquanto isso, cada envio termina num arquivo que você sobe no portal da
+        Meta Brasil. O formato do <abbr class="sigla" title="Padrão internacional de metadados de livros, usado entre editoras, distribuidores e livrarias." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">ONIX</abbr> segue a especificação escrita da Meta Brasil e ainda será
+        conferido com o exemplo deles.
+      </div>
+
+      <h2 id="visao-geral" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Visão geral</h2>
+      <p style="margin:0 0 12px;">O botão <span class="field" style="font-weight:600;color:#251d2b;">Arquivos</span> da ficha do livro reúne tudo o que é dele:
+      contrato, capa, miolo, a capa da edição de lançamento, a versão corrigida da semana passada.
+      Essa mistura é útil e continua igual: nada muda de lugar nem de nome no repositório.</p>
+      <p style="margin:0 0 12px;">O que ela não diz é <strong style="color:#251d2b;">qual</strong> daqueles arquivos a gráfica recebe. Um livro pode
+      ter <span class="field" style="font-weight:600;color:#251d2b;">…_CAPA.pdf</span> e <span class="field" style="font-weight:600;color:#251d2b;">…_CAPA_2.pdf</span>; um contrato
+      pode estar ligado ao mesmo título. Os dois campos respondem a essa pergunta, livro a livro.</p>
+
+      <h2 id="onde" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Onde fica</h2>
+      <p style="margin:0 0 12px;">Na ficha do livro, aba <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Compras</span>, logo abaixo das tiragens da
+      gráfica, na seção <span class="field" style="font-weight:600;color:#251d2b;">Arquivos para a Meta Brasil</span>.</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">A seção só aparece em <strong style="color:#251d2b;">livro impresso</strong> (tipo <em>pbook</em> na aba
+        Metabooks). E-book, audiolivro e serviço não vão à gráfica.</li>
+        <li style="margin:0 0 7px;">Capa, miolo e o envio dos PDFs são do <strong style="color:#251d2b;">Editorial</strong>. Os metadados, o
+        reativar, o indisponibilizar e o cancelar são do Editorial e do <strong style="color:#251d2b;">Marketing</strong>.
+        Para os demais, o resto da ficha abre normalmente.</li>
+      </ul>
+
+      <figure class="shot" style="margin:20px 0 24px;"><img src="img/doc-liber_metabrasil_onix-secao.png" alt="Aba Compras da ficha do livro, com a seção Arquivos para a Meta Brasil abaixo das tiragens: campos Capa e Miolo à esquerda e a situação do livro à direita." style="max-width:100%;display:block;margin:0 auto;border-radius:12px;border:1px solid #e5dbee;"><figcaption style="font-size:13px;color:#5d5266;margin-top:10px;text-align:center;">A seção na aba Compras: Capa e Miolo à esquerda, a situação do livro à direita.</figcaption></figure>
+
+      <h2 id="escolher" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Escolher a capa e o miolo</h2>
+      <ol class="steps" style="margin:0 0 16px 22px;padding:0;">
+        <li style="margin:0 0 7px;">Abra o livro e vá à aba <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Compras</span>.</li>
+        <li style="margin:0 0 7px;">Em <span class="field" style="font-weight:600;color:#251d2b;">Capa</span>, digite parte do nome do arquivo (por exemplo
+        <em>CAPA_2</em>). A lista mostra <strong style="color:#251d2b;">só os arquivos ligados a este livro</strong>, os
+        mesmos do botão <span class="field" style="font-weight:600;color:#251d2b;">Arquivos</span>.</li>
+        <li style="margin:0 0 7px;">Faça o mesmo em <span class="field" style="font-weight:600;color:#251d2b;">Miolo</span>.</li>
+        <li style="margin:0 0 7px;">Salve. A troca fica registrada no histórico do livro, com quem trocou e quando.</li>
+      </ol>
+      <div class="callout" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;background:#f1eaf6;padding:14px 18px;margin:0 0 16px;">
+        <strong style="color:#251d2b;">Não achou o arquivo na lista?</strong> Ele não está ligado a este livro. Abra o
+        arquivo pelo botão <span class="field" style="font-weight:600;color:#251d2b;">Arquivos</span> (ou pelo app do repositório), ligue-o
+        ao produto e volte aqui.
+      </div>
+      <p style="margin:0 0 12px;">O Liber recusa, com o motivo na tela:</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;">arquivo que não é <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr>;</li>
+        <li style="margin:0 0 7px;">arquivo de outro livro;</li>
+        <li style="margin:0 0 7px;">o mesmo arquivo como capa e como miolo.</li>
+      </ul>
+
+      <h2 id="situacao" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">A situação de cada livro</h2>
+      <p style="margin:0 0 12px;">Ao lado dos campos, uma etiqueta diz em que pé o livro está:</p>
+      <table style="border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;">
+        <thead><tr><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Situação</th><th style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;background:#f1eaf6;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:13.5px;">Quer dizer</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Completos</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Capa e miolo escolhidos.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Incompletos</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Só um dos dois.</td></tr>
+          <tr><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;"><span class="field" style="font-weight:600;color:#251d2b;">Faltando</span></td><td style="border:1px solid #e5dbee;padding:8px 12px;text-align:left;vertical-align:top;">Nenhum dos dois.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:0 0 12px;">Um arquivo escolhido deixa de contar se <strong style="color:#251d2b;">sumir do repositório</strong> (a
+      sincronização o arquiva) ou se for <strong style="color:#251d2b;">ligado a outro produto</strong>. O livro volta a
+      aparecer como pendente, e alguém escolhe de novo.</p>
+
+      <h2 id="pendentes" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Encontrar os livros pendentes</h2>
+      <p style="margin:0 0 12px;">Na lista de <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Metabooks<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Livros</span>, abra os filtros. Os
+      dois de arquivos ficam no bloco da Meta Brasil, junto de
+      <span class="field" style="font-weight:600;color:#251d2b;">Imprimível na Meta Brasil</span> e
+      <span class="field" style="font-weight:600;color:#251d2b;">Fora da Meta Brasil</span>:</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Arquivos incompletos</span>: livros impressos ainda sem capa ou sem
+        miolo escolhidos. É a lista do que falta fazer.</li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Arquivos completos</span>: capa e miolo escolhidos.</li>
+      </ul>
+      <p style="margin:0 0 12px;">O filtro vale para <strong style="color:#251d2b;">todo livro impresso</strong>, esteja ele na Meta Brasil ou não.
+      A etiqueta <span class="field" style="font-weight:600;color:#251d2b;">PoD</span> (de <span class="field" style="font-weight:600;color:#251d2b;">Imprimível na
+      Meta Brasil</span>) não entra na conta de propósito: a gráfica só cota o que já recebeu, e um
+      livro novo, ainda não enviado, nunca apareceria. Para ver só os que já estão lá, use
+      <span class="field" style="font-weight:600;color:#251d2b;">Imprimível na Meta Brasil</span> e, na lista, agrupe por
+      <span class="field" style="font-weight:600;color:#251d2b;">Arquivos Meta Brasil</span>.</p>
+      <p style="margin:0 0 12px;">Para ver tudo de uma vez, <strong style="color:#251d2b;">Agrupar por</strong>
+      <span class="field" style="font-weight:600;color:#251d2b;">Arquivos Meta Brasil</span>; na lista, a coluna opcional de mesmo nome
+      traz a etiqueta de cada livro.</p>
+
+      <h2 id="automatico" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Preenchimento automático (só sem dúvida)</h2>
+      <p style="margin:0 0 12px;">Na instalação, o Liber preencheu o que não tinha dúvida, só em livro impresso: um campo
+      vazio recebe um arquivo
+      só quando o livro tem <strong style="color:#251d2b;">exatamente um</strong> <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr>
+      com <em>CAPA</em> (ou <em>MIOLO</em>) como palavra do nome.</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">1964_CAPA.pdf</span> sozinho vira a capa.</li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">…_CAPA.pdf</span> e <span class="field" style="font-weight:600;color:#251d2b;">…_CAPA_2.pdf</span>: duas
+        versões, o campo fica vazio.</li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">…_SOBRECAPA.pdf</span> não conta como capa.</li>
+      </ul>
+      <p style="margin:0 0 12px;">Para repetir depois (livros novos, arquivos recém-ligados), marque os livros na lista e
+      use <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Ação<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: preencher capa e miolo (só sem dúvida)</span>.
+      Ela <strong style="color:#251d2b;">nunca troca uma escolha já feita</strong> e, no fim, diz quantos campos preencheu
+      e quantos deixou para uma pessoa.</p>
+
+      <h2 id="marketplace" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Vender nos marketplaces da Meta Brasil</h2>
+      <p style="margin:0 0 12px;">No topo da ficha do livro impresso, ao lado de <span class="field" style="font-weight:600;color:#251d2b;">Vendas</span> e
+      <span class="field" style="font-weight:600;color:#251d2b;">Compras</span>, a caixa <span class="field" style="font-weight:600;color:#251d2b;">Meta Brasil</span> diz se a
+      Meta Brasil vende o livro nos marketplaces:</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Marcada:</strong> o livro vai para os marketplaces
+        (<em>PublicarMarketPlace = S</em>).</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Desmarcada:</strong> o livro não vai, ou sai de lá (<em>N</em>).</li>
+      </ul>
+      <p style="margin:0 0 12px;">A mudança só chega à Meta Brasil no próximo <a href="#metadados" style="color:#6e2f91;">envio de metadados</a>
+      do livro. Todo envio diz S ou N com todas as letras: se a informação faltasse, a Meta Brasil
+      entenderia S, e desmarcar não tiraria nada de lá. Quem marca ou desmarca fica no histórico do
+      livro.</p>
+      <div class="callout" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;background:#f1eaf6;padding:14px 18px;margin:0 0 16px;">
+        <strong style="color:#251d2b;">Ponto de partida.</strong> Antes do primeiro envio de metadados de uma base, a
+        caixa é acertada pela lista do portal POD (Meus Repositórios, situação Todos, botão Excel)
+        com o script <code style="background:#f1eaf6;border:1px solid #e5dbee;border-radius:5px;padding:1px 6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;">scripts/metabrasil_acertar_pela_lista_pod.py</code>: ficam marcados os
+        livros disponíveis lá com marketplace SIM, e a Situação e o papel vêm junto. Sem esse
+        acerto, o envio mandaria N e tiraria os livros dos marketplaces.
+      </div>
+
+      <h2 id="enviar" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Enviar os arquivos à Meta Brasil</h2>
+      <p style="margin:0 0 12px;">Na ficha do livro, abra a engrenagem e escolha
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">⚙<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: enviar arquivos</span>. Para vários livros de
+      uma vez, marque-os na lista e use
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Ação<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: enviar arquivos</span>.</p>
+      <ol style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Escolha o que vai:</strong> <span class="field" style="font-weight:600;color:#251d2b;">Capa e miolo</span>,
+        <span class="field" style="font-weight:600;color:#251d2b;">Só capa</span> ou <span class="field" style="font-weight:600;color:#251d2b;">Só miolo</span>. Corrigiu uma
+        página? Mande só o miolo.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Confira a lista.</strong> Cada livro aparece com o
+        <abbr class="sigla" title="International Standard Book Number: o número internacional que identifica cada edição de livro." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">ISBN</abbr> e os arquivos escolhidos. Os que não podem ir ficam em vermelho, com o
+        motivo em <span class="field" style="font-weight:600;color:#251d2b;">Barrado porque</span>: sem <abbr class="sigla" title="International Standard Book Number: o número internacional que identifica cada edição de livro." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">ISBN</abbr> válido, capa ou
+        miolo não escolhido, arquivo arquivado. Esses ficam de fora; os outros seguem.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">SFTP ou .zip.</strong> Com o SFTP ligado, a caixa
+        <span class="field" style="font-weight:600;color:#251d2b;">Enviar por SFTP quando pronto</span> já vem marcada: os arquivos vão
+        direto para a Meta Brasil. Desmarcada, o Liber prepara um <span class="field" style="font-weight:600;color:#251d2b;">.zip</span>
+        para você baixar.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Clique em <span class="field" style="font-weight:600;color:#251d2b;">Preparar envio</span>.</strong> A tela volta na
+        hora, com o envio <span class="field" style="font-weight:600;color:#251d2b;">Na fila</span>: o resto acontece em segundo plano, e
+        você pode sair da tela. O Liber baixa os <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr>s do repositório, recusa o que não for
+        <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr> de verdade, renomeia para <span class="field" style="font-weight:600;color:#251d2b;">ISBN_CAPA.pdf</span> e
+        <span class="field" style="font-weight:600;color:#251d2b;">ISBN_MIOLO.pdf</span>, e manda por SFTP ou monta o
+        <span class="field" style="font-weight:600;color:#251d2b;">.zip</span>. Quando termina, chega um aviso na sua caixa de entrada do
+        Odoo. Até 100 livros por envio pelo SFTP, ou 25 num <span class="field" style="font-weight:600;color:#251d2b;">.zip</span>.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Pelo SFTP</strong>, o envio já fica <span class="field" style="font-weight:600;color:#251d2b;">Enviado</span>, com o
+        registro de para onde foi cada arquivo. <strong style="color:#251d2b;">Pelo .zip</strong>, clique em
+        <span class="field" style="font-weight:600;color:#251d2b;">Baixar</span>, suba no portal da Meta Brasil
+        (<span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Configurações<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Importar Onix</span>) e depois em
+        <span class="field" style="font-weight:600;color:#251d2b;">Marcar como enviado</span>: gerar não é entregar.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Se der erro</strong> (arquivo que saiu do repositório, arquivo que não é
+        <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr>, conexão recusada), o envio fica como <span class="field" style="font-weight:600;color:#251d2b;">Erro</span>, com o
+        motivo, e nada é marcado como enviado. Corrija e clique em
+        <span class="field" style="font-weight:600;color:#251d2b;">Tentar de novo</span>.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Confira no portal.</strong> A Meta Brasil não devolve arquivo de retorno: o
+        botão <span class="field" style="font-weight:600;color:#251d2b;">Conferir no portal POD</span>, no envio e na seção da ficha do
+        livro, abre o portal deles em Repositórios. O motivo de um erro fica no detalhe do título,
+        na última aba.</li>
+      </ol>
+      <p style="margin:0 0 12px;">Cada envio fica em <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Meta Brasil<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Envios</span>,
+      numerado (MB/2026/0001), com uma linha por arquivo: o livro, o nome na Meta Brasil, o nome
+      original e a revisão no repositório. Na ficha do livro, o botão
+      <span class="field" style="font-weight:600;color:#251d2b;">Envios à Meta Brasil</span> mostra só os dele, e o histórico do livro
+      registra cada pacote gerado e enviado. É assim que se responde, meses depois, qual miolo a
+      Meta Brasil tem.</p>
+      <div class="callout" style="border:1px solid #e5dbee;border-left:4px solid #6e2f91;border-radius:10px;background:#f1eaf6;padding:14px 18px;margin:0 0 16px;">
+        <strong style="color:#251d2b;">Quem pode enviar.</strong> Ao preparar, o Liber confere o seu acesso às pastas
+        dos arquivos: se você não lê a pasta, o envio é recusado ali mesmo, antes de entrar na
+        fila.
+      </div>
+
+      <h2 id="menu" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Tudo num bloco do menu</h2>
+      <p style="margin:0 0 12px;">No menu da engrenagem <span class="field" style="font-weight:600;color:#251d2b;">⚙</span> da ficha, e no menu
+      <span class="field" style="font-weight:600;color:#251d2b;">Ação</span> da lista de livros, as ações da Meta Brasil ficam no fim,
+      depois de uma linha, sob o título <strong style="color:#251d2b;">Meta Brasil</strong>:</p>
+      <ol style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Enviar arquivos</span></li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Enviar metadados</span></li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Reativar</span></li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Indisponibilizar</span></li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Cancelar</span></li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Preencher capa e miolo (só sem dúvida)</span></li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Consultar Meta Brasil</span>: consulta agora, na Meta Brasil, o preço de
+        impressão dos livros marcados (a mesma varredura que roda sozinha de tempos em tempos; ver
+        <a href="/liber_site/static/docs/liber_metabrasil.html" target="_blank" rel="noopener" style="color:#6e2f91;">Impressão sob demanda</a>).</li>
+      </ol>
+      <p style="margin:0 0 12px;">Na busca de comandos do Odoo, elas aparecem com o nome inteiro ("Meta Brasil: enviar
+      arquivos"...).</p>
+
+      <h2 id="metadados" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Enviar os metadados (e reativar)</h2>
+      <p style="margin:0 0 12px;">Os metadados são a ficha do livro para a gráfica: título, autores, medidas, peso,
+      páginas, papel, preço e a caixa do marketplace. Na ficha, use
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">⚙<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: enviar metadados</span>; para vários livros,
+      marque-os na lista e use o menu <span class="field" style="font-weight:600;color:#251d2b;">Ação</span>.</p>
+      <p style="margin:0 0 12px;">Na seção <span class="field" style="font-weight:600;color:#251d2b;">Arquivos para a Meta Brasil</span> da aba Compras ficam os dois
+      dados que só a Meta Brasil pede:</p>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Papel do miolo (Meta Brasil)</span>: um da lista fechada deles (Polen
+        80g, Offset 75g, Couche Fosco 115g...). Vem preenchido quando o
+        <span class="field" style="font-weight:600;color:#251d2b;">Papel do miolo</span> do orçamento de impressão bate com um só item
+        ("Pólen Soft 80" vira Polen 80g); senão, escolha.</li>
+        <li style="margin:0 0 7px;"><span class="field" style="font-weight:600;color:#251d2b;">Páginas coloridas</span>: zero quando o miolo é todo preto e branco.
+        O resto das páginas vai como preto e branco, e a soma fecha com o total.</li>
+      </ul>
+      <p style="margin:0 0 12px;">A janela confere cada livro e barra, com o motivo, o que falta: medidas, peso, páginas,
+      preço, papel da lista, capa e miolo escolhidos. Os barrados ficam de fora.
+      <span class="field" style="font-weight:600;color:#251d2b;">Gerar arquivo</span> monta o <span class="field" style="font-weight:600;color:#251d2b;">ONIX_AAAAMMDD.xml</span>.</p>
+      <p style="margin:0 0 12px;"><strong style="color:#251d2b;">Reativar</strong> é a mesma coisa:
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">⚙<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: reativar</span> reenvia os metadados, e é
+      assim que a Meta Brasil traz de volta um livro indisponível ou cancelado.</p>
+
+      <h2 id="cancelar" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Indisponibilizar e cancelar</h2>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">⚙<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: indisponibilizar</span> suspende o livro
+        por um tempo (<span class="field" style="font-weight:600;color:#251d2b;">UNAVAILABLE_AAAAMMDD.xml</span>).</li>
+        <li style="margin:0 0 7px;"><span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">⚙<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil: cancelar</span> é para o livro que a
+        Meta Brasil não pode mais fazer (<span class="field" style="font-weight:600;color:#251d2b;">CANCELLED_AAAAMMDD.xml</span>): ele
+        deixa de ser impresso e vendido, sai dos marketplaces, e a caixa
+        <span class="field" style="font-weight:600;color:#251d2b;">Meta Brasil</span> é desmarcada.</li>
+      </ul>
+      <p style="margin:0 0 12px;">Para esses dois basta o <abbr class="sigla" title="International Standard Book Number: o número internacional que identifica cada edição de livro." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">ISBN</abbr> válido. Os dois têm volta: reativar reenvia os
+      metadados.</p>
+
+      <h3 id="um-por-dia" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:19px;line-height:1.25;margin:28px 0 10px;color:#251d2b;">Um arquivo por dia</h3>
+      <p style="margin:0 0 12px;">Na Meta Brasil, um segundo <span class="field" style="font-weight:600;color:#251d2b;">ONIX_</span> do mesmo dia apaga o primeiro.
+      Por isso o Liber junta: um segundo envio de metadados no mesmo dia gera o arquivo do dia com
+      os livros do primeiro e os novos, e o envio anterior, se ainda não tinha ido, fica como
+      <span class="field" style="font-weight:600;color:#251d2b;">Substituído</span>. O mesmo vale para indisponibilizar e cancelar, cada
+      operação no seu arquivo.</p>
+
+      <h2 id="situacao-meta" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">A situação na Meta Brasil e o registro</h2>
+      <p style="margin:0 0 12px;">Cada envio fica em <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Meta Brasil<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Envios</span>, com
+      o tipo (Arquivos, Metadados, Indisponível, Cancelamento), quem gerou, quando, os livros e o
+      próprio arquivo anexado. Quando o envio é marcado como enviado, a
+      <span class="field" style="font-weight:600;color:#251d2b;">Situação na Meta Brasil</span> de cada livro muda: metadados deixam
+      <span class="field" style="font-weight:600;color:#251d2b;">Ativo</span>, indisponibilizar deixa <span class="field" style="font-weight:600;color:#251d2b;">Indisponível</span>,
+      cancelar deixa <span class="field" style="font-weight:600;color:#251d2b;">Cancelado</span>. Gerar o arquivo não muda nada: a
+      Meta Brasil só fica sabendo quando ele chega lá. Na lista de produtos, agrupe por
+      <span class="field" style="font-weight:600;color:#251d2b;">Situação na Meta Brasil</span> para ver todos de uma vez.</p>
+
+      <h2 id="sftp" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Envio direto por SFTP</h2>
+      <p style="margin:0 0 12px;">Com o <abbr class="sigla" title="Protocolo seguro de transferência de arquivos." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">SFTP</abbr> ligado, o envio ganha o botão <span class="field" style="font-weight:600;color:#251d2b;">Enviar por SFTP</span>:
+      o arquivo vai direto para a raiz da conta na Meta Brasil (os PDFs do pacote vão um a um)
+      e o envio é marcado como enviado. Se a conexão falha, nada muda e o envio continua esperando.</p>
+      <p style="margin:0 0 12px;">Quem administra o Liber liga o SFTP em
+      <span class="menupath" style="display:inline-block;background:#f1eaf6;border:1px solid #e5dbee;border-radius:6px;padding:1px 8px;font-size:13.5px;color:#251d2b;white-space:nowrap;">Configurações<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Meta Brasil<i style="font-style:normal;color:#6e2f91;margin:0 4px;font-weight:700;">‣</i>Metadados e arquivos (SFTP)</span>:
+      marque <span class="field" style="font-weight:600;color:#251d2b;">Enviar por SFTP</span>, preencha servidor, porta, usuário e senha
+      (a conta que a Meta Brasil deu) e clique em <span class="field" style="font-weight:600;color:#251d2b;">Testar SFTP</span>, que só
+      conecta e mostra o que há na pasta, sem enviar nada. Desmarcada a caixa, o SFTP fica
+      desligado mesmo com o resto preenchido: é assim que as cópias de teste da base
+      nunca falam com a gráfica.</p>
+
+      <h2 id="limitacoes" style="font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.2;margin:40px 0 12px;padding-top:18px;border-top:1px solid #e5dbee;color:#251d2b;">Limitações conhecidas</h2>
+      <ul style="margin:0 0 14px 22px;padding:0;">
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">A aceitação se confere no portal.</strong> A Meta Brasil não devolve arquivo de
+        retorno: se um título foi recusado, o motivo está no portal POD (botão
+        <span class="field" style="font-weight:600;color:#251d2b;">Conferir no portal POD</span>).</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">O formato ainda será conferido.</strong> O ONIX segue a especificação escrita da
+        Meta Brasil; o exemplo de XML deles ainda não chegou. Até lá, confira o primeiro arquivo com
+        eles antes de mandar muitos livros.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">A orelha ainda não vai.</strong> A Meta Brasil não informou a marcação; quando
+        informar, o tamanho sai da <span class="field" style="font-weight:600;color:#251d2b;">Largura da orelha</span> do orçamento.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">Mudança feita no portal não volta.</strong> Se alguém reativar ou cancelar um
+        livro direto no portal da Meta Brasil, a Situação no Liber fica desatualizada.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">A lista só traz arquivos ligados ao livro.</strong> Arquivo solto no repositório
+        precisa ser ligado ao produto antes.</li>
+        <li style="margin:0 0 7px;"><strong style="color:#251d2b;">O Liber não abre o <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr> para conferir.</strong>
+        O envio confere que é um <abbr class="sigla" title="Portable Document Format: o arquivo fechado, pronto para impressão." style="text-decoration:none;border-bottom:1px dotted #8a4bad;cursor:help;">PDF</abbr>, mas não conta páginas nem mede: quem escolhe responde por isso.</li>
+      </ul>
+
+      <div class="seealso" style="border:1px solid #e5dbee;border-radius:12px;background:#f1eaf6;padding:16px 20px;margin:32px 0 0;">
+        <strong style="font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#5d5266;">Ver também</strong>
+        <ul style="margin:0 0 14px 22px;padding:0;">
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_metabrasil.html" target="_blank" rel="noopener" style="color:#6e2f91;">Impressão sob demanda (Meta Brasil)</a>: preço por
+          tiragem, frete e pedidos de impressão.</li>
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_cloud_files.html" target="_blank" rel="noopener" style="color:#6e2f91;">O chassi dos arquivos na nuvem</a>: como os arquivos se ligam ao
+          livro e quem os vê.</li>
+          <li style="margin:0 0 7px;"><a href="/liber_site/static/docs/liber_print_quote.html" target="_blank" rel="noopener" style="color:#6e2f91;">Cotação de impressão</a>: a ficha técnica que a
+          gráfica lê.</li>
+        </ul>
+      </div><p style="margin:28px 0 0;padding-top:14px;border-top:1px solid #e5dbee;font-size:13px;color:#5d5266;">Manual completo, com busca e as demais páginas: <a href="/liber_site/static/docs/liber_metabrasil_onix.html" target="_blank" rel="noopener" style="color:#6e2f91;">Meta Brasil: metadados e arquivos</a>.</p></div>

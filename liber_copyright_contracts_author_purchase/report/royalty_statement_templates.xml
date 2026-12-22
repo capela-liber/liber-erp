@@ -12,7 +12,7 @@
                     <td><strong>Books bought (paid with royalties)</strong></td>
                     <td class="text-end"><span t-esc="-st['book_purchases_offset']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
                 </tr>
-                <tr style="border-top: 2px solid #000;">
+                <tr class="edlab-net">
                     <td><strong>Net to receive</strong></td>
                     <td class="text-end"><strong><span t-esc="st['net_after_purchases']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></strong></td>
                 </tr>
@@ -27,9 +27,9 @@
 
         <xpath expr="//t[@t-if=&quot;st['advances']&quot;]" position="before">
             <t t-if="st.get('book_purchases')">
-                <div style="margin-top: 24px;">
-                    <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">book purchases</div>
-                    <table class="table table-sm o_main_table royalty-table">
+                <div class="edlab-section">
+                    <div class="edlab-label">book purchases</div>
+                    <table class="table table-sm o_main_table o_ignore_layout_styling edlab-table royalty-table">
                         <thead>
                             <tr>
                                 <th>Date</th>

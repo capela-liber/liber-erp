@@ -1,0 +1,7 @@
+// O caminhão na aba Itens do pedido do Olist: o livro que segue em dropship.
+// Âmbar, como a faixa do topo; a cor vem daqui pelo mesmo motivo do ícone
+// do depósito no liber_olist_sac (o estilo dos botões da lista sobrepõe).
+.o_list_renderer .o_dropship_falta_enviar,
+.o_list_renderer .o_dropship_falta_enviar .fa {
+    color: $warning !important;
+}

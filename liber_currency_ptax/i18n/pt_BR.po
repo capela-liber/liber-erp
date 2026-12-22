@@ -1,0 +1,123 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* liber_currency_ptax
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 21:48+0000\n"
+"PO-Revision-Date: 2026-12-14 21:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "Could not read the PTAX from the Banco Central: %s"
+msgstr "Não foi possível ler a PTAX do Banco Central: %s"
+
+#. module: liber_currency_ptax
+#: model:ir.model,name:liber_currency_ptax.model_res_currency
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: liber_currency_ptax
+#: model:ir.model.fields,field_description:liber_currency_ptax.field_res_currency__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: liber_currency_ptax
+#: model_terms:ir.ui.view,arch_db:liber_currency_ptax.view_currency_tree_ptax
+msgid "Fetch PTAX"
+msgstr "Buscar PTAX"
+
+#. module: liber_currency_ptax
+#: model:ir.model.fields,field_description:liber_currency_ptax.field_res_currency__id
+msgid "ID"
+msgstr "ID"
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "Not quoted by the BCB: %s."
+msgstr "Sem cotação no BCB: %s."
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid ""
+"Nothing else will try before next Saturday: type the rate by hand or press "
+"Fetch PTAX in Accounting > Configuration > Currencies."
+msgstr "Nada mais tenta antes do próximo sábado: lance a taxa à mão ou aperte Buscar PTAX em Faturamento > Configuração > Moedas."
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "PTAX"
+msgstr "PTAX"
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "PTAX rates recorded: %s."
+msgstr "Taxas PTAX gravadas: %s."
+
+#. module: liber_currency_ptax
+#: model:ir.actions.server,name:liber_currency_ptax.ir_cron_ptax_weekly_ir_actions_server
+msgid "PTAX: weekend exchange rates (BCB)"
+msgstr "PTAX: câmbio do fim de semana (BCB)"
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "Sunday will try again."
+msgstr "O domingo tenta de novo."
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "The BCB returned no PTAX for %(codes)s between %(start)s and %(end)s."
+msgstr "O BCB não devolveu PTAX de %(codes)s entre %(start)s e %(end)s."
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid ""
+"The PTAX fetch from the Banco Central failed on %(day)s: %(error)s. "
+"%(retry)s"
+msgstr "A busca da PTAX no Banco Central falhou em %(day)s: %(error)s. %(retry)s"
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid ""
+"The PTAX of last week was NOT recorded over the weekend (last successful "
+"fetch: %(last)s). Exchange rates may be stale: press Fetch PTAX in "
+"Accounting > Configuration > Currencies, or check the cron \"PTAX: weekend "
+"exchange rates (BCB)\"."
+msgstr "A PTAX da semana passada NÃO foi gravada no fim de semana (última busca com sucesso: %(last)s). O câmbio pode estar desatualizado: aperte Buscar PTAX em Faturamento > Configuração > Moedas, ou confira o cron \"PTAX: câmbio do fim de semana (BCB)\"."
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid ""
+"The real (BRL) has a global exchange rate other than 1 (%(day)s): the PTAX "
+"needs the real as the base currency."
+msgstr "O real (BRL) tem uma taxa de câmbio global diferente de 1 (%(day)s): a PTAX precisa do real como moeda base."
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "never"
+msgstr "nunca"
+
+#. module: liber_currency_ptax
+#. odoo-python
+#: code:addons/liber_currency_ptax/models/res_currency.py:0
+msgid "none"
+msgstr "nenhuma"

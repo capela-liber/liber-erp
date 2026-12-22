@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_olist_order_tempo_user,olist.order.tempo.user,model_olist_order_tempo,base.group_user,1,0,0,0
+access_olist_order_coluna_user,olist.order.coluna.user,model_olist_order_coluna,base.group_user,1,0,0,0
+access_olist_order_coluna_operador,olist.order.coluna.operador,model_olist_order_coluna,liber_olist.group_olist_operador,1,1,1,1
+access_olist_order_coluna_manager,olist.order.coluna.manager,model_olist_order_coluna,base.group_system,1,1,1,1

@@ -28,6 +28,10 @@
                             </div>
                         </div>
                     </setting>
+                    <setting string="Statement e-mail"
+                             help="Printed in the statement's footer, with the phone, the site and the CNPJ. Empty: the company's e-mail.">
+                        <field name="edlab_statement_email" placeholder="direitos@..."/>
+                    </setting>
                     <setting string="Letterhead height"
                              help="Top margin of the statement: the letterhead is drawn in it and the body starts below. Must stay above the window.">
                         <div class="content-group">

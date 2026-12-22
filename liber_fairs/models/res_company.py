@@ -58,6 +58,11 @@ class ResCompany(models.Model):
         'res.users', string='Events responsible',
         help="Who answers for the fairs team. Every new event starts with "
              "this person, and each event may change it.")
+    fair_team_id = fields.Many2one(
+        'crm.team', string='Sales channel for events',
+        help="The sales channel every new event starts with, and each event "
+             "may change it. Left empty, the event looks for a channel "
+             "named after fairs or events.")
 
     def _fair_warehouse(self):
         self.ensure_one()

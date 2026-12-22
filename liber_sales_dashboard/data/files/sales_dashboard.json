@@ -455,10 +455,11 @@
        "domain": [
         [
          "state",
-         "in",
+         "not in",
          [
-          "sale",
-          "done"
+          "draft",
+          "sent",
+          "cancel"
          ]
         ]
        ],
@@ -621,10 +622,11 @@
        "domain": [
         [
          "state",
-         "in",
+         "not in",
          [
-          "sale",
-          "done"
+          "draft",
+          "sent",
+          "cancel"
          ]
         ]
        ],
@@ -688,10 +690,11 @@
        "domain": [
         [
          "state",
-         "in",
+         "not in",
          [
-          "sale",
-          "done"
+          "draft",
+          "sent",
+          "cancel"
          ]
         ]
        ],
@@ -756,10 +759,11 @@
        "domain": [
         [
          "state",
-         "in",
+         "not in",
          [
-          "sale",
-          "done"
+          "draft",
+          "sent",
+          "cancel"
          ]
         ]
        ],
@@ -898,10 +902,11 @@
    "domain": [
     [
      "state",
-     "in",
+     "not in",
      [
-      "sale",
-      "done"
+      "draft",
+      "sent",
+      "cancel"
      ]
     ]
    ],
@@ -1108,10 +1113,11 @@
    "domain": [
     [
      "state",
-     "in",
+     "not in",
      [
-      "sale",
-      "done"
+      "draft",
+      "sent",
+      "cancel"
      ]
     ]
    ],
@@ -1312,10 +1318,11 @@
     ],
     [
      "state",
-     "in",
+     "not in",
      [
-      "sale",
-      "done"
+      "draft",
+      "sent",
+      "cancel"
      ]
     ]
    ],
@@ -1375,10 +1382,11 @@
     ],
     [
      "state",
-     "in",
+     "not in",
      [
-      "sale",
-      "done"
+      "draft",
+      "sent",
+      "cancel"
      ]
     ]
    ],

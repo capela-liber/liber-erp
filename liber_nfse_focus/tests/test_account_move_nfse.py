@@ -217,6 +217,44 @@ class TestAccountMoveNfse(AccountTestInvoicingCommon):
         with self._com_focus(FakeNfseClient()), self.assertRaises(UserError):
             fatura.action_nfse_emitir()
 
+    # -- livro digital: serviço no estoque, livro na nota -----------------
+    def _livro_digital(self, tipo='ebook'):
+        """Ficha que o liber_metabooks_integration tornou `service`."""
+        if 'metabooks_product_type' not in self.env['product.template']._fields:
+            self.skipTest("liber_metabooks_integration não instalado: não há "
+                          "tipo de livro para marcar o digital")
+        # o tipo de livro é dado de referência do Metabooks: só o grupo dele cria
+        BookType = self.env['metabooks.book.type'].sudo()
+        book_type = (BookType.search([('name', '=', tipo)], limit=1)
+                     or BookType.create({'name': tipo}))
+        ficha = self.env['product.template'].create({
+            'name': 'Livro digital (%s)' % tipo, 'type': 'consu',
+            'list_price': 30.0, 'metabooks_product_type': book_type.id})
+        # a premissa do defeito: o digital É serviço na ficha
+        self.assertEqual(ficha.type, 'service')
+        return ficha.product_variant_id
+
+    def test_fatura_so_de_ebook_nao_e_fatura_de_servico(self):
+        """A fatura mensal da Bookwire: toda `service`, e é NF-e (13/11/2026)."""
+        fatura = self._fatura(produtos=[self._livro_digital('ebook'),
+                                        self._livro_digital('abook')])
+        self.assertFalse(fatura.nfse_eh_servico)
+        fake = FakeNfseClient()
+        with self._com_focus(fake), self.assertRaises(UserError):
+            fatura.action_nfse_emitir()
+        self.assertFalse(fake.emissoes)
+        self.assertEqual(fatura.nfse_status, 'nao_enviado')
+
+    def test_ebook_junto_de_servico_tambem_nao_emite_nfse(self):
+        fatura = self._fatura(produtos=[self.servico, self._livro_digital()])
+        self.assertFalse(fatura.nfse_eh_servico)
+
+    def test_servico_de_verdade_continua_nfse(self):
+        """Edge: o tipo impresso (pbook) numa ficha de serviço não desvia."""
+        self.assertTrue(self.servico.product_tmpl_id._nfse_e_servico())
+        self.assertFalse(self.livro.product_tmpl_id._nfse_e_servico())
+        self.assertTrue(self._fatura().nfse_eh_servico)
+
     def test_cancelamento_traz_o_xml_dele(self):
         fatura = self._fatura()
         fake = FakeNfseClient()

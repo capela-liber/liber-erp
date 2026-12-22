@@ -10,6 +10,8 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.contract_tax_partner_id", readonly=False)
     contract_tax_account_id = fields.Many2one(
         related="company_id.contract_tax_account_id", readonly=False)
+    contract_tax_product_id = fields.Many2one(
+        related="company_id.contract_tax_product_id", readonly=False)
     contract_tax_journal_id = fields.Many2one(
         related="company_id.contract_tax_journal_id", readonly=False)
     contract_tax_due_day = fields.Integer(

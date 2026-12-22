@@ -232,49 +232,64 @@ class ResPartner(models.Model):
     def _edlab_special_sales_rows(self, date_from, date_to):
         """Detailed special sales of this beneficiary's works in the period.
 
-        A special sale is a discounted invoice from a configured special sales
-        team (see the company settings); this reuses the beneficiary's
-        ``_special_sales_domain`` so the rows match exactly what the "Special
-        Sales" figures count, then drills into the qualifying invoice lines.
-        One row per line: customer, invoice, work, copies, discount and net
-        amount. ``date_from`` is optional (None => from the beginning)."""
+        Read from the accruals the royalty engine booked AS special (see
+        res.company._edlab_is_special_sale), so the rows are exactly the
+        sales paid at the contract's highest percentage on the net -- an
+        invoice or a counter sale, of whatever company of the group sold it.
+        One row per sale line: customer, document, work, copies, discount
+        against the cover price and net amount. ``date_from`` is optional
+        (None => from the beginning)."""
         self.ensure_one()
-        domain = self._special_sales_domain()
-        if ("id", "=", False) in domain:
-            return []
-        if date_from:
-            domain = domain + [("invoice_date", ">=", date_from)]
-        if date_to:
-            domain = domain + [("invoice_date", "<=", date_to)]
-        moves = self.env["account.move"].sudo().search(
-            domain, order="invoice_date, name"
-        )
-        works = (
+        royalties = (
             self.env["edlab.contract.royalty.line"]
             .sudo()
             .search([("partner_id", "=", self.id)])
-            .product_id
         )
-        min_discount = self.env.company.contract_special_min_discount
+        if not royalties:
+            return []
+        domain = [
+            ("account_id", "in", royalties.analytic_account_id.ids),
+            ("edlab_is_special_sale", "=", True),
+        ]
+        if date_from:
+            domain.append(("date", ">=", date_from))
+        if date_to:
+            domain.append(("date", "<=", date_to))
+        accruals = self.env["account.analytic.line"].sudo().search(
+            domain, order="date, id"
+        )
         rows = []
-        for move in moves:
-            for line in move.invoice_line_ids:
-                if line.product_id.product_tmpl_id not in works:
-                    continue
-                if line.discount < min_discount:
-                    continue
-                qty = line.quantity
-                rows.append(
-                    {
-                        "customer": move.partner_id.display_name,
-                        "invoice": move.name,
-                        "work": edlab_work_label(line.product_id),
-                        "qty": int(qty) if qty == int(qty) else qty,
-                        "discount_label": ("%.2f" % line.discount).replace(".", ",")
-                        + "%",
-                        "amount": line.price_subtotal,
-                    }
-                )
+        for accrual in accruals:
+            line = accrual.edlab_source_move_line_id
+            pos_line = (
+                accrual.edlab_source_pos_line_id
+                if "edlab_source_pos_line_id" in accrual._fields
+                else False
+            )
+            if line:
+                customer, ref = line.move_id.partner_id, line.move_id.name
+                product, qty, net = line.product_id, line.quantity, line.price_subtotal
+                discount = line.discount
+            elif pos_line:
+                customer, ref = pos_line.order_id.partner_id, pos_line.order_id.name
+                product, qty, net = pos_line.product_id, pos_line.qty, pos_line.price_subtotal
+                discount = pos_line.discount
+            else:
+                continue
+            off = accrual.company_id._edlab_cover_discount({
+                "product": product, "quantity": qty,
+                "price_subtotal": net, "discount": discount,
+            })
+            rows.append(
+                {
+                    "customer": customer.display_name or "",
+                    "invoice": ref,
+                    "work": edlab_work_label(product),
+                    "qty": int(qty) if qty == int(qty) else qty,
+                    "discount_label": ("%.2f" % off).replace(".", ",") + "%",
+                    "amount": net,
+                }
+            )
         return rows
 
     def _edlab_royalty_statement(self, date_to=None):
@@ -359,16 +374,20 @@ class ResPartner(models.Model):
             # on the analytic account, so _edlab_open_balance nets it out). The
             # statement was summing accruals only, so it promised the author more
             # than the bill would pay -- the two numbers have to be the same one.
-            advance_domain = [
-                ("account_id", "=", account.id),
-                ("edlab_advance_line_id", "!=", False),
-                ("date", "<=", date_to),
-            ]
-            if cutoff:
-                # An advance already settled by a past payment is not recouped
-                # twice: the cutoff entry closed everything up to that date.
-                advance_domain.append(("date", ">", cutoff))
-            recouped += sum(AnalyticLine.search(advance_domain).mapped("amount"))
+            # Each line recovers its own advance from its own royalties, never
+            # more than they earned (the leftover waits for future sales).
+            left = line._edlab_advance_left_to_recoup(date_to)
+            row_recouped = min(left, max(amount, 0.0))
+            rows[-1].update({
+                "advance_left": currency.round(left),
+                "advance_recouped": currency.round(row_recouped),
+                # The share of the advance still open, the same in any
+                # currency: what lets an advance paid in foreign currency be
+                # recovered in that currency.
+                "advance_left_ratio": (
+                    left / line.recoupable_advance if line.recoupable_advance else 0.0),
+            })
+            recouped += row_recouped
         accrued = currency.round(total)
         # Cannot recover more than what was earned: the leftover stays to be
         # recouped against future royalties.
@@ -407,6 +426,7 @@ class ResPartner(models.Model):
         )
         advances = [
             {
+                "line": line,
                 "work": edlab_work_label(line.product_id),
                 "contract": line.contract_id.name,
                 "recoupable": currency.round(line.recoupable_advance),
@@ -443,6 +463,8 @@ class ResPartner(models.Model):
             # lets the statement show the author WHY the two differ.
             "accrued": accrued,
             "advance_recouped": recouped,
+            "advance_balance": currency.round(sum(
+                r["advance_left"] - r["advance_recouped"] for r in rows)),
             "total": total,
             "irrf_pct": irrf_pct,
             "irrf": irrf,

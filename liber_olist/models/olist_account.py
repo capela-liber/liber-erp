@@ -104,6 +104,39 @@ class OlistAccount(models.Model):
              "cron, a conta está quite com a rodada e cede o tempo às outras. "
              "Uma execução manual adiantada conta para a rodada agendada "
              "seguinte.")
+    # O placar da varredura. Um livro recusado pelo Olist NÃO levanta: o loop
+    # segue, a varredura "termina", carimba `stock_push_done` e o cron sai
+    # verde. Com o token vencido, todos os livros voltariam erro e nada no
+    # Odoo diria isso fora do log do servidor. Os de "corrida" contam a
+    # varredura em curso (que atravessa várias passadas); ao terminar, viram
+    # os de "última", que é o que o vigia (`cron_vigiar_estoque`) lê.
+    stock_push_ok_corrida = fields.Integer(readonly=True, copy=False)
+    stock_push_erros_corrida = fields.Integer(readonly=True, copy=False)
+    stock_push_ok_ultima = fields.Integer(
+        "Livros enviados (última varredura)", readonly=True, copy=False)
+    stock_push_erros_ultima = fields.Integer(
+        "Livros com erro (última varredura)", readonly=True, copy=False)
+    stock_push_erro_exemplo = fields.Char(
+        "Último erro do envio", readonly=True, copy=False)
+    stock_push_mudados_desde = fields.Datetime(
+        "Movimentos enviados até", readonly=True, copy=False,
+        help="O envio de hora em hora (só os livros que se movimentaram no "
+             "Odoo) já subiu tudo o que mudou até este instante.")
+    # O envio pedido pelo botão "Subir estoque agora", em segundo plano.
+    stock_push_manual_pedido = fields.Datetime(
+        "Envio pela tela pedido em", readonly=True, copy=False)
+    stock_push_manual_fim = fields.Datetime(
+        "Último envio pela tela terminou em", readonly=True, copy=False)
+    stock_push_manual_total = fields.Integer(readonly=True, copy=False)
+    stock_push_manual_feitos = fields.Integer(readonly=True, copy=False)
+    stock_push_manual_erros = fields.Integer(readonly=True, copy=False)
+    stock_push_manual_cursor = fields.Integer(readonly=True, copy=False)
+    stock_alerta = fields.Char(
+        "Alerta de estoque em aberto", readonly=True, copy=False,
+        help="O problema que o vigia do estoque já avisou no canal "
+             "#Administrators. Guardado para avisar UMA vez por problema "
+             "(um canal que repete a mesma notícia a cada três horas é um "
+             "canal que ninguém lê) e para avisar quando ele se resolve.")
     last_catalogue_pull = fields.Datetime("Catálogo lido em", readonly=True,
                                           copy=False)
     last_stock_pull = fields.Datetime("Saldos lidos em", readonly=True,
@@ -591,9 +624,92 @@ class OlistAccount(models.Model):
     # Stock push (bulk + cron) - the write-back the products model performs
     # ------------------------------------------------------------------
     def action_push_stock(self):
-        """Button: push stock for every in-Olist product now (manual trigger)."""
+        """Botão "Subir estoque agora": PEDE o envio e volta na hora.
+
+        Antes ele subia o catálogo inteiro dentro do clique - ~450 livros a
+        ~2,2 s, a tela presa por quinze minutos, e quem desistia e clicava de
+        novo punha dois envios disputando a cota da API (14/12/2026: "API
+        Bloqueada - Excedido o número de acessos"). Agora o clique marca o
+        pedido e acorda um cron; o progresso aparece na ficha da conta.
+        """
         self.ensure_one()
-        return self._push_all_stock(interactive=True)
+        self._check_writable()
+        if self.stock_push_manual_pedido:
+            msg, tipo = _("Já há um envio em andamento: %(f)s de %(t)s "
+                          "livros.", f=self.stock_push_manual_feitos,
+                          t=self.stock_push_manual_total), 'warning'
+        else:
+            self.write({
+                'stock_push_manual_pedido': fields.Datetime.now(),
+                'stock_push_manual_fim': False,
+                'stock_push_manual_total': len(self._stock_push_products()),
+                'stock_push_manual_feitos': 0,
+                'stock_push_manual_erros': 0,
+                'stock_push_manual_cursor': 0,
+            })
+            self.env.ref('liber_olist.cron_olist_push_stock_manual'
+                         ).sudo()._trigger()
+            msg, tipo = _("Envio iniciado em segundo plano: %(t)s livros. "
+                          "O progresso aparece nesta ficha; recarregue a "
+                          "página para atualizar.",
+                          t=self.stock_push_manual_total), 'success'
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {'title': _("Olist: estoque"), 'message': msg,
+                       'type': tipo,
+                       'next': {'type': 'ir.actions.client',
+                                'tag': 'soft_reload'}},
+        }
+
+    @api.model
+    def cron_push_stock_manual(self):
+        """Executa os envios pedidos pelo botão, retomando de onde parou."""
+        contas = self.search([('stock_push_manual_pedido', '!=', False)])
+        for conta in contas:
+            try:
+                conta._push_manual()
+            except Exception as exc:  # noqa: BLE001
+                _logger.exception("Olist: envio pedido na tela falhou em "
+                                  "%s: %s", conta.name, exc)
+        pendente = sum(
+            c.stock_push_manual_total - c.stock_push_manual_feitos
+            for c in contas if c.stock_push_manual_pedido)
+        self._grava_ja(0, restantes=max(pendente, 0))
+
+    def _push_manual(self):
+        self.ensure_one()
+        self._check_writable()
+        restante = self._grava_ja()
+        cursor = self.stock_push_manual_cursor
+        products = self._stock_push_products().filtered(
+            lambda p: p.id > cursor)
+        restante = self._grava_ja(0, restantes=len(products))
+        parou = False
+        for feitos, product in enumerate(products):
+            if restante < 6:
+                parou = True
+                break
+            try:
+                status, detail = product._push_stock_to_olist(self)
+            except Exception as exc:  # noqa: BLE001
+                status, detail = 'ERR', str(exc)
+            vals = {'stock_push_manual_cursor': product.id,
+                    'stock_push_manual_feitos':
+                        self.stock_push_manual_feitos + 1}
+            if status != 'OK':
+                vals['stock_push_manual_erros'] = \
+                    self.stock_push_manual_erros + 1
+                vals['stock_push_erro_exemplo'] = ("%s: %s" % (
+                    product.default_code or product.display_name,
+                    detail))[:500]
+            self.write(vals)
+            restante = self._grava_ja(1, restantes=len(products) - feitos - 1)
+        if not parou:
+            agora = fields.Datetime.now()
+            self.write({'stock_push_manual_pedido': False,
+                        'stock_push_manual_fim': agora,
+                        'last_stock_push': agora})
 
     @api.model
     def cron_push_stock(self):
@@ -618,6 +734,82 @@ class OlistAccount(models.Model):
         pendente = sum(a._stock_push_pendente()
                        for a in accounts - falharam if not a.read_only)
         self._grava_ja(0, restantes=pendente)
+
+    @api.model
+    def cron_push_stock_mudados(self):
+        """De hora em hora: sobe só os livros que se movimentaram no Odoo.
+
+        A varredura noturna é a rede: ela acerta o catálogo inteiro uma vez
+        por dia. Mas entre uma noite e outra o Odoo vende direto, consigna e
+        bonifica - em 14/12/2026 foram ~380 exemplares saindo da prateleira
+        entre 9h e 12h - e o Olist seguia oferecendo esses livros até a noite
+        seguinte. Este cron fecha esse buraco com poucas chamadas (dezenas por
+        dia, não as ~670 da varredura).
+
+        Desarmado ao nascer, como o push noturno: é ESCRITA numa conta fiscal
+        viva. E não roda enquanto a varredura noturna estiver no meio
+        (cursor > 0): as duas disputariam a linha da conta (NOTES §20), e a
+        varredura já vai subir esses livros de qualquer jeito.
+        """
+        contas = self.search([('read_only', '=', False)])
+        if any(c.stock_push_manual_pedido for c in contas):
+            # O envio pedido na tela já sobe o catálogo inteiro; dois envios
+            # juntos estouram a cota da API (14/12/2026).
+            _logger.info("Olist: envio pela tela em curso, envio dos "
+                         "mudados fica para a próxima hora.")
+            return
+        if any(c.stock_push_cursor for c in contas):
+            _logger.info("Olist: varredura noturna em curso, envio dos "
+                         "mudados fica para a próxima hora.")
+            return
+        for conta in contas:
+            try:
+                conta._push_mudados()
+            except Exception as exc:  # uma conta não para as outras
+                _logger.exception("Olist: envio dos mudados falhou em %s: %s",
+                                  conta.name, exc)
+
+    def _stock_push_mudados_products(self, desde):
+        """Os livros desta conta com movimento concluído depois de `desde`."""
+        self.ensure_one()
+        moves = self.env['stock.move'].sudo().search([
+            ('state', '=', 'done'), ('date', '>', desde),
+            ('company_id', '=', self.company_id.id)])
+        tmpl_ids = set(moves.product_id.product_tmpl_id.ids)
+        return self._stock_push_products().filtered(
+            lambda p: p.id in tmpl_ids)
+
+    def _push_mudados(self):
+        self.ensure_one()
+        self._check_writable()
+        inicio = fields.Datetime.now()
+        desde = (self.stock_push_mudados_desde or self.stock_push_done
+                 or inicio - timedelta(days=1))
+        products = self._stock_push_mudados_products(desde)
+        restante = self._grava_ja(0, restantes=len(products))
+        ok, erros, parou = 0, 0, False
+        for feitos, product in enumerate(products):
+            if restante < 6:
+                parou = True
+                break
+            try:
+                status, _detail = product._push_stock_to_olist(self)
+            except Exception:  # noqa: BLE001 - um livro não para os outros
+                status = 'ERR'
+            if status == 'OK':
+                ok += 1
+            else:
+                erros += 1
+            restante = self._grava_ja(1, restantes=len(products) - feitos - 1)
+        if not parou:
+            # Só avança a marca quando subiu tudo: se o tempo acabou, a
+            # próxima hora refaz a lista inteira. tipo=B é balanço absoluto,
+            # então reenviar o mesmo livro é inofensivo.
+            self.stock_push_mudados_desde = inicio
+        _logger.info("Olist %s: %s livro(s) movimentado(s) desde %s, %s "
+                     "enviado(s), %s com erro%s.", self.name, len(products),
+                     desde, ok, erros, " (parou por tempo)" if parou else "")
+        return {'ok': ok, 'errors': erros, 'parou': parou}
 
     def _stock_push_products(self):
         """Os livros que esta conta sobe: os que existem no Olist, aqui."""
@@ -656,6 +848,108 @@ class OlistAccount(models.Model):
             return 0
         return len(self._stock_push_products().filtered(
             lambda p: p.id > self.stock_push_cursor))
+
+    # ------------------------------------------------------------------
+    # O vigia do estoque
+    # ------------------------------------------------------------------
+    # O alerta de cron do edlab_stack só fala quando o job LEVANTA. Os três
+    # incidentes do push foram outra coisa: em 08/2026 ele estourava o tempo
+    # (esse o alerta pegaria), mas em 11/2026 a N1-Site passou dias recebendo
+    # 14 livros em 48 h com o cron verde, e um token vencido faria cada livro
+    # voltar erro sem que nada levantasse. O sintoma comum é um só: o Olist
+    # deixa de receber o estoque inteiro. É isso que o vigia mede, pelo
+    # resultado e não pela execução.
+
+    # Uma rodada por noite; 36 h dão uma noite de folga antes de avisar.
+    VIGIA_HORAS = 36
+    # Erro em uns poucos livros é dado do item (ISBN que sumiu do Olist). Em
+    # um quinto do catálogo já é a integração.
+    VIGIA_ERROS_MIN = 5
+    VIGIA_ERROS_FRACAO = 0.2
+
+    def _quando(self, dt):
+        if not dt:
+            return _("nunca")
+        return pytz.utc.localize(dt).astimezone(
+            pytz.timezone('America/Sao_Paulo')).strftime('%d/%m %H:%M')
+
+    def _diagnostico_estoque(self, agora=None):
+        """O problema do estoque desta conta, ou None. Só lê.
+
+        Devolve (chave, nível, texto). A chave identifica o PROBLEMA, não o
+        texto: o vigia avisa quando ela muda, e o texto traz números que mudam
+        a cada rodada sem que a notícia mude.
+        """
+        self.ensure_one()
+        if self.read_only:
+            return None
+        agora = agora or fields.Datetime.now()
+        cron = self.env.ref('liber_olist.cron_olist_push_stock',
+                            raise_if_not_found=False)
+        if not cron or not cron.sudo().active:
+            return ('desarmado', 'danger', _(
+                "A ação agendada \"Olist: subir estoque (balanço)\" está "
+                "desativada, e a conta %(conta)s não está em somente-leitura: "
+                "o estoque não sobe para o Olist. Última varredura completa: "
+                "%(done)s.",
+                conta=self.name, done=self._quando(self.stock_push_done)))
+        cron = cron.sudo()
+        referencia = self.stock_push_done or self.create_date
+        if referencia and agora - referencia > timedelta(
+                hours=self.VIGIA_HORAS):
+            falta = len(self._stock_push_products().filtered(
+                lambda p: p.id > self.stock_push_cursor))
+            return ('atrasado', 'danger', _(
+                "%(conta)s: o Olist não recebe o estoque completo desde "
+                "%(done)s (último envio parcial: %(push)s). Faltam %(falta)s "
+                "livro(s) nesta varredura. Cron: próxima execução %(next)s, "
+                "%(fail)s falha(s) seguidas.",
+                conta=self.name, done=self._quando(self.stock_push_done),
+                push=self._quando(self.last_stock_push), falta=falta,
+                next=self._quando(cron.nextcall),
+                fail=cron.failure_count or 0))
+        erros, ok = self.stock_push_erros_ultima, self.stock_push_ok_ultima
+        if erros >= self.VIGIA_ERROS_MIN and \
+                erros >= (erros + ok) * self.VIGIA_ERROS_FRACAO:
+            return ('erros', 'warning', _(
+                "%(conta)s: a última varredura (%(done)s) terminou com "
+                "%(erros)s de %(total)s livro(s) recusados pelo Olist. "
+                "Exemplo: %(ex)s",
+                conta=self.name, done=self._quando(self.stock_push_done),
+                erros=erros, total=erros + ok,
+                ex=self.stock_push_erro_exemplo or "-"))
+        return None
+
+    @api.model
+    def cron_vigiar_estoque(self):
+        """Avisa no #Administrators quando o Olist deixa de receber estoque.
+
+        Uma vez por problema, e de novo quando ele se resolve. Só lê: nunca
+        religa cron nem reenvia nada — consertar é ato de gente.
+        """
+        Alert = self.env['capela.alert'].sudo() \
+            if 'capela.alert' in self.env else None
+        for conta in self.search([]):
+            achado = conta._diagnostico_estoque()
+            chave = achado and achado[0] or False
+            if chave == (conta.stock_alerta or False):
+                continue
+            if achado:
+                titulo, nivel, texto = (_("Olist: estoque desatualizado"),
+                                        achado[1], achado[2])
+            else:
+                titulo, nivel, texto = (
+                    _("Olist: estoque normalizado"), 'info',
+                    _("%(conta)s: varredura completa em %(done)s, %(ok)s "
+                      "livro(s) enviados, %(erros)s com erro.",
+                      conta=conta.name,
+                      done=conta._quando(conta.stock_push_done),
+                      ok=conta.stock_push_ok_ultima,
+                      erros=conta.stock_push_erros_ultima))
+            _logger.warning("%s - %s", titulo, texto)
+            if Alert is not None:
+                Alert._post(titulo, texto, level=nivel)
+            conta.stock_alerta = chave
 
     # ------------------------------------------------------------------
     # Espelho do catálogo (leitura) - o que alimenta a tela de comparação
@@ -1261,6 +1555,10 @@ class OlistAccount(models.Model):
         if orcado:
             cursor = self.stock_push_cursor
             products = products.filtered(lambda p: p.id > cursor)
+            if not cursor:
+                # Cursor no zero = varredura nova: o placar recomeça.
+                self.stock_push_ok_corrida = 0
+                self.stock_push_erros_corrida = 0
         if orcado:
             # O tamanho da fila, dito ANTES de qualquer envio — inclusive numa
             # passada que não envia nada. O executor dá ciclos de DEZ segundos
@@ -1289,6 +1587,11 @@ class OlistAccount(models.Model):
                 errors.append("%s: %s" % (
                     product.default_code or product.display_name, detail))
             if orcado:
+                if status == 'OK':
+                    self.stock_push_ok_corrida += 1
+                else:
+                    self.stock_push_erros_corrida += 1
+                    self.stock_push_erro_exemplo = errors[-1][:500]
                 # Gravado A CADA livro: se o tempo estourar mesmo assim, o que
                 # já subiu está salvo e a próxima rodada continua daqui.
                 self.stock_push_cursor = product.id
@@ -1299,6 +1602,8 @@ class OlistAccount(models.Model):
             # não a próxima passada desta mesma rodada (`_varreu_nesta_rodada`).
             self.stock_push_cursor = 0
             self.stock_push_done = fields.Datetime.now()
+            self.stock_push_ok_ultima = self.stock_push_ok_corrida
+            self.stock_push_erros_ultima = self.stock_push_erros_corrida
             cron_id = self.env.context.get('cron_id')
             if cron_id:
                 self.stock_push_rodada = self.env['ir.cron'].sudo().browse(

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_olist_order_form_cancel_alert" model="ir.ui.view">
+        <field name="name">olist.order.form.cancel.alert</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_sac.view_olist_order_form_sac"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="envio_cancelado" invisible="1"/>
+                <div class="alert alert-danger mb-0 o_envio_cancelado" role="alert"
+                     invisible="not envio_cancelado">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div>
+                            <strong><i class="fa fa-exclamation-triangle"/> Uma saída deste pedido foi cancelada à mão no Odoo: estes livros não vão sair. O B2C precisa agir com o cliente.</strong>
+                            <field name="envio_cancelado_texto" class="d-block mt-1"/>
+                        </div>
+                        <button name="action_dispensar_envio_cancelado" type="object"
+                                string="Dispensar" class="btn btn-sm btn-outline-danger"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_olist_order_search_cancel_alert" model="ir.ui.view">
+        <field name="name">olist.order.search.cancel.alert</field>
+        <field name="model">olist.order</field>
+        <field name="inherit_id" ref="liber_olist_sac.view_olist_order_search_sac"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Envio cancelado" name="envio_cancelado"
+                        domain="[('envio_cancelado', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

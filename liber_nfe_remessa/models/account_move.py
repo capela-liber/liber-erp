@@ -64,9 +64,8 @@ class AccountMove(models.Model):
     # automática só existe no diário de remessa. Cada lado, lido sozinho,
     # parece certo.
     #
-    # No prod de 06/09/2026 havia 3 notas de 2026 assim na Edlab Press
-    # (R$ 502 mil, entre elas a saída simbólica do FNDE lançada como venda) e
-    # 2 na n-1; o legado inteiro (2019-2023) foi lançado deste jeito, porque
+    # Havia notas assim em produção, entre elas uma saída simbólica lançada
+    # como venda; o legado inteiro (2019-2023) foi lançado deste jeito, porque
     # o Odoo 15 não tinha diário de remessa. O legado não se mexe; a porta
     # fecha para quem lança de hoje em diante -- e também para quem posta um
     # rascunho antigo, por isso a conferência mora no `action_post` além do
@@ -105,10 +104,16 @@ class AccountMove(models.Model):
     def action_post(self):
         self._exigir_diario_de_remessa()
         res = super().action_post()
+        # A baixa só vale se estiver LANÇADA. Cancelar a nota cancela a baixa
+        # (`button_cancel`), e quem reabre e reposta a mesma nota -- o
+        # caminho da tela quando a NF-e volta da SEFAZ com rejeição -- ficava
+        # com o elo apontando para uma baixa morta: o `not
+        # remessa_settle_move_id` dava falso e nenhuma baixa nova nascia. Foi
+        # o que deixou remessas de consignação cobrando o cliente.
         for move in self:
             if (move.journal_id.is_remessa
                     and move.is_sale_document(include_receipts=True)
-                    and not move.remessa_settle_move_id):
+                    and move.remessa_settle_move_id.state != 'posted'):
                 move._remessa_auto_settle()
         return res
 

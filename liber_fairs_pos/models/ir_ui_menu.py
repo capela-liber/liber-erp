@@ -45,27 +45,10 @@ class IrUiMenu(models.Model):
     def _so_equipe_de_feira(self):
         """True quando todos os grupos da pessoa vêm dos perfis de praça.
 
-        Vale com a feira aberta (o papel de atendente) e entre uma feira e
-        outra (a marca de equipe, que o Retorno não tira).
+        A conta mora em `res.users.fair_crew_only`, que as regras de registro
+        também usam: quem tem a home da praça é quem fica preso ao evento.
         """
-        atendente = self.env.ref(
-            'liber_fairs_pos.group_fair_cashier', raise_if_not_found=False)
-        supervisor = self.env.ref(
-            'liber_fairs_pos.group_fair_field', raise_if_not_found=False)
-        marca = self.env.ref(
-            'liber_fairs_pos.group_fair_crew', raise_if_not_found=False)
-        if not atendente or not supervisor or not marca:
-            return False
-        grupos = set(self.env.user._get_group_ids())
-        if atendente.id not in grupos and marca.id not in grupos:
-            return False
-        cabe = set((atendente | supervisor | marca).sudo().all_implied_ids.ids)
-        cabe.update((marca | self.env.ref('base.group_user')).ids)
-        # Recursos técnicos é chave de modo desenvolvedor, não papel.
-        tecnico = self.env.ref('base.group_no_one', raise_if_not_found=False)
-        if tecnico:
-            cabe.add(tecnico.id)
-        return grupos <= cabe
+        return self.env.user.fair_crew_only()
 
     def _visible_menu_ids(self, debug=False):
         # Sem cache próprio: o do núcleo já guarda o `super()`, e o

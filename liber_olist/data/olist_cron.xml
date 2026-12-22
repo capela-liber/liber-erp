@@ -34,6 +34,67 @@
             <field name="active" eval="False"/>
         </record>
 
+        <!-- Quem executa o botão "Subir estoque agora". O botão só marca o
+             pedido na conta e acorda este cron (_trigger); a varredura roda
+             aqui, orçada e retomável como a noturna, e o progresso fica na
+             ficha. Antes ela rodava dentro do clique e prendia a tela por
+             quinze minutos (14/12/2026).
+
+             Ativo: sem pedido marcado ele não faz nada, e só existe pedido
+             quando alguém clica - o ato de gente é o clique. -->
+        <record id="cron_olist_push_stock_manual" model="ir.cron">
+            <field name="name">Olist: subir estoque (pedido na tela)</field>
+            <field name="model_id" ref="model_olist_account"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_push_stock_manual()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Push DURANTE O DIA, só do que mudou. A varredura acima roda uma
+             vez por noite; entre uma e outra o Odoo vende direto, consigna e
+             bonifica, e o Olist seguia oferecendo esses exemplares (14/12/2026:
+             ~380 saíram da prateleira entre 9h e 12h). De hora em hora, sobe
+             só os livros com movimento concluído desde a última passada -
+             dezenas de chamadas por dia, não ~670.
+
+             DESARMADO ao nascer, pela mesma regra do push noturno: escrita
+             recorrente numa conta fiscal viva é ligada à mão. -->
+        <record id="cron_olist_push_stock_mudados" model="ir.cron">
+            <field name="name">Olist: subir estoque do que mudou (de hora em hora)</field>
+            <field name="model_id" ref="model_olist_account"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_push_stock_mudados()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="False"/>
+        </record>
+
+        <!-- O VIGIA do push acima. O alerta de cron do edlab_stack só fala
+             quando o job levanta exceção; o estoque já parou de subir três
+             vezes com o cron verde (a N1-Site recebendo 14 livros em 48 h em
+             11/2026; um token vencido faria o mesmo). Este mede o RESULTADO:
+             cron desarmado, varredura completa com mais de 36 h, ou um quinto
+             do catálogo recusado - e avisa no #Administrators, uma vez por
+             problema e outra quando ele se resolve.
+
+             Ativo ao nascer: só lê, e não escreve nada no Olist. A cada 3 h a
+             partir das 08:00 de Brasília (11:00 UTC; o nextcall é UTC), longe
+             das 02:00 do push, para não disputar a linha da conta com ele
+             (NOTES §20). -->
+        <record id="cron_olist_vigiar_estoque" model="ir.cron">
+            <field name="name">Olist: vigiar o envio de estoque</field>
+            <field name="model_id" ref="model_olist_account"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_vigiar_estoque()</field>
+            <field name="interval_number">3</field>
+            <field name="interval_type">hours</field>
+            <field name="nextcall"
+                   eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 11:00:00')"/>
+            <field name="active" eval="True"/>
+        </record>
+
         <!-- LEITURA, 4x ao dia, durante o dia. Duas coisas em cada rodada.
 
              Primeiro a janela incremental: uma chamada que devolveria os

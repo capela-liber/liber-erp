@@ -9,6 +9,8 @@ class ResConfigSettings(models.TransientModel):
     contract_interco_source_company_ids = fields.Many2many(
         related="company_id.contract_interco_source_company_ids",
         readonly=False)
+    contract_interco_charge_from = fields.Date(
+        related="company_id.contract_interco_charge_from", readonly=False)
     contract_interco_product_id = fields.Many2one(
         related="company_id.contract_interco_product_id", readonly=False)
     # The domains declared on res.company cannot be reused as-is: their

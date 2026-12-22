@@ -18,6 +18,8 @@ class ResConfigSettings(models.TransientModel):
         related='company_id.metabrasil_access_key', readonly=False)
     metabrasil_username = fields.Char(
         related='company_id.metabrasil_username', readonly=False)
+    metabrasil_simulate_orders = fields.Boolean(
+        related='company_id.metabrasil_simulate_orders', readonly=False)
     metabrasil_password = fields.Char(
         related='company_id.metabrasil_password', readonly=False)
     metabrasil_partner_id = fields.Many2one(
@@ -59,7 +61,7 @@ class ResConfigSettings(models.TransientModel):
             'tag': 'display_notification',
             'params': {
                 'type': 'info',
-                'title': _("Dropship Price"),
+                'title': _("Check Meta Brasil"),
                 'message': _(
                     "Sweep scheduled: it starts within the minute and runs in "
                     "the background. Follow it in Settings > Technical > "
@@ -70,7 +72,7 @@ class ResConfigSettings(models.TransientModel):
         }
 
     def action_metabrasil_test_connection(self):
-        """Ping Metabrasil with a read-only freight quote and report back.
+        """Ping Meta Brasil with a read-only freight quote and report back.
 
         Tests the *saved* company settings, so save the form before clicking
         if the credentials were just edited. Nothing is ever posted.
@@ -82,7 +84,7 @@ class ResConfigSettings(models.TransientModel):
             'tag': 'display_notification',
             'params': {
                 'type': result['level'],
-                'title': _("Metabrasil connection"),
+                'title': _("Meta Brasil connection"),
                 'message': result['message'],
                 'sticky': result['level'] != 'success',
             },

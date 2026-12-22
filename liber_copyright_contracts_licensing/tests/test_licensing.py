@@ -7,6 +7,7 @@ from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
 
 from .common import LicensingCommon
+from odoo.addons.liber_copyright_contracts_reports.tests.test_statement_layout import styled_tables
 
 
 @tagged("post_install", "-at_install", "copyright_licensing")
@@ -265,6 +266,8 @@ class TestLicensing(LicensingCommon, TransactionCase):
         html = html.decode()
         self.assertIn("licensing", html)
         self.assertIn("Editora Didática", html)
+        # The section's table escapes the company layout's table style.
+        self.assertEqual(styled_tables(html), [])
 
     # ------------------------------------------------------------------
     # Access

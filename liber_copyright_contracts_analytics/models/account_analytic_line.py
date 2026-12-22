@@ -70,6 +70,14 @@ class AccountAnalyticLine(models.Model):
         help="Positive side of the amount: payments/settlements.",
     )
 
+    edlab_is_special_sale = fields.Boolean(
+        string="Special Sale",
+        readonly=True,
+        copy=False,
+        help="Booked as a special sale: the contract's highest percentage on "
+        "the net invoiced amount.",
+    )
+
     @api.depends("amount")
     def _compute_edlab_split_amounts(self):
         for line in self:

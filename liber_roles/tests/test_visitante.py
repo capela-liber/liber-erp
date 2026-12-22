@@ -103,6 +103,9 @@ class TestVisitante(TransactionCase):
     EXCECOES = {
         'liber_roles': (
             'O painel de acesso exigiria base.group_system.'),
+        'liber_metabrasil_shortage': (
+            'O relatório mora em Vendas › Relatórios, que o Odoo só mostra ao '
+            'gerente de vendas; o visitante não é gerente.'),
     }
 
     def _modulos_com_manual(self):

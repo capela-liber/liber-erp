@@ -361,6 +361,54 @@ class TestIntercompanyRoyalties(TransactionCase):
             rebuilt.invoice_line_ids.price_unit, 56.0, places=2)
 
     # ------------------------------------------------------------------
+    # Who and since when may be charged
+    # ------------------------------------------------------------------
+    def test_unconfigured_source_is_never_charged(self):
+        """Accruals of a company that is NOT a configured source (booked
+        before the module, when every company's invoices were swept) must
+        not open a charge against it."""
+        inv = self._invoice(self.company_el, 80, days_ago=2)
+        self.company_he.contract_interco_source_company_ids = [(5, 0, 0)]
+        # The fill no longer reads EL invoices; book them the way the old
+        # sweep did, straight from the invoice.
+        self.royalty._book_royalties_from_invoices(inv)
+        self.assertTrue(self._accruals(), "the accrual itself stays")
+        self.assertFalse(self._pair_invoices(),
+                         "no accumulator for an unconfigured source")
+
+    def test_charge_from_skips_older_sales(self):
+        """Sales dated before "Charge Sales From" still accrue for the
+        author but are not charged to the seller; later ones are.
+        80 x 10,00 @ 7% = 56,00 (old, not charged); 10 x 10,00 @ 7% = 7,00
+        (new, charged)."""
+        today = fields.Date.today()
+        self.company_he.contract_interco_charge_from = today - timedelta(days=5)
+        old = self._invoice(self.company_el, 80, days_ago=10)
+        self.royalty._book_royalties_from_invoices(old)
+        self.assertEqual(len(self._accruals()), 1)
+        self.assertFalse(self._pair_invoices(),
+                         "only old sales: nothing to charge, no empty draft")
+        new = self._invoice(self.company_el, 10, days_ago=1)
+        self.royalty._book_royalties_from_invoices(old + new)
+        pair = self._pair_invoices()
+        self.assertEqual(len(pair), 1)
+        self.assertAlmostEqual(pair.invoice_line_ids.price_unit, 7.0, places=2)
+        by_date = self._accruals().sorted("date")
+        self.assertFalse(by_date[0].edlab_interco_move_line_id)
+        self.assertTrue(by_date[1].edlab_interco_move_line_id)
+
+    def test_removing_the_source_drops_the_draft(self):
+        """Taking a company off the source list empties and removes its
+        draft accumulator and frees the accruals it held."""
+        inv = self._invoice(self.company_el, 80, days_ago=2)
+        self.royalty._book_royalties_from_invoices(inv)
+        self.assertEqual(len(self._pair_invoices()), 1)
+        self.company_he.contract_interco_source_company_ids = [(5, 0, 0)]
+        self.royalty._book_royalties_from_invoices(inv)
+        self.assertFalse(self._pair_invoices())
+        self.assertFalse(self._accruals().edlab_interco_move_line_id)
+
+    # ------------------------------------------------------------------
     # Error / degraded paths
     # ------------------------------------------------------------------
     def test_missing_product_skips_charge(self):

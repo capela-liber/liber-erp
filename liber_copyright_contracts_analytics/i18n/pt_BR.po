@@ -378,13 +378,15 @@ msgstr ""
 #. module: liber_copyright_contracts_analytics
 #: model:ir.model.fields,help:liber_copyright_contracts_analytics.field_res_company__contract_special_min_discount
 msgid ""
-"Minimum invoice-line discount for a sale from the special sales team to "
-"count as a special sale (computed on the net amount). 0 means any discount "
-"qualifies."
+"A sale is special when its discount, measured against the cover price (the "
+"product's sales price), is ABOVE this percentage. With channels listed and 0 "
+"here, every sale of those channels is special. Special sales pay the "
+"contract's highest percentage on the net invoiced amount."
 msgstr ""
-"Desconto mínimo na linha da fatura para que uma venda do canal de vendas "
-"especiais conte como venda especial (calculada sobre o líquido). 0 significa"
-" que qualquer desconto qualifica."
+"A venda é especial quando o desconto, medido sobre o preço de capa (o preço "
+"de venda do produto), fica ACIMA deste percentual. Com canais na lista e 0 "
+"aqui, toda venda desses canais é especial. A venda especial paga o maior "
+"percentual do contrato sobre o valor líquido faturado."
 
 #. module: liber_copyright_contracts_analytics
 #: model:ir.model.fields,help:liber_copyright_contracts_analytics.field_account_analytic_line__edlab_amount_charged
@@ -768,8 +770,8 @@ msgstr "Canais de venda especiais"
 
 #. module: liber_copyright_contracts_analytics
 #: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_analytics.res_config_settings_view_form_analytics
-msgid "Sales from these channels always compute royalties on the net invoiced amount, never on the cover price, whatever the royalty line says."
-msgstr "Vendas desses times sempre calculam royalty sobre o valor líquido faturado, nunca sobre o preço de capa, independentemente do que diz a linha de royalty."
+msgid "Channels whose sales can be special. Empty: any channel. A special sale pays the contract's highest percentage on the net invoiced amount, never on the cover price."
+msgstr "Canais cujas vendas podem ser especiais. Vazio: qualquer canal. A venda especial paga o maior percentual do contrato sobre o valor líquido faturado, nunca sobre o preço de capa."
 
 #. module: liber_copyright_contracts_analytics
 #: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_analytics.res_config_settings_view_form_analytics
@@ -778,8 +780,8 @@ msgstr "Desconto mínimo"
 
 #. module: liber_copyright_contracts_analytics
 #: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_analytics.res_config_settings_view_form_analytics
-msgid "How much a line must be discounted for a sale from those teams to count as a special sale. 0 means any discount qualifies."
-msgstr "Quanto a linha precisa de desconto para uma venda desses times contar como venda especial. 0 significa qualquer desconto."
+msgid "A sale is special when its discount against the cover price is ABOVE this value. 0, with channels listed: every sale of those channels."
+msgstr "A venda é especial quando o desconto sobre o preço de capa fica ACIMA deste valor. 0, com canais na lista: toda venda desses canais."
 
 #. module: liber_copyright_contracts_analytics
 #: model_terms:ir.ui.view,arch_db:liber_copyright_contracts_analytics.res_config_settings_view_form_analytics
@@ -863,3 +865,17 @@ msgstr "Nada a zerar: este contrato não tem lançamento analítico gerado."
 #: code:addons/liber_copyright_contracts_analytics/models/contract.py:0
 msgid "%s analytic entr(ies) erased. Run \"Fill Royalty Lines\" to rebuild them."
 msgstr "%s lançamento(s) analítico(s) apagado(s). Rode \"Preencher Linhas de Royalties\" para refazê-los."
+
+#. module: liber_copyright_contracts_analytics
+#: model:ir.model.fields,field_description:liber_copyright_contracts_analytics.field_account_analytic_line__edlab_is_special_sale
+msgid "Special Sale"
+msgstr "Venda Especial"
+
+#. module: liber_copyright_contracts_analytics
+#: model:ir.model.fields,help:liber_copyright_contracts_analytics.field_account_analytic_line__edlab_is_special_sale
+msgid ""
+"Booked as a special sale: the contract's highest percentage on the net "
+"invoiced amount."
+msgstr ""
+"Lançada como venda especial: o maior percentual do contrato sobre o valor "
+"líquido faturado."

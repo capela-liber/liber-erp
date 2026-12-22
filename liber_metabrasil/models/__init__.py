@@ -8,3 +8,4 @@ from . import sale_order
 from . import purchase_order
 from . import stock_picking
 from . import delivery_carrier
+from . import res_groups

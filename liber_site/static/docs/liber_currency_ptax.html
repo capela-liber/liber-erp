@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+/* Servido por /liber_site/static/docs/, este arquivo vem com uma semana de
+   cache e o docs.js sem versão. A rota /liber/docs/ serve o mesmo arquivo sem
+   cache; quem chegar pelo caminho antigo vai para lá. */
+(function () {
+  var antigo = "/liber_site/static/docs/";
+  if (location.pathname.indexOf(antigo) === 0) {
+    location.replace("/liber/docs/" + location.pathname.slice(antigo.length) +
+                     location.search + location.hash);
+  }
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmbio pela PTAX do Banco Central — Manuais do Liber</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.png" alt="">liber<span>.</span></a>
+    <span class="doc-tag">Manuais</span>
+    <nav><a href="index.html">Índice</a><a href="../index.html">Site</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <article class="doc">
+      <div class="breadcrumb"><a href="index.html">Manuais</a><span class="sep">›</span>Gestão<span class="sep">›</span>Câmbio pela PTAX do Banco Central</div>
+      <h1>Câmbio pela PTAX do Banco Central</h1>
+      <p class="lead">Todo fim de semana o Liber busca a cotação oficial do Banco Central e a grava como câmbio do Odoo. Quem paga autor, agência ou gráfica no exterior trabalha com a taxa certa sem digitar nada.</p>
+
+      <h2 id="visao-geral">Visão geral</h2>
+      <p>O Odoo Community não atualiza o câmbio sozinho. Este módulo faz isso com a <b>PTAX</b>, a cotação de referência que o Banco Central publica todo dia útil. Ele grava a taxa de <b>venda</b> do boletim de <b>fechamento</b>; quando o dia não tem fechamento, vale o último boletim do dia.</p>
+      <ul>
+        <li><b>Que moedas.</b> Todas as ativas no Odoo que o Banco Central cota: dólar, euro, libra, franco suíço, iene, dólar canadense, dólar australiano e as coroas dinamarquesa, norueguesa e sueca.</li>
+        <li><b>Uma taxa para todas as empresas.</b> A PTAX é a mesma para todo o grupo, então a taxa é gravada sem empresa.</li>
+        <li><b>A taxa digitada à mão vence.</b> O que já está lançado num dia nunca é sobrescrito.</li>
+      </ul>
+
+      <h2 id="calendario">Quando ele busca</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Dia</th><th>O que acontece</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sábado</b></td><td>Busca as cotações da semana que passou. Se falhar, avisa na hora.</td></tr>
+          <tr><td><b>Domingo</b></td><td>Tenta de novo, só se o sábado não gravou.</td></tr>
+          <tr><td><b>Segunda</b></td><td>Se o fim de semana não gravou, avisa no canal dos administradores.</td></tr>
+          <tr><td><b>Outros dias</b></td><td>Nada.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="a-mao">Buscar agora</h2>
+      <p>Para não esperar o sábado, abra <span class="menupath">Faturamento<i>‣</i>Configuração<i>‣</i>Moedas</span> e clique em <b>Buscar PTAX</b>. O aviso na tela diz quantas taxas gravou em cada moeda e quais o Banco Central não cota. O botão aparece para o administrador do Faturamento.</p>
+      <div class="callout warn"><span class="title">Atenção</span>
+        <p>O <b>real</b> tem de ser a moeda base. Se ele tiver uma taxa global diferente de 1, o módulo recusa a busca e diz o dia da taxa errada, em vez de misturar duas bases.</p>
+      </div>
+
+      <h2 id="onde-usa">Onde essa taxa aparece</h2>
+      <p>Na <a href="liber_copyright_contracts_reports.html">prestação de contas</a> de quem recebe em outra moeda: o cálculo é feito na moeda da empresa, e a conversão entra só na impressão, com a taxa escrita na nota do extrato. Vale também para qualquer fatura em moeda estrangeira do Odoo.</p>
+
+      <div class="seealso">
+        <strong>Ver também</strong>
+        <ul>
+          <li><a href="liber_copyright_contracts_reports.html">Prestação de contas</a>: o extrato na moeda do favorecido.</li>
+        </ul>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </article>
+  </div>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

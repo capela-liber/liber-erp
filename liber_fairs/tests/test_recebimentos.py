@@ -13,7 +13,7 @@ em aberto, e é melhor do que um exemplar que ninguém sabe que faltou.
 from datetime import date
 
 from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged('post_install', '-at_install', 'liber_fairs')
@@ -22,6 +22,9 @@ class TestRecebimentos(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions read English messages: do not inherit the language
+        # of whoever runs the suite.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.warehouse = cls.env['stock.warehouse'].search(
             [('company_id', '=', cls.company.id)], limit=1)
@@ -152,7 +155,7 @@ class TestRecebimentos(TransactionCase):
         dia.line_ids.qty_counted = 6
         dia.action_close()
 
-        saida_de_volta = fair.action_return()
+        saida_de_volta = fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(saida_de_volta.fair_operation, 'return_dispatch')
         self.assertEqual(saida_de_volta.state, 'done',
                          "O clique em Retorno já tira a carga da mesa")
@@ -403,3 +406,64 @@ class TestPerdaNoTransito(TestRecebimentos):
                          "para tirar")
         self.assertEqual(self._no_transito(fair), 3,
                          "E o trânsito continua com os três da conferência")
+
+
+@tagged('post_install', '-at_install', 'liber_fairs')
+class TestChegadaComTituloQueNaoSaiu(TransactionCase):
+    """O título que o armazém não despachou tem a linha CANCELADA na chegada.
+
+    24/11/2026, no prod, FEIRA/REC/2026/00004 (167 títulos): "Conferir a
+    carga" dava "Não é possível alterar uma movimentação de estoque
+    cancelada". O conferir gravava quantidade em todas as linhas, inclusive
+    nas canceladas pelo `_ajustar_a_perna_seguinte`.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        company = cls.env.company
+        armazem = cls.env['stock.warehouse'].search(
+            [('company_id', '=', company.id)], limit=1)
+        cls.saiu, cls.ficou = cls.env['product.product'].create([{
+            'name': nome, 'type': 'consu', 'is_storable': True,
+            'standard_price': 10.0} for nome in ('Título que saiu',
+                                                 'Título que ficou')])
+        cls.env['stock.quant']._update_available_quantity(
+            cls.saiu, armazem.lot_stock_id, 50)
+        cls.fair = cls.env['event.fair'].create({
+            'name': 'Feira da linha cancelada',
+            'date_start': date(2026, 11, 24), 'date_end': date(2026, 11, 24),
+            'company_id': company.id,
+            'line_ids': [(0, 0, {'product_id': p.id, 'qty_planned': 5})
+                         for p in (cls.saiu, cls.ficou)]})
+        cls.fair.action_plan()
+        saida = cls.fair.action_ship()
+        saida.action_assign()
+        for move in saida.move_ids:
+            # O armazém não achou o segundo título: ele não sai.
+            move.quantity = move.product_uom_qty if move.product_id == cls.saiu else 0
+            move.picked = True
+        saida.with_context(
+            skip_backorder=True,
+            picking_ids_not_to_backorder=saida.ids).button_validate()
+        cls.chegada = cls.fair.picking_ids.filtered(
+            lambda p: p.fair_is_arrival and p.state not in ('done', 'cancel'))
+
+    def test_a_linha_do_que_nao_saiu_esta_cancelada(self):
+        cancelada = self.chegada.move_ids.filtered(
+            lambda m: m.product_id == self.ficou)
+        self.assertEqual(cancelada.state, 'cancel')
+
+    def test_conferir_a_carga_ignora_a_linha_cancelada(self):
+        acao = self.chegada.action_open_fair_check()
+        assistente = Form(self.env[acao['res_model']].with_context(
+            **acao['context']))
+        self.assertEqual(len(assistente.line_ids), 1,
+                         "Só o título que saiu entra na conferência")
+        assistente.save().action_confirm()
+        self.assertEqual(self.chegada.state, 'done')
+        self.assertEqual(self.fair.qty_sent, 5)
+
+    def test_confirmar_pela_lista_ignora_a_linha_cancelada(self):
+        self.chegada.action_fair_check()
+        self.assertEqual(self.chegada.state, 'done')

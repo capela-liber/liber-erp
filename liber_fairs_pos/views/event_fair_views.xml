@@ -12,7 +12,11 @@
                         help="Opens one Point of Sale register per operator. They sell the copies on the table, not the warehouse stock."/>
             </button>
             <div name="button_box" position="inside">
-                <button name="action_view_pos_orders" type="object"
+                <!-- 25/11/2026: abre a análise das vendas (planilha, gráfico e
+                     lista, por dia e por livro), não mais a lista de
+                     pedidos ("o relatório mostra a venda por caixa, mas não
+                     mostra os produtos"). Os pedidos seguem pelo Saldo. -->
+                <button name="action_view_sales_by_title" type="object"
                         class="oe_stat_button" icon="fa-shopping-basket"
                         invisible="pos_order_count == 0">
                     <field name="pos_order_count" widget="statinfo"
@@ -252,6 +256,90 @@
                 <field name="bill_id"/>
                 <field name="currency_id" column_invisible="1"/>
             </list>
+        </field>
+    </record>
+
+    <!-- O TOTAL VENDIDO EM REAIS NA LISTA DE EVENTOS (25/11/2026), ao lado
+         do "Vendido" em exemplares. É o mesmo número do Saldo; campo
+         calculado que já existia, sem campo novo. -->
+    <record id="view_event_fair_list_pos" model="ir.ui.view">
+        <field name="name">event.fair.list.pos</field>
+        <field name="model">event.fair</field>
+        <field name="inherit_id" ref="liber_fairs.view_event_fair_list"/>
+        <field name="arch" type="xml">
+            <field name="qty_sold" position="after">
+                <field name="company_currency_id" column_invisible="1"/>
+                <field name="pos_amount_total" string="Total sold"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- AS VENDAS DA FEIRA, POR DIA E POR LIVRO (25/11/2026). Três visões
+         da Análise de pedidos do PDV e uma busca com os agrupamentos à mão.
+         O recorte na feira vem da ação (event.fair.action_view_sales_by_title). -->
+    <record id="view_report_pos_order_pivot_fair" model="ir.ui.view">
+        <field name="name">report.pos.order.pivot.fair</field>
+        <field name="model">report.pos.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales by day and title" sample="1">
+                <field name="date" interval="day" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="product_qty" type="measure"/>
+                <field name="price_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_report_pos_order_graph_fair" model="ir.ui.view">
+        <field name="name">report.pos.order.graph.fair</field>
+        <field name="model">report.pos.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <graph string="Sales by day and title" type="bar" order="desc" sample="1">
+                <field name="product_id"/>
+                <field name="product_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_report_pos_order_list_fair" model="ir.ui.view">
+        <field name="name">report.pos.order.list.fair</field>
+        <field name="model">report.pos.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Sales by day and title" create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="product_qty" sum="Copies"/>
+                <field name="price_total" sum="Total"/>
+                <field name="config_id" optional="show"/>
+                <field name="payment_method_id" optional="hide"/>
+                <field name="order_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_report_pos_order_search_fair" model="ir.ui.view">
+        <field name="name">report.pos.order.search.fair</field>
+        <field name="model">report.pos.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Sales by day and title">
+                <field name="product_id"/>
+                <field name="config_id"/>
+                <filter name="filter_date" date="date"/>
+                <group>
+                    <filter name="group_product" string="Book"
+                            context="{'group_by': 'product_id'}"/>
+                    <filter name="group_day" string="Day"
+                            context="{'group_by': 'date:day'}"/>
+                    <filter name="group_register" string="Register"
+                            context="{'group_by': 'config_id'}"/>
+                    <filter name="group_payment" string="Payment method"
+                            context="{'group_by': 'payment_method_id'}"/>
+                </group>
+            </search>
         </field>
     </record>
 </odoo>

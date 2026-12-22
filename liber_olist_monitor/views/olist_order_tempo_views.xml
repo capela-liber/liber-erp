@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_olist_order_tempo_pivot" model="ir.ui.view">
+        <field name="name">olist.order.tempo.pivot</field>
+        <field name="model">olist.order.tempo</field>
+        <field name="arch" type="xml">
+            <pivot string="Tempos de atendimento" disable_linking="0"
+                   js_class="olist_tempos_pivot">
+                <field name="tipo_cidade" type="row"/>
+                <field name="pedidos" type="measure"/>
+                <field name="dias_nota" type="measure"/>
+                <field name="dias_saida" type="measure"/>
+                <field name="dias_entrega" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_olist_order_tempo_graph" model="ir.ui.view">
+        <field name="name">olist.order.tempo.graph</field>
+        <field name="model">olist.order.tempo</field>
+        <field name="arch" type="xml">
+            <graph string="Tempos de atendimento" type="bar">
+                <field name="data_pedido" interval="month"/>
+                <field name="dias_saida" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_olist_order_tempo_list" model="ir.ui.view">
+        <field name="name">olist.order.tempo.list</field>
+        <field name="model">olist.order.tempo</field>
+        <field name="arch" type="xml">
+            <list string="Tempos de atendimento" create="0" edit="0" delete="0">
+                <!-- Rótulos curtos e largura fixa: os três "Dias até a…"
+                     cortavam no cabeçalho. A célula fica VAZIA onde o fato
+                     ainda não aconteceu; "0,0" ali dizia "no mesmo dia". -->
+                <field name="order_id" string="Pedido" width="80px"/>
+                <field name="data_pedido" string="Data" width="95px"/>
+                <field name="account_id" width="120px" optional="show"/>
+                <field name="canal" optional="hide"/>
+                <field name="cidade"/>
+                <field name="uf" width="50px"/>
+                <field name="tipo_cidade" string="Tipo" width="90px"/>
+                <field name="valor" width="95px" optional="show"/>
+                <field name="pedidos" column_invisible="1"/>
+                <field name="tem_nota" column_invisible="1"/>
+                <field name="saiu" column_invisible="1"/>
+                <field name="entregue" column_invisible="1"/>
+                <field name="dias_nota" string="Nota (dias)" width="110px"
+                       invisible="not tem_nota"/>
+                <field name="dias_saida" string="Saída (dias)" width="110px"
+                       invisible="not saiu"/>
+                <field name="dias_entrega" string="Entrega (dias)"
+                       width="120px" invisible="not entregue"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_olist_order_tempo_search" model="ir.ui.view">
+        <field name="name">olist.order.tempo.search</field>
+        <field name="model">olist.order.tempo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="cidade"/>
+                <field name="uf"/>
+                <field name="account_id"/>
+                <filter name="f_90" string="Últimos 90 dias"
+                        domain="[('data_pedido', '&gt;=', (context_today() - relativedelta(days=90)).strftime('%Y-%m-%d'))]"/>
+                <filter name="f_30" string="Últimos 30 dias"
+                        domain="[('data_pedido', '&gt;=', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="f_capital" string="Capitais"
+                        domain="[('tipo_cidade', '=', 'capital')]"/>
+                <filter name="f_interior" string="Interior"
+                        domain="[('tipo_cidade', '=', 'interior')]"/>
+                <separator/>
+                <filter name="f_sem_nota" string="Ainda sem nota"
+                        domain="[('tem_nota', '=', False)]"/>
+                <filter name="f_nao_saiu" string="Ainda não saiu"
+                        domain="[('saiu', '=', False)]"/>
+                <separator/>
+                <filter name="f_entregue" string="Com entrega confirmada"
+                        domain="[('entregue', '=', True)]"/>
+                <filter name="f_sem_entrega" string="Saiu, sem data de entrega"
+                        domain="[('saiu', '=', True), ('entregue', '=', False)]"/>
+                <filter name="f_data" string="Data do pedido" date="data_pedido"/>
+                <group>
+                    <filter name="g_tipo" string="Capital ou interior"
+                            context="{'group_by': 'tipo_cidade'}"/>
+                    <filter name="g_uf" string="UF" context="{'group_by': 'uf'}"/>
+                    <filter name="g_cidade" string="Cidade"
+                            context="{'group_by': 'cidade'}"/>
+                    <filter name="g_conta" string="Conta"
+                            context="{'group_by': 'account_id'}"/>
+                    <filter name="g_canal" string="Canal"
+                            context="{'group_by': 'canal'}"/>
+                    <filter name="g_mes" string="Mês do pedido"
+                            context="{'group_by': 'data_pedido:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_olist_order_tempo" model="ir.actions.act_window">
+        <field name="name">Tempos de atendimento</field>
+        <field name="res_model">olist.order.tempo</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_f_90': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhum pedido pago no período.
+            </p>
+            <p>Dias do pedido até a nota, até a saída da casa e até a entrega,
+               em média, por capital ou interior, UF, cidade, conta e mês.</p>
+        </field>
+    </record>
+
+    <!-- Os Tempos moram debaixo de Relatório (pedido do dono, 12/12/2026).
+         Relatório era um item que abria direto o painel; menu com filho vira
+         gaveta e deixa de abrir a própria ação, então o painel que ele abria
+         ganha um item seu, o primeiro da gaveta. -->
+    <menuitem id="menu_olist_relatorio_painel"
+              name="Painel de pedidos"
+              parent="liber_olist.menu_olist_dashboard"
+              action="liber_olist.action_olist_dashboard"
+              sequence="10"/>
+
+    <menuitem id="menu_olist_order_tempo"
+              name="Tempos de atendimento"
+              parent="liber_olist.menu_olist_dashboard"
+              action="action_olist_order_tempo"
+              sequence="20"/>
+</odoo>

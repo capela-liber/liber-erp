@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Resposta do SAC é e-mail de GENTE: sem moldura de notificação, sem
+         botão "Ver pedido", sem rodapé de sistema — o mesmo motivo do
+         liber_support (a moldura joga a conversa na aba Atualizações do
+         Gmail). -->
+    <template id="mail_layout_sac">
+        <t t-out="message.body"/>
+    </template>
+
+    <!-- Os modelos nascem aqui e dali em diante são da casa: noupdate, para
+         que o texto editado em SAC ‣ Modelos de resposta sobreviva às
+         atualizações do módulo.
+
+         Os PARÂMETROS são campos do pedido, lidos na hora de montar o e-mail:
+           object.numero, object.cliente_nome     quem e qual pedido
+           object.codigo_rastreamento, .url_rastreamento, .transportadora
+           object.sac_previsao_texto              o prazo por extenso ("de 2 dias úteis"), o prometido ou o padrão da conta
+           object.sac_previsao_efetiva_data       a data que ele dá
+           object.sac_itens_pendentes             o que fica para depois
+         O assistente "Responder com modelo" grava os dois sac_previsao_*
+         antes de montar o e-mail, quando o modelo pede previsão. -->
+    <data noupdate="1">
+
+        <record id="mail_template_sac_backorder" model="mail.template">
+            <field name="name">SAC: pedido desmembrado (backorder)</field>
+            <field name="model_id" ref="liber_olist.model_olist_order"/>
+            <field name="olist_sac" eval="True"/>
+            <field name="olist_sac_previsao" eval="True"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_layout_xmlid">liber_olist_sac.mail_layout_sac</field>
+            <field name="reply_to">{{ object.account_id.alias_email or '' }}</field>
+            <field name="subject">Seu pedido {{ object.numero or '' }} vai em duas remessas</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Olá<t t-if="object.cliente_nome">, <t t-out="object.cliente_nome.split()[0].title()"/></t>!</p>
+    <p>Seu pedido nº <strong t-out="object.numero or ''"/> foi desmembrado em
+       <strong>duas remessas</strong>, para que você não precise esperar pelo
+       livro que ainda não chegou ao nosso estoque.</p>
+    <p>A <strong>primeira remessa</strong> já saiu<t t-if="object.codigo_rastreamento">, com o código de rastreio
+       <strong t-out="object.codigo_rastreamento"/><t t-if="object.transportadora"> (<t t-out="object.transportadora"/>)</t></t>.</p>
+    <t t-if="object.sac_itens_pendentes">
+        <p>Seguem na <strong>segunda remessa</strong>:</p>
+        <ul>
+            <t t-foreach="object.sac_itens_pendentes.splitlines()" t-as="item">
+                <li t-out="item"/>
+            </t>
+        </ul>
+    </t>
+    <p>A segunda remessa sai assim que o livro chegar. A previsão é
+       <strong><t t-out="object.sac_previsao_texto"/></strong><t t-if="object.sac_previsao_efetiva_data"> — até
+       <strong t-out="format_date(object.sac_previsao_efetiva_data)"/></t> —, e você
+       recebe outro código de rastreio quando ela sair.</p>
+    <p>Qualquer dúvida, é só responder este e-mail.</p>
+    <p>Um abraço,<br/>
+       <t t-out="object.company_id.name or ''"/> — atendimento</p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_sac_rastreio" model="mail.template">
+            <field name="name">SAC: código de rastreio</field>
+            <field name="model_id" ref="liber_olist.model_olist_order"/>
+            <field name="olist_sac" eval="True"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_layout_xmlid">liber_olist_sac.mail_layout_sac</field>
+            <field name="reply_to">{{ object.account_id.alias_email or '' }}</field>
+            <field name="subject">Seu pedido {{ object.numero or '' }} saiu</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Olá<t t-if="object.cliente_nome">, <t t-out="object.cliente_nome.split()[0].title()"/></t>!</p>
+    <p>Seu pedido nº <strong t-out="object.numero or ''"/> já saiu do nosso
+       depósito.</p>
+    <t t-if="object.codigo_rastreamento">
+        <p>Código de rastreio: <strong t-out="object.codigo_rastreamento"/><t t-if="object.transportadora"> (<t t-out="object.transportadora"/>)</t>.</p>
+        <p t-if="object.url_rastreamento">Acompanhe a entrega por aqui:
+           <a t-att-href="object.url_rastreamento" t-out="object.url_rastreamento"/></p>
+    </t>
+    <p t-if="object.data_prevista">A transportadora prevê a entrega para
+       <strong t-out="format_date(object.data_prevista)"/>.</p>
+    <p>Qualquer dúvida, é só responder este e-mail.</p>
+    <p>Um abraço,<br/>
+       <t t-out="object.company_id.name or ''"/> — atendimento</p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_sac_atraso" model="mail.template">
+            <field name="name">SAC: atraso na saída</field>
+            <field name="model_id" ref="liber_olist.model_olist_order"/>
+            <field name="olist_sac" eval="True"/>
+            <field name="olist_sac_previsao" eval="True"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_layout_xmlid">liber_olist_sac.mail_layout_sac</field>
+            <field name="reply_to">{{ object.account_id.alias_email or '' }}</field>
+            <field name="subject">Seu pedido {{ object.numero or '' }}: previsão de saída</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Olá<t t-if="object.cliente_nome">, <t t-out="object.cliente_nome.split()[0].title()"/></t>!</p>
+    <p>Seu pedido nº <strong t-out="object.numero or ''"/> ainda não saiu do
+       nosso depósito, e pedimos desculpas pela demora.</p>
+    <p>A previsão de saída é <strong><t t-out="object.sac_previsao_texto"/></strong><t t-if="object.sac_previsao_efetiva_data"> —
+       até <strong t-out="format_date(object.sac_previsao_efetiva_data)"/></t>. Assim que o
+       pacote sair, mandamos o código de rastreio.</p>
+    <p>Qualquer dúvida, é só responder este e-mail.</p>
+    <p>Um abraço,<br/>
+       <t t-out="object.company_id.name or ''"/> — atendimento</p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_sac_confirmar_entrega" model="mail.template">
+            <field name="name">SAC: confirmar a entrega</field>
+            <field name="model_id" ref="liber_olist.model_olist_order"/>
+            <field name="olist_sac" eval="True"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_layout_xmlid">liber_olist_sac.mail_layout_sac</field>
+            <field name="reply_to">{{ object.account_id.alias_email or '' }}</field>
+            <field name="subject">Seu pedido {{ object.numero or '' }} chegou?</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Olá<t t-if="object.cliente_nome">, <t t-out="object.cliente_nome.split()[0].title()"/></t>!</p>
+    <p>Seu pedido nº <strong t-out="object.numero or ''"/> saiu do nosso
+       depósito<t t-if="object.data_envio"> em <t t-out="format_date(object.data_envio)"/></t>,
+       mas a transportadora ainda não confirmou a entrega<t t-if="object.codigo_rastreamento"> (rastreio
+       <strong t-out="object.codigo_rastreamento"/>)</t>.</p>
+    <p>Os livros chegaram bem? Se não chegaram, responda este e-mail e a
+       gente vai atrás.</p>
+    <p>Um abraço,<br/>
+       <t t-out="object.company_id.name or ''"/> — atendimento</p>
+</div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

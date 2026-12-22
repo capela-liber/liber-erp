@@ -14,6 +14,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 
 from .common import LegacyCase
+from odoo.addons.liber_copyright_contracts_reports.tests.test_statement_layout import styled_tables
 
 
 @tagged("post_install", "-at_install", "copyright_legacy")
@@ -245,9 +246,36 @@ class TestLegacyStatement(LegacyCase):
         html = self.env["ir.actions.report"]._render_qweb_html(
             "liber_copyright_contracts_reports.report_royalty_statement",
             self.author.ids)[0].decode()
-        self.assertIn("monetary correction by year", html)
+        self.assertIn("correction by year", html)
         self.assertIn("IPCA 12/2006", html)
+        # The section's table escapes the company layout's table style.
+        self.assertEqual(styled_tables(html), [])
         self.assertIn("2006", html)
+
+    def test_total_splits_in_the_system_and_before(self):
+        """The royalties table includes the legacy; the statement says how
+        much, row by row and in total, so nobody adds the yearly table to it."""
+        st = self.author._edlab_royalty_statement()
+        self.assertAlmostEqual(st["legacy_amount"], st["legacy_years_total"]["amount"], places=2)
+        self.assertAlmostEqual(st["system_amount"] + st["legacy_amount"], st["accrued"], places=2)
+        # Only legacy here: nothing sold in the system yet.
+        self.assertAlmostEqual(st["system_amount"], 0.0, places=2)
+        row = st["rows"][0]
+        self.assertEqual(row["legacy_qty"], 129)
+        self.assertAlmostEqual(row["legacy_amount"], row["amount"], places=2)
+        self.assertIn("129", row["legacy_note"])
+        self.assertEqual(st["legacy_before_year"], 2007)
+        self.assertIn("2007", row["legacy_note"])
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "liber_copyright_contracts_reports.report_royalty_statement",
+            self.author.ids)[0].decode()
+        self.assertIn("Regular sales", html)
+        self.assertNotIn("before the system", html)
+        self.assertNotIn("in the system", html)
+        self.assertIn("Sales before 2007 (detailed below)", html)
+        self.assertIn("Total royalties", html)
+        self.assertIn("already in the royalties above", html)
+        self.assertIn("does not add to the total", html)
 
     def test_no_legacy_no_table(self):
         self.contract.action_unbook_legacy()
@@ -256,4 +284,43 @@ class TestLegacyStatement(LegacyCase):
         html = self.env["ir.actions.report"]._render_qweb_html(
             "liber_copyright_contracts_reports.report_royalty_statement",
             self.author.ids)[0].decode()
-        self.assertNotIn("monetary correction by year", html)
+        self.assertNotIn("correction by year", html)
+        self.assertNotIn("Regular sales", html)
+
+    def test_beneficiary_currency_converts_the_legacy_too(self):
+        """Paid in euros, EVERY amount is in euros: the sales before the
+        system, the yearly table and the "regular sales" left of the total.
+        The conversion ran before this module added its part, and the
+        statement printed reais as euros and negative regular sales."""
+        eur = self.env.ref("base.EUR")
+        eur.active = True
+        eur.rate_ids.unlink()
+        self.env["res.currency.rate"].create({
+            "currency_id": eur.id, "name": date(2006, 1, 1), "rate": 0.163212,
+            "company_id": self.env.company.id})
+        before = self.author._edlab_royalty_statement_print()
+        self.author.edlab_beneficiary_currency_id = eur
+        st = self.author._edlab_royalty_statement_print()
+        self.assertEqual(st["currency"], eur)
+
+        def eur_of(value):
+            return eur.round(value * 0.163212)
+
+        for key in ("accrued", "legacy_amount", "total", "net"):
+            self.assertAlmostEqual(st[key], eur_of(before[key]), places=2, msg=key)
+        self.assertAlmostEqual(st["system_amount"], 0.0, places=2)
+        for old, new in zip(before["legacy_years"], st["legacy_years"]):
+            for key in ("nominal", "corrected", "amount"):
+                self.assertAlmostEqual(new[key], eur_of(old[key]), places=2, msg=key)
+        for key in ("nominal", "corrected", "amount"):
+            self.assertAlmostEqual(st["legacy_years_total"][key],
+                                   eur_of(before["legacy_years_total"][key]), places=2)
+        self.assertAlmostEqual(st["rows"][0]["legacy_amount"],
+                               eur_of(before["rows"][0]["legacy_amount"]), places=2)
+        # The rate in the note is the one used, not rounded to cents.
+        self.assertIn("= 0.1632 EUR", st["fx_note"])
+        # The computation itself stays in the company currency: what the
+        # bills, the IRRF and the missions read.
+        raw = self.author._edlab_royalty_statement()
+        self.assertEqual(raw["currency"], self.env.company.currency_id)
+        self.assertAlmostEqual(raw["accrued"], before["accrued"], places=2)

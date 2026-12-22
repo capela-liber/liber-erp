@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- QUEM FALA COM A META BRASIL (18/12/2026). Até aqui tudo o que é da
+         Meta Brasil abria para "Arquivos na nuvem: Usuário" — e por isso o
+         Marketing, que cuida de metadado e não de arquivo, ficava de fora, e
+         o Jurídico, que administra a pasta do contrato, ficava dentro. A régua
+         da direção separa as duas coisas:
+
+         - METADADOS (ONIX: metadados, reativar, indisponível, cancelar):
+           Editorial e Marketing.
+         - ARQUIVOS (capa e miolo, o .zip, o envio dos PDFs): só o Editorial,
+           desde o Assistente. Implica metadados e o usuário da nuvem, porque
+           o pacote baixa os PDFs pela catraca da pasta.
+
+         Quem recebe o quê mora em models/res_groups.py (a ponte com o
+         liber_roles, se ele estiver instalado). -->
+    <record id="group_metabrasil_metadata" model="res.groups">
+        <field name="name">Meta Brasil: metadata</field>
+        <field name="comment">Grupo técnico: abre o app Meta Brasil, gera e envia os XML de metadados (metadados, reativar, indisponível, cancelar) e acompanha os envios. Não toca em capa, miolo nem no envio de arquivos. Concedido por função (liber_roles), não à mão.</field>
+    </record>
+
+    <record id="group_metabrasil_files" model="res.groups">
+        <field name="name">Meta Brasil: files</field>
+        <field name="implied_ids" eval="[
+            (4, ref('group_metabrasil_metadata')),
+            (4, ref('liber_cloud_files.group_liber_cloud_user')),
+        ]"/>
+        <field name="comment">Grupo técnico: tudo do anterior + escolhe a capa e o miolo do livro e gera, envia e baixa o pacote de PDFs. Concedido por função (liber_roles), não à mão.</field>
+    </record>
+</odoo>

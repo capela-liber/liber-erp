@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A ponte com o liber_roles, se ele estiver instalado. Roda na
+         instalação e em todo -u liber_metabrasil_onix; sem o liber_roles é um
+         no-op silencioso. Ver models/res_groups.py. -->
+    <function model="res.groups" name="_liber_metabrasil_onix_ligar_nos_papeis"/>
+</odoo>

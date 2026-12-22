@@ -46,10 +46,28 @@
                             help="Registra no espelho os canais que os pedidos já detalhados informaram e abre a tela onde se escolhe o canal de venda da casa para cada um. Não cria canal de venda nenhum."/>
                     <button name="action_push_stock" type="object"
                             string="Subir estoque agora"
-                            confirm="Isto ENVIA o estoque do armazém (menos a margem de segurança) de todos os produtos que estão no Olist como balanço (tipo=B), SOBRESCREVENDO o estoque de lá. Continuar?"
-                            help="Dispara manualmente o mesmo push do cron noturno: para cada produto com id do Olist, envia o estoque do armazém menos a margem, como balanço."/>
+                            invisible="stock_push_manual_pedido"
+                            confirm="Isto ENVIA o estoque do armazém (menos a margem de segurança) de todos os produtos que estão no Olist como balanço (tipo=B), SOBRESCREVENDO o estoque de lá. Roda em segundo plano (uns 15 minutos): pode fechar esta tela, e o progresso aparece aqui na ficha. Continuar?"
+                            help="Dispara em segundo plano o mesmo envio da varredura noturna: para cada produto com id do Olist, envia o estoque do armazém menos a margem, como balanço."/>
                 </header>
                 <sheet>
+                    <div class="alert alert-info" role="status"
+                         invisible="not stock_push_manual_pedido">
+                        <strong>Enviando o estoque ao Olist em segundo plano:</strong>
+                        <field name="stock_push_manual_feitos" class="oe_inline"/> de
+                        <field name="stock_push_manual_total" class="oe_inline"/> livros,
+                        <field name="stock_push_manual_erros" class="oe_inline"/> com erro.
+                        Pedido em <field name="stock_push_manual_pedido" class="oe_inline"/>.
+                        Recarregue a página para atualizar.
+                    </div>
+                    <div class="alert alert-success" role="status"
+                         invisible="stock_push_manual_pedido or not stock_push_manual_fim">
+                        Último envio pela tela terminou em
+                        <field name="stock_push_manual_fim" class="oe_inline"/>:
+                        <field name="stock_push_manual_feitos" class="oe_inline"/> de
+                        <field name="stock_push_manual_total" class="oe_inline"/> livros,
+                        <field name="stock_push_manual_erros" class="oe_inline"/> com erro.
+                    </div>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_panels" type="object"
                                 class="oe_stat_button" icon="fa-file-text-o">
@@ -88,6 +106,12 @@
                             <field name="last_sync"/>
                             <field name="last_stock_push"/>
                             <field name="stock_push_done"/>
+                            <field name="stock_push_mudados_desde"/>
+                            <field name="stock_push_ok_ultima"/>
+                            <field name="stock_push_erros_ultima"/>
+                            <field name="stock_push_erro_exemplo"
+                                   invisible="not stock_push_erros_ultima"/>
+                            <field name="stock_alerta" invisible="not stock_alerta"/>
                             <field name="last_orders_pull"/>
                             <field name="order_detail_coverage"/>
                         </group>

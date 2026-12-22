@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Copyright Contracts - Author Reports',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.7.2',
     'summary': 'Royalty statements sent to authors (PDF report + email)',
     'description': """
 Author-facing reporting layer for copyright contracts.
@@ -27,14 +27,19 @@ on the author's chatter and noted on each contract involved.
         'data/report_paperformat.xml',
         'report/royalty_statement_templates.xml',
         'report/royalty_statement_reports.xml',
+        'report/report_layout_footer.xml',
         'wizard/statement_wizard_views.xml',
         'views/partner_views.xml',
+        'views/contract_views.xml',
         'views/res_config_settings_views.xml',
         'views/authors_menu.xml',
     ],
     'assets': {
         'web.assets_backend': [
             'liber_copyright_contracts_reports/static/src/js/beneficiary_tab_tour.js',
+        ],
+        'web.report_assets_common': [
+            'liber_copyright_contracts_reports/static/src/css/statement_header.css',
         ],
     },
     'demo': [

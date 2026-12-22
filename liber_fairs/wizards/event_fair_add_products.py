@@ -40,9 +40,9 @@ class EventFairAddProducts(models.TransientModel):
     # resultado para a lista, onde ela ainda tira e põe à mão antes de somar.
     filter_categ_id = fields.Many2one(
         'product.category', string='Product category',
-        help="Takes everything under it. In this catalogue the category tree "
-             "is the imprint with its collections below, so picking Editora "
-             "Hedra brings Mundo Indígena, Metabiblioteca and the rest along.")
+        help="Takes everything under it. When the category tree is the "
+             "imprint with its collections below, picking the imprint "
+             "brings all its collections along.")
     filter_tag_ids = fields.Many2many(
         'product.tag', string='Tags',
         help="Any of them. The house tags come from the Metabooks subjects.")

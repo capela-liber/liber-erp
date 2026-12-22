@@ -70,9 +70,11 @@ class TestHomeDaEquipe(TransactionCase):
         raizes = self._raizes(usuario)
         self.assertIn(self.eventos, raizes)
         self.assertNotIn(self.app_da_casa, raizes)
-        # E dentro do Eventos os menus do supervisor continuam lá.
+        # E dentro do Eventos os menus do supervisor continuam lá. Perdas e
+        # Recebimentos não são mais menu (27/11/2026): moram na ficha do
+        # evento, que é o menu Eventos.
         Menu = self.env['ir.ui.menu'].with_user(usuario)
-        self.assertIn(self.env.ref('liber_fairs.menu_fairs_losses').id,
+        self.assertIn(self.env.ref('liber_fairs.menu_fairs_fairs').id,
                       Menu._visible_menu_ids())
 
     def test_gente_da_casa_escalada_mantem_a_home(self):
@@ -82,7 +84,10 @@ class TestHomeDaEquipe(TransactionCase):
             grupos=('base.group_user', 'base.group_partner_manager'))
         raizes = self._raizes(usuario)
         self.assertIn(self.app_da_casa, raizes)
-        self.assertIn(self.eventos, raizes)
+        # O Eventos ela via só pelo menu Recebimentos, que não tinha grupo.
+        # Desde 27/11/2026 Recebimentos é botão da feira e a conferência é do
+        # supervisor (decisão de 14/11): a operadora fica com o balcão.
+        self.assertIn(self.env.ref('point_of_sale.menu_point_root'), raizes)
 
     def test_entre_feiras_a_home_continua_enxuta(self):
         # Antes de 15/11/2026 a pessoa voltava da feira como usuário interno

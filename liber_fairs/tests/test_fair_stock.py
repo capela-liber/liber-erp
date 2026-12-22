@@ -20,6 +20,9 @@ class TestFairStock(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions read English messages: do not inherit the language
+        # of whoever runs the suite.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.warehouse = cls.env['stock.warehouse'].search(
             [('company_id', '=', cls.company.id)], limit=1)
@@ -231,7 +234,7 @@ class TestFairStock(TransactionCase):
         dia.action_fill()
         dia.line_ids.qty_counted = 6
         dia.action_close()
-        retorno = fair.action_return()
+        retorno = fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(retorno.fair_operation, 'return_dispatch')
         self.assertEqual(sum(retorno.move_ids.mapped('product_uom_qty')), 6)
         self._receber_retorno(fair)
@@ -534,7 +537,7 @@ class TestFairStock(TransactionCase):
         primeiro.line_ids.qty_counted = 6
         primeiro.action_close()
         self.assertEqual(segundo.state, 'draft')
-        fair.action_return()     # o clique já fecha a volta
+        fair.with_context(fair_early_closing=True).action_return()     # o clique já fecha a volta
         self.assertEqual(segundo.state, 'closed',
                          "O dia que ninguém fechou tem de fechar no retorno")
         self.assertTrue(segundo.is_sealed)
@@ -550,7 +553,7 @@ class TestFairStock(TransactionCase):
         dia.action_fill()
         dia.line_ids.qty_counted = 4
         dia.action_close()
-        fair.action_return()     # o clique já fecha a volta
+        fair.with_context(fair_early_closing=True).action_return()     # o clique já fecha a volta
         dia.line_ids.qty_replenish = 5
         with self.assertRaises(UserError):
             dia.action_replenish()
@@ -560,7 +563,7 @@ class TestFairStock(TransactionCase):
         fair = self._fair(qty=10)
         fair.action_plan()
         self._entregar(fair)
-        fair.action_return()     # o clique já fecha a volta
+        fair.with_context(fair_early_closing=True).action_return()     # o clique já fecha a volta
         self._receber_retorno(fair)
         for dia in fair.day_ids:
             self.assertEqual(dia.state, 'closed')
@@ -636,7 +639,7 @@ class TestFairStock(TransactionCase):
         voltou = self._fair(qty=4)
         voltou.action_plan()
         self._entregar(voltou)
-        voltou.action_return()   # o clique já fecha a volta
+        voltou.with_context(fair_early_closing=True).action_return()   # o clique já fecha a volta
 
         domain = [('state', '=', 'draft'),
                   ('fair_id.state', 'not in',
@@ -743,7 +746,7 @@ class TestFairStock(TransactionCase):
         ja_voltou = self._fair(qty=4)
         ja_voltou.action_plan()
         self._entregar(ja_voltou)
-        ja_voltou.action_return()   # o clique já fecha a volta
+        ja_voltou.with_context(fair_early_closing=True).action_return()   # o clique já fecha a volta
 
         em_curso = self.env['event.fair.day'].search(
             [('fair_state', '=', 'shipped')])
@@ -802,7 +805,7 @@ class TestFairStock(TransactionCase):
         dia.action_fill()
         dia.line_ids.qty_counted = 6
         self.assertEqual(dia.state, 'draft')
-        retorno = fair.action_return()
+        retorno = fair.with_context(fair_early_closing=True).action_return()
         self.assertEqual(dia.state, 'closed',
                          "O retorno fecha o dia que ficou aberto")
         self.assertEqual(fair.qty_sold, 4)

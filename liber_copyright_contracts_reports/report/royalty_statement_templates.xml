@@ -18,8 +18,18 @@
     </template>
 
     <template id="report_royalty_statement_document">
+                <!-- The statement's own footer line (phone, royalties
+                     e-mail, site, CNPJ), read by the layouts through
+                     report_layout_footer.xml; other documents keep the
+                     company's footer. -->
+                <t t-set="edlab_statement_footer" t-value="' • '.join(st['header'].get('footer') or [])"/>
+                <!-- The company the statement is computed for, not the
+                     contact's: without it the layout falls back to
+                     o.company_id, and a contact created under another
+                     company printed the statement under the wrong letterhead. -->
+                <t t-set="company" t-value="st['header'].get('company') or res_company"/>
                 <t t-call="web.external_layout">
-                    <div class="page">
+                    <div class="page edlab-statement">
 
                         <!-- Table styling: gradient header + soft striped
                              rows, in the palette derived from the company's
@@ -33,6 +43,46 @@
                                so every money column rendered left-aligned. State
                                the rule the document itself depends on. */
                             .text-end { text-align: right; }
+
+                            /* Every table here carries o_ignore_layout_styling:
+                               the company's "boxed" table style drew a grid
+                               of vertical rules on every table (beneficiary
+                               and summary included) and a frame as an
+                               absolute ::before, which wkhtmltopdf misplaces
+                               once a table crosses a page. It landed on top
+                               of the envelope address. Our own rules: only
+                               hairlines between rows, nothing vertical. */
+                            /* Bootstrap's reboot gives tr/tbody a solid
+                               border style; wkhtmltopdf's WebKit draws it as
+                               a thin frame around each table. */
+                            .edlab-statement table, .edlab-statement thead,
+                            .edlab-statement tbody, .edlab-statement tfoot,
+                            .edlab-statement tr { border: 0; }
+                            .edlab-label {
+                                font-size: 7.5pt; letter-spacing: 0.08em;
+                                text-transform: uppercase; color: #666;
+                                border-bottom: 1px solid #ccc;
+                                padding-bottom: 2px; margin-bottom: 6px;
+                            }
+                            .edlab-section { margin-top: 22px; page-break-inside: avoid; }
+                            .edlab-plain td { border: none; padding: 1px 12px 1px 0; vertical-align: top; }
+                            table.edlab-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+                            table.edlab-table th { padding: 4px 6px; font-weight: normal; vertical-align: bottom; border: none; }
+                            table.edlab-table td { padding: 4px 6px; vertical-align: top; border: none; border-bottom: 1px solid #e2e2e2; }
+                            table.edlab-table td.text-end, table.edlab-table th.text-end, .edlab-nowrap { white-space: nowrap; }
+                            table.edlab-table tfoot td { border-bottom: none; border-top: 2px solid #222; font-weight: bold; }
+                            .edlab-summary td { padding: 3px 18px 3px 0; border: none; border-bottom: 1px solid #e2e2e2; }
+                            .edlab-summary tr.edlab-net td { border-top: 2px solid #222; border-bottom: none; }
+
+                            /* Page breaks (wkhtmltopdf). A row split across
+                               two pages slid under the repeated header and
+                               became unreadable. The footer is a plain
+                               row group, so "Total" prints once, at the end,
+                               not on every page under a partial list. */
+                            .edlab-statement tr { page-break-inside: avoid; }
+                            .edlab-statement thead { display: table-header-group; }
+                            .edlab-statement tfoot { display: table-row-group; }
+
                             .royalty-table th {
                                 color: <t t-out="colors['header_text']"/>;
                                 background: <t t-out="colors['header']"/>;
@@ -73,9 +123,9 @@
 
                         <!-- Beneficiary and payment, at the top: what the
                              department checks before the envelope is sealed. -->
-                        <div style="margin-top: 16px;">
-                            <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">beneficiary</div>
-                            <table style="width: 100%; font-size: 0.95em;">
+                        <div class="edlab-section" style="margin-top: 16px;">
+                            <div class="edlab-label">beneficiary</div>
+                            <table class="o_ignore_layout_styling edlab-plain" style="width: 100%; font-size: 9.5pt;">
                                 <tr>
                                     <td style="vertical-align: top; width: 58%; padding-right: 12px;">
                                         <t t-foreach="hdr['identification']" t-as="row">
@@ -97,12 +147,12 @@
                         </div>
 
                         <!-- Summary -->
-                        <div style="margin-top: 24px;">
-                            <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">summary</div>
-                            <table class="table table-sm" style="width: auto;">
+                        <div class="edlab-section">
+                            <div class="edlab-label">summary</div>
+                            <table class="o_ignore_layout_styling edlab-summary" style="width: auto; font-size: 9.5pt;">
                                 <tr>
                                     <td><strong>Period</strong></td>
-                                    <td><span t-esc="st['period_label']"/></td>
+                                    <td class="edlab-nowrap"><span t-esc="st['period_label']"/></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Total amount</strong></td>
@@ -119,18 +169,25 @@
                                     <td><strong>To deduct (IRRF)</strong></td>
                                     <td class="text-end"><span t-esc="-st['irrf']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></td>
                                 </tr>
-                                <tr style="border-top: 2px solid #000;">
+                                <tr class="edlab-net">
                                     <td><strong>Payable</strong></td>
                                     <td class="text-end"><strong><span t-esc="st['net']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></strong></td>
+                                </tr>
+                                <!-- The advance the royalties did not cover yet:
+                                     without it a payable of zero reads as "the
+                                     advance is gone". -->
+                                <tr t-if="st.get('advance_balance')">
+                                    <td><em>Advance still to recover</em></td>
+                                    <td class="text-end"><em><span t-esc="st['advance_balance']" t-options='{"widget": "monetary", "display_currency": st["currency"]}'/></em></td>
                                 </tr>
                             </table>
                         </div>
 
                         <!-- Royalties earned -->
-                        <div style="margin-top: 24px;">
-                            <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">royalties</div>
+                        <div class="edlab-section">
+                            <div class="edlab-label">royalties</div>
                             <t t-if="st['rows']">
-                                <table class="table table-sm o_main_table royalty-table">
+                                <table class="table table-sm o_main_table o_ignore_layout_styling edlab-table royalty-table">
                                     <thead>
                                         <tr>
                                             <th>Work / Channel</th>
@@ -172,9 +229,9 @@
 
                         <!-- Advances already paid to the beneficiary -->
                         <t t-if="st['advances']">
-                            <div style="margin-top: 24px;">
-                                <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">advances</div>
-                                <table class="table table-sm o_main_table">
+                            <div class="edlab-section">
+                                <div class="edlab-label">advances</div>
+                                <table class="table table-sm o_main_table o_ignore_layout_styling edlab-table">
                                     <thead>
                                         <tr>
                                             <th>Work / Channel</th>
@@ -213,9 +270,9 @@
 
                         <!-- Special sales detail -->
                         <t t-if="st['special_sales']">
-                            <div style="margin-top: 24px;">
-                                <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">special sales</div>
-                                <table class="table table-sm o_main_table royalty-table">
+                            <div class="edlab-section">
+                                <div class="edlab-label">special sales</div>
+                                <table class="table table-sm o_main_table o_ignore_layout_styling edlab-table royalty-table">
                                     <thead>
                                         <tr>
                                             <th>Customer</th>
@@ -253,9 +310,9 @@
                         <!-- Open payment bill(s): the statement total matches
                              the amount still owed on them. -->
                         <t t-if="st['bills']">
-                            <div style="margin-top: 24px;">
-                                <div style="font-variant: small-caps; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 8px;">payment order</div>
-                                <table class="table table-sm o_main_table royalty-table">
+                            <div class="edlab-section">
+                                <div class="edlab-label">payment order</div>
+                                <table class="table table-sm o_main_table o_ignore_layout_styling edlab-table royalty-table">
                                     <thead>
                                         <tr>
                                             <th>Document</th>
@@ -304,6 +361,7 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
                 <t t-set="hdr" t-value="doc.with_context(lang=doc.lang or doc.env.lang)._edlab_statement_header()"/>
+                <t t-set="company" t-value="hdr.get('company') or res_company"/>
                 <t t-call="web.external_layout">
                     <div class="page" style="position: relative;">
                         <div t-attf-style="position: absolute; top: #{hdr['window']['top']}mm; left: #{hdr['window']['left']}mm; width: #{hdr['window']['width']}mm; height: #{hdr['window']['height']}mm; border: 1px dashed #999; padding: 1.5mm 3mm; font-size: 10.5pt; line-height: 1.25; overflow: hidden;">

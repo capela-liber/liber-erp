@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Liber Roles (as funções da casa)',
-    'version': '19.0.2.16.0',
+    'version': '19.0.2.19.0',
     'summary': 'Perfis por função: departamento + nível, embrulhando os grupos do Odoo',
     'description': """
 Os "perfis" nativos do Odoo são recortes por aplicativo (Vendas: Usuário,
@@ -108,6 +108,7 @@ menu, então vale também para RPC e URL colada. Ver models/ir_model_access.py.
         'security/menu_projetos.xml',
         'security/menu_link_tracker.xml',
         'security/menu_compras_editorial.xml',
+        'security/menu_precos_fornecedor.xml',
         'security/painel_do_faturamento.xml',
         'security/ir.model.access.csv',
     ],

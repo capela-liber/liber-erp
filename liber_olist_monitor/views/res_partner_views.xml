@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_vip" model="ir.ui.view">
+        <field name="name">res.partner.form.olist.vip</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/widget[@name='web_ribbon']" position="after">
+                <!-- O arquivado já tem a faixa dele no mesmo canto. -->
+                <field name="olist_vip" invisible="1"/>
+                <widget name="web_ribbon" title="VIP" bg_color="text-bg-warning"
+                        invisible="not olist_vip or not active"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_vip" model="ir.ui.view">
+        <field name="name">res.partner.search.olist.vip</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter name="olist_vip" string="VIP"
+                        domain="[('olist_vip', '=', True)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_vip" model="ir.ui.view">
+        <field name="name">res.partner.list.olist.vip</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="olist_vip" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Atalho no Olist para a lista de quem é VIP; em Contatos, o mesmo
+         filtro está na busca. -->
+    <record id="action_partner_vip" model="ir.actions.act_window">
+        <field name="name">Clientes VIP</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_olist_vip': 1}</field>
+    </record>
+
+    <!-- A gaveta do SAC no app Olist (pedido do dono, 12/12/2026). Tem o
+         Acompanhamento dos pedidos e os Clientes VIP. -->
+    <menuitem id="menu_olist_sac"
+              name="SAC"
+              parent="liber_olist.menu_olist_root"
+              sequence="7"/>
+
+    <!-- O Acompanhamento é trabalho do SAC e mora na gaveta dele (pedido
+         do dono). A ação vive no arquivo dos pedidos, carregado antes. -->
+    <menuitem id="menu_olist_monitor"
+              name="Acompanhamento"
+              parent="menu_olist_sac"
+              action="action_olist_monitor"
+              sequence="5"/>
+
+    <menuitem id="menu_olist_order_coluna"
+              name="Colunas do quadro"
+              parent="liber_olist.menu_olist_config"
+              action="action_olist_order_coluna"
+              groups="base.group_system,liber_olist.group_olist_operador"
+              sequence="40"/>
+
+    <menuitem id="menu_partner_vip"
+              name="Clientes VIP"
+              parent="menu_olist_sac"
+              action="action_partner_vip"
+              sequence="10"/>
+</odoo>
