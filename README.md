@@ -11,7 +11,7 @@ veja `SUPPORT.md` para onde perguntar.
 
 ## Ver funcionando
 
-A vitrine em **[liber.edlab.press](https://liber.edlab.press)** roda estes 63 módulos
+A vitrine em **[liber.edlab.press](https://liber.edlab.press)** roda estes 76 módulos
 com dados de demonstração. O menu **Demo** explica como entrar com a conta de
 demonstração, que vê tudo e **não grava nada**. Lá dentro:
 
@@ -71,6 +71,8 @@ e volta incompleto — e o que não volta ganha nome.
 | `liber_fairs_pos` | Um caixa de Ponto de Venda por feira, vendendo o estoque que está na mesa |
 | `liber_fairs_nfe` | A carga sai com nota: remessa para exposição ou feira, emitida para nós mesmos |
 | `liber_fairs_metabooks` | Monta a grade da feira pelos campos do catálogo (assunto Thema, data de publicação) |
+| `liber_fairs_pos_sale` | O caixa da feira nasce com o canal de vendas dela, e a venda conta no canal |
+| `liber_fairs_pos_nfce` | O caixa da feira já nasce emitindo cupom fiscal; cada feira pode desligar |
 
 ### Fiscal
 
@@ -89,12 +91,20 @@ e volta incompleto — e o que não volta ganha nome.
 | Módulo | O que faz |
 |---|---|
 | `liber_olist` | Pedidos e notas do Olist/Tiny: espelho dos pedidos, fila de despacho, XMLs para o painel |
+| `liber_olist_monitor` | Onde cada pedido do Olist está, pelas provas (nota, saída, entrega), com a gravidade em cores |
+| `liber_olist_sac` | O SAC do Olist: o e-mail do cliente cai no pedido certo, e a resposta sai por modelo |
+| `liber_olist_sac_support` | O comprador do Olist que escreve ao Atendimento cai no pedido dele |
 | `liber_amazon_vendor` | Pedidos do Amazon Vendor Central viram cotação com o preço da casa (só leitura na Amazon) |
 | `liber_partner_commercial` | Canal de vendas no cadastro do cliente, grade de canais e desconto visível |
 | `liber_partner_group` | O grupo comercial (rede) acima da filial: um eixo de agrupamento para relatórios |
 | `liber_transport` | A transportadora do cliente chega ao movimento, e a coleta sai por e-mail |
+| `liber_sale_cancel_alert` | A venda avisa quando alguém cancela a entrega à mão, até o comercial decidir |
+| `liber_sale_cancel_alert_olist` | O mesmo aviso no pedido do Olist, para quem fala com o cliente |
 | `liber_print_quote` | A ficha técnica do livro viaja no pedido de cotação à gráfica |
 | `liber_metabrasil` | Impressão sob demanda pela MetaBrasil: envia o pedido e o acompanha |
+| `liber_metabrasil_onix` | Metadados (ONIX), capa e miolo enviados à Meta Brasil por SFTP ou em pacote |
+| `liber_metabrasil_shortage` | O livro que falta no depósito volta ao comercial como dropship da gráfica |
+| `liber_metabrasil_shortage_olist` | O mesmo para o pedido do Olist, com a nota intacta |
 | `liber_metabooks_integration` | Metadados de livros via Metabooks/MVB, exportação ONIX |
 
 ### Financeiro e painéis
@@ -106,11 +116,14 @@ e volta incompleto — e o que não volta ganha nome.
 | `liber_aged_payable` | A pagar por fornecedor e faixa de idade, idem |
 | `liber_receivables_dashboard` | Foto mensal da carteira de recebíveis por faixa |
 | `liber_sales_dashboard` | O painel de Vendas lê dois relógios: o pedido e a nota fiscal |
+| `liber_sales_dashboard_pos` | A venda do Ponto de Venda entra no painel de Vendas |
 | `liber_dashboard_top` | Gráfico com limite de grupos: o Top que não estoura a tela |
 | `liber_geo_brasil` | Região "Brasil (UF)" nos gráficos geo, e vendas por UF |
 | `liber_account_group_panel` | Plano de contas filtrado por grupo de contas |
 | `liber_intercompany_mirror` | Ver e abrir o documento espelho criado na empresa irmã |
 | `liber_base_import_br` | Planilhas com `59,90` e `05/03/2026` importam como estão escritas |
+| `liber_currency_ptax` | O câmbio oficial (PTAX) do Banco Central, buscado todo fim de semana |
+| `liber_accounting_close` | O mês conferido, empacotado e enviado ao contador, com registro do envio |
 
 ### Projeto
 
@@ -173,6 +186,9 @@ Além do Odoo 19 Community, cinco módulos pedem código da
 | `account_invoice_inter_company` | OCA/multi-company | `liber_intercompany_mirror` |
 | `document_page`, `document_page_access_group` | OCA/knowledge | `liber_knowledge` |
 | `sign_oca` | OCA/sign | `liber_sign` |
+
+O envio de arquivos por SFTP do `liber_metabrasil_onix` pede ainda a biblioteca Python
+`paramiko`; sem ela, o resto do módulo funciona.
 
 ## Instalação
 
